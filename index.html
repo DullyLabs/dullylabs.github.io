@@ -1,16 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <link rel="canonical" href="https://dullylabs.com/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dully Labs · Small apps for iPhone, Apple Watch and Mac</title>
-  <meta name="description" content="Small apps made in Hong Kong: live green minibus arrivals, a private weekly check-in, a Mac pomodoro that starts itself, a world clock for iPhone, and text pulled out of images." />
+  <title>Dully Labs · Apps for humans made in Hong Kong</title>
+  <meta name="description" content="Dully Labs is a one-person app studio in Hong Kong making Minibus Commuter, Never Press Start, Meridian, Weekly Pulse and PluckIt for iPhone, Apple Watch, iPad and Mac." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dullylabs.com/" />
   <meta property="og:site_name" content="Dully Labs" />
   <meta property="og:title" content="Dully Labs" />
-  <meta property="og:description" content="Small apps made in Hong Kong: live green minibus arrivals, a private weekly check-in, a Mac pomodoro that starts itself, a world clock for iPhone, and text pulled out of images." />
+  <meta property="og:description" content="Dully Labs is a one-person app studio in Hong Kong making Minibus Commuter, Never Press Start, Meridian, Weekly Pulse and PluckIt for iPhone, Apple Watch, iPad and Mac." />
   <!-- Share card rendered from /og.html (see its header comment); bump ?v= here and on twitter:image after re-rendering. -->
   <meta property="og:image" content="https://dullylabs.com/assets/img/og.png?v=3" />
   <meta property="og:image:type" content="image/png" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="The Dully Labs asterisk and wordmark with the words Small apps. Interesting possibilities. Beside them, a little cabinet holding a green minibus, a weekly radar chart and a note with its text being lifted out." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dully Labs" />
-  <meta name="twitter:description" content="Small apps made in Hong Kong: live green minibus arrivals, a private weekly check-in, a Mac pomodoro that starts itself, a world clock for iPhone, and text pulled out of images." />
+  <meta name="twitter:description" content="Dully Labs is a one-person app studio in Hong Kong making Minibus Commuter, Never Press Start, Meridian, Weekly Pulse and PluckIt for iPhone, Apple Watch, iPad and Mac." />
   <meta name="twitter:image" content="https://dullylabs.com/assets/img/og.png?v=3" />
   <meta name="twitter:image:alt" content="The Dully Labs asterisk and wordmark with the words Small apps. Interesting possibilities. Beside them, a little cabinet holding a green minibus, a weekly radar chart and a note with its text being lifted out." />
   <meta name="theme-color" content="#f6f3ec" />
@@ -27,202 +27,780 @@
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-  <script src="/assets/theme.js"></script>
-  <script src="/assets/exhibits.js" defer></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,20,1;9..144,600,20,1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/home.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,700;1,9..40,400&family=Libre+Baskerville:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #e8e8e8;
+      --bg-sheet: #ffffff;
+      --ink: #000000;
+      --ink-date: #111111;
+      --muted: #999999;
+      --muted-label: #aaaaaa;
+      --pill-dark-bg: #000000;
+      --pill-dark-fg: #ffffff;
+      --pill-muted-bg: #999999;
+      --pill-muted-fg: #ffffff;
+      --btn-hero-bg: #000000;
+      --btn-hero-fg: #e8e8e8;
+      --tag-bg: #f2f2f2;
+      --tag-fg: #000000;
+      --tag-note-bg: #dddddd;
+      --tag-note-fg: #000000;
+      --photo-bg: #d8d8d8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #141414;
+        --bg-sheet: #1f1f1f;
+        --ink: #f5f5f5;
+        --ink-date: #e0e0e0;
+        --muted: #8a8a8a;
+        --muted-label: #777777;
+        --pill-dark-bg: #f5f5f5;
+        --pill-dark-fg: #111111;
+        --pill-muted-bg: #3a3a3a;
+        --pill-muted-fg: #f5f5f5;
+        --btn-hero-bg: #f5f5f5;
+        --btn-hero-fg: #141414;
+        --tag-bg: #2c2c2c;
+        --tag-fg: #f5f5f5;
+        --tag-note-bg: #333333;
+        --tag-note-fg: #f5f5f5;
+        --photo-bg: #2a2a2a;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-frame {
+      max-width: 1408px;
+      margin: 0 auto;
+    }
+
+    .sheet {
+      background-color: var(--bg-sheet);
+      border-radius: 16px;
+      padding: 0 32px 16px;
+    }
+
+    .notes-sheet {
+      background-color: var(--bg-sheet);
+      border-radius: 14px;
+      margin-top: 16px;
+      padding: 22px 32px;
+    }
+
+    /* Header */
+    .site-header {
+      height: 77px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-left: -7px;
+      color: var(--ink);
+    }
+
+    .brand-mark svg {
+      width: 29px;
+      height: 29px;
+      display: block;
+    }
+
+    .brand-name {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 21px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .pill-wrap {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 27px;
+      padding: 6px 14px;
+      border-radius: 25px;
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 400;
+      white-space: nowrap;
+      transition: transform 160ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .pill:hover {
+      transform: scale(1.02);
+    }
+
+    .pill:active {
+      transform: scale(0.97);
+      transition-duration: 120ms;
+    }
+
+    .pill--dark {
+      background-color: var(--pill-dark-bg);
+      color: var(--pill-dark-fg);
+    }
+
+    .pill--muted {
+      background-color: var(--pill-muted-bg);
+      color: var(--pill-muted-fg);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 762px;
+      padding-top: 127px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .portrait-frame {
+      width: 317px;
+      height: 317px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: var(--photo-bg);
+      flex-shrink: 0;
+      animation: portraitFade 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 250ms ease;
+    }
+
+    .portrait-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-headline {
+      margin: 32px 0 0;
+      font-size: 47px;
+      line-height: 49px;
+      font-weight: 300;
+      letter-spacing: -1.6px;
+      color: var(--ink);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .hero-line--1 {
+      animation: lineReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+    }
+
+    .hero-line--2 {
+      animation: lineReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+    }
+
+    .hero-copy {
+      margin: 24px 0 0;
+      max-width: 390px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--muted);
+      animation: fadeSimple 400ms ease 970ms both;
+    }
+
+    .hero-btn {
+      margin-top: 20px;
+      width: 126px;
+      height: 27px;
+      padding: 4px 14px;
+      border-radius: 24px;
+      background-color: var(--btn-hero-bg);
+      color: var(--btn-hero-fg);
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 160ms ease;
+      animation: fadeSimple 400ms ease 1070ms both;
+    }
+
+    .hero-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .hero-btn:active {
+      transform: scale(0.97);
+      transition-duration: 120ms;
+    }
+
+    /* Apps Section */
+    .section-header {
+      margin-top: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .app-list {
+      margin-top: 38px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-row {
+      min-height: 62px;
+      display: grid;
+      grid-template-columns: 1fr auto 28px;
+      column-gap: 16px;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .app-name {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--ink);
+      padding-right: 16px;
+    }
+
+    .app-tag-slot {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--tag-bg);
+      color: var(--tag-fg);
+      border-radius: 24px;
+      padding: 7px 10px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .app-arrow {
+      display: flex;
+      justify-content: flex-end;
+      color: var(--ink);
+      transition: transform 180ms ease;
+    }
+
+    .app-arrow svg,
+    .note-arrow svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .app-row:hover .app-arrow {
+      transform: translateX(4px);
+    }
+
+
+    /* Notes Section */
+    .notes-title {
+      margin: 0 0 39px;
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .note-row {
+      min-height: 64px;
+      display: grid;
+      grid-template-columns: 130px 1fr auto;
+      column-gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .note-tag-slot {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .note-tag {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--tag-note-bg);
+      color: var(--tag-note-fg);
+      border-radius: 24px;
+      padding: 12px 10px;
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .note-title {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .note-arrow {
+      color: var(--ink);
+      transition: transform 180ms ease;
+    }
+
+    .note-row:hover .note-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 16px;
+      padding: 0 32px 27px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 29px;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .footer-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-left: -6px;
+      color: var(--ink);
+    }
+
+    .footer-mark svg {
+      width: 23px;
+      height: 23px;
+      display: block;
+    }
+
+    /* Keyframes */
+    @keyframes portraitFade {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes lineReveal {
+      from {
+        transform: translateY(105%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSimple {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Scroll reveal classes applied only via JS when supported */
+    .js-reveal-ready .app-row {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .js-reveal-ready .app-row.is-visible {
+      opacity: 1;
+    }
+
+    .js-reveal-ready .app-row .app-arrow {
+      transform: translateX(-8px);
+      transition: transform 300ms ease 100ms;
+    }
+
+    .js-reveal-ready .app-row.is-visible .app-arrow {
+      transform: translateX(0);
+    }
+
+    .js-reveal-ready .app-row.is-visible:hover .app-arrow {
+      transform: translateX(4px);
+      transition: transform 180ms ease;
+    }
+
+    .js-reveal-ready .notes-sheet {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .js-reveal-ready .notes-sheet.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive <= 700px */
+    @media (max-width: 700px) {
+      body {
+        padding: 10px;
+      }
+
+      .sheet {
+        border-radius: 12px;
+        padding: 0 16px 16px;
+      }
+
+      .notes-sheet {
+        border-radius: 12px;
+        padding: 22px 16px;
+      }
+
+      .site-header {
+        height: 65px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+        line-height: 22px;
+      }
+
+      .pill {
+        font-size: 11px;
+        line-height: 14px;
+      }
+
+      .hero {
+        min-height: 620px;
+        padding-top: 78px;
+      }
+
+      .portrait-frame {
+        width: 240px;
+        height: 240px;
+      }
+
+      .hero-headline {
+        font-size: 34px;
+        line-height: 36px;
+        letter-spacing: -1px;
+      }
+
+      .hero-copy {
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .app-row {
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        gap: 12px;
+        padding: 12px 0;
+      }
+
+      .app-name {
+        grid-column: 1 / -1;
+        font-size: 18px;
+        line-height: 24px;
+        padding-right: 0;
+      }
+
+      .app-tag-slot {
+        justify-content: flex-start;
+      }
+
+      .tag {
+        font-size: 9px;
+        line-height: 12px;
+      }
+
+      .app-arrow {
+        display: none;
+      }
+
+
+      .note-row {
+        grid-template-columns: 65px 1fr auto;
+      }
+
+      .note-title {
+        font-size: 17px;
+        line-height: 22px;
+      }
+
+      .site-footer {
+        padding: 0 16px 27px;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 11px;
+        line-height: 15px;
+      }
+
+      .footer-copy,
+      .footer-email {
+        flex-basis: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .portrait-frame,
+      .hero-line--1,
+      .hero-line--2,
+      .hero-copy,
+      .hero-btn {
+        animation: none !important;
+      }
+
+      .pill,
+      .hero-btn,
+      .portrait-frame img,
+      .app-arrow,
+      .note-arrow {
+        transition: color 150ms ease, background-color 150ms ease !important;
+      }
+
+      .pill:hover,
+      .pill:active,
+      .hero-btn:hover,
+      .hero-btn:active,
+      .portrait-frame:hover img,
+      .app-row:hover .app-arrow,
+      .note-row:hover .note-arrow {
+        transform: none !important;
+      }
+    }
+  </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dullylabs.com/#organization","name":"Dully Labs","url":"https://dullylabs.com/","logo":"https://dullylabs.com/apple-touch-icon.png","email":"hello@dullylabs.com"},{"@type":"WebSite","@id":"https://dullylabs.com/#website","name":"Dully Labs","url":"https://dullylabs.com/","publisher":{"@id":"https://dullylabs.com/#organization"}}]}</script>
 </head>
-<body>
-  <a class="skip-link" href="#projects">Skip to projects</a>
-  <div class="page-shell">
-    <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Dully Labs home">
-        <img class="studio-mark" src="/favicon.svg" alt="" width="29" height="29" />
-        dully labs<span class="wordmark-dot">.</span>
-      </a>
-      <div class="header-links">
-        <a class="maker-link" href="https://dulangaj.com">By Dulanga Jayawardena <span aria-hidden="true">↗</span></a>
-        <button class="theme-toggle" type="button" aria-label="Use dark appearance" hidden>
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14A8.6 8.6 0 0 1 10 3.5 8.6 8.6 0 1 0 20.5 14Z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-        </button>
-      </div>
-    </header>
+<body id="top">
+  <div class="page-frame">
+    <main class="sheet">
+      <header class="site-header">
+        <a href="/" class="brand-mark" aria-label="Dully Labs home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="butt" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+          </svg>
+        </a>
+        <p class="brand-name">Dully Labs</p>
+        <div class="pill-wrap">
+          <a href="mailto:hello@dullylabs.com" class="pill pill--dark">Contact</a>
+        </div>
+      </header>
 
-    <main>
-      <section class="intro" aria-labelledby="intro-title">
-        <div>
-          <h1 id="intro-title">Small apps.<br /><em>Interesting possibilities.</em></h1>
+      <section class="hero" aria-label="Introduction">
+        <div class="portrait-frame" id="hero-portrait">
+          <img
+            src="/assets/img/profile.jpeg"
+            alt="Dulanga Jayawardena"
+            width="317"
+            height="317"
+          >
         </div>
-        <div class="intro-note">
-          <a href="#projects">Have a little wander <span aria-hidden="true">↓</span></a>
-        </div>
+        <h1 class="hero-headline">
+          <span class="hero-line-mask"><span class="hero-line hero-line--1">Apps for humans</span></span>
+          <span class="hero-line-mask"><span class="hero-line hero-line--2">made in Hong Kong</span></span>
+        </h1>
+        <p class="hero-copy">
+          Dully Labs is a one-person app studio in Hong Kong, run by Dulanga Jayawardena.
+        </p>
+        <a href="https://dulangaj.com" class="hero-btn">About Me</a>
       </section>
 
-      <section class="collection" id="projects" aria-labelledby="collection-title" tabindex="-1">
-        <div class="collection-heading">
-          <h2 class="eyebrow" id="collection-title">The curiosity cabinet</h2>
+      <section aria-labelledby="apps-heading">
+        <div class="section-header">
+          <h2 id="apps-heading" class="section-title">Apps</h2>
         </div>
-        <!-- Add projects as another article in this grid. Each exhibit is a normal link;
-             its decorative illustration never carries essential information. -->
-        <div class="project-grid">
-          <article class="project project-gmb">
-            <a class="project-link" href="/minibus-commuter/" aria-labelledby="gmb-name gmb-hook" aria-describedby="gmb-description">
-              <div class="exhibit gmb-exhibit" aria-hidden="true">
-                <div class="exhibit-topline"><span>01 / Made for Hong Kong</span><span class="exhibit-corner">↗</span></div>
-                <div class="gmb-art">
-                  <div class="road"></div>
-                  <div class="stop-plate"><b>小巴站</b>MINIBUS STOP</div>
-                  <svg class="gmb-bus" viewBox="0 0 1100 440">
-                    <ellipse cx="557" cy="387" rx="465" ry="22" fill="#142d20" opacity=".13"/>
-                    <path d="M87 119Q88 78 139 76L840 68Q897 69 928 107L1000 205Q1024 222 1028 269L1028 339Q1026 365 993 365H80Q55 360 57 333L66 163Q67 131 87 119" fill="#f9f4da" stroke="#183e2d" stroke-width="4"/>
-                    <path d="M89 120Q97 86 140 87L838 80Q879 80 905 114Z" fill="#00734f"/>
-                    <path d="M65 252H1024V335Q1025 358 991 359H78Q56 356 59 334Z" fill="#00734f"/>
-                    <path d="M59 328H1027V348Q1024 364 991 366H79Q55 361 59 348Z" fill="#234b34"/>
-                    <g fill="#2f5246" stroke="#193c2e" stroke-width="6"><rect x="112" y="135" width="142" height="105" rx="10"/><rect x="270" y="135" width="142" height="105" rx="10"/><rect x="428" y="135" width="142" height="105" rx="10"/><rect x="586" y="135" width="142" height="105" rx="10"/><path d="M849 132H906L970 226H849Z"/></g>
-                    <rect x="746" y="130" width="88" height="218" rx="5" fill="#ede5c8" stroke="#254b37" stroke-width="5"/><rect x="759" y="145" width="61" height="95" rx="4" fill="#2f5246"/><rect x="753" y="253" width="74" height="75" fill="#00734f"/><path d="M789 140V331" stroke="#34563b" stroke-width="3"/>
-                    <path d="M79 290H109M939 284H1009" stroke="#eddfb0" stroke-width="15"/>
-                    <g class="wheel" style="transform-origin:227px 349px"><circle cx="227" cy="349" r="57" fill="#1d2924" stroke="#f0e6c9" stroke-width="8"/><circle cx="227" cy="349" r="29" fill="#9eab99" stroke="#536355" stroke-width="9"/><path d="M227 325V373M203 349H251" stroke="#536355" stroke-width="7"/></g>
-                    <g class="wheel" style="transform-origin:878px 349px"><circle cx="878" cy="349" r="57" fill="#1d2924" stroke="#f0e6c9" stroke-width="8"/><circle cx="878" cy="349" r="29" fill="#9eab99" stroke="#536355" stroke-width="9"/><path d="M878 325V373M854 349H902" stroke="#536355" stroke-width="7"/></g>
-                    <text x="421" y="300" fill="#f6edd5" text-anchor="middle" font-size="30" font-weight="bold" letter-spacing="9">香港專線小巴</text>
-                    <rect x="608" y="157" width="99" height="60" rx="3" fill="#fff9e5"/><text x="657" y="199" fill="#c8102e" text-anchor="middle" font-size="45" font-weight="bold">31</text>
-                  </svg>
-                  <div class="gmb-sticker">Next one<br /><em>in 3 min.</em><svg viewBox="0 0 80 12"><path d="M2 8Q35 1 78 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-                </div>
-                <div class="exhibit-bottomline"><span>Kennedy Town → Causeway Bay.</span><img class="tiny-spark" src="/favicon.svg" alt="" width="18" height="18" /></div>
-              </div>
-              <div class="project-body">
-                <div class="project-identity"><div><svg viewBox="0 0 28 28" width="28" height="28"><rect width="28" height="28" fill="#00734f"/><path d="M5 12q0-3 3-3h11l4 5v6H5Z" fill="#f9f4da"/><circle cx="10" cy="20" r="2.4" fill="#1d2924"/><circle cx="19" cy="20" r="2.4" fill="#1d2924"/></svg><h3 id="gmb-name">Minibus Commuter</h3></div><span class="platform">iPhone &amp; Apple Watch</span></div>
-                <p class="project-hook" id="gmb-hook">Minibus times<br class="desktop-break" /> you can trust.</p>
-                <p class="project-description" id="gmb-description">Live arrivals for the stops you pin, on iPhone, Apple&nbsp;Watch and Siri. Free, no ads, no tracking.</p>
-                <span class="project-cta">Explore Minibus Commuter <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
 
-          <article class="project project-neverpressstart">
-            <a class="project-link" href="/neverpressstart/" aria-labelledby="neverpressstart-name neverpressstart-hook" aria-describedby="neverpressstart-description">
-              <div class="exhibit neverpressstart-exhibit" aria-hidden="true">
-                <div class="exhibit-topline"><span>02 / Please don't touch</span><span class="exhibit-corner">↗</span></div>
-                <div class="neverpressstart-art">
-                  <div class="neverpressstart-plinth"></div>
-                  <div class="neverpressstart-button">START</div>
-                  <div class="neverpressstart-dome"></div>
-                  <div class="neverpressstart-label">THE UNPRESSED BUTTON<span>In mint condition. Naturally.</span></div>
-                </div>
-                <div class="exhibit-bottomline"><span>Doing nothing. Beautifully.</span><img class="tiny-spark" src="/favicon.svg" alt="" width="18" height="18" /></div>
-              </div>
-              <div class="project-body">
-                <div class="project-identity"><div><img src="/neverpressstart/assets/app-icon.png" width="28" height="28" alt="" /><h3 id="neverpressstart-name">Never Press Start</h3></div><span class="platform">Mac</span></div>
-                <p class="project-hook" id="neverpressstart-hook">The pomodoro you never<br class="desktop-break" /> have to press start on.</p>
-                <p class="project-description" id="neverpressstart-description">A menu-bar timer that starts when you work, takes over the screen when time's up, and counts stepping away as a break.</p>
-                <span class="project-cta">Explore Never Press Start <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
+        <div class="app-list">
+          <a href="/minibus-commuter/" class="app-row">
+            <span class="app-name">Minibus Commuter</span>
+            <span class="app-tag-slot"><span class="tag">iPhone, Apple Watch</span></span>
+            <span class="app-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+                <line x1="4" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+              </svg>
+            </span>
+          </a>
 
-          <article class="project project-meridian">
-            <a class="project-link" href="/meridian/" aria-labelledby="meridian-name meridian-hook" aria-describedby="meridian-description">
-              <div class="exhibit meridian-exhibit" aria-hidden="true">
-                <div class="exhibit-topline"><span>03 / A questionable time to call</span><span class="exhibit-corner">↗</span></div>
-                <div class="meridian-art"><svg class="meridian-globe" viewBox="0 0 360 230" role="presentation">
-                  <defs>
-                    <clipPath id="mg-earth"><circle cx="180" cy="115" r="84"/></clipPath>
-                    <clipPath id="mg-front"><rect x="0" y="122" width="360" height="120"/></clipPath>
-                    <clipPath id="mg-dark"><ellipse class="mg-night" cx="60" cy="115" rx="80" ry="130"/></clipPath>
-                    <path id="mg-dots" d="M173 190h0M176 187h0M182 187h0M173 184h0M179 184h0M185 184h0M171 180h0M177 180h0M183 180h0M190 180h0M170 176h0M176 176h0M182 176h0M189 176h0M195 176h0M164 171h0M170 172h0M176 172h0M182 172h0M188 172h0M194 172h0M164 167h0M170 167h0M176 167h0M183 167h0M189 167h0M195 167h0M201 166h0M166 162h0M172 162h0M178 162h0M184 162h0M190 162h0M196 162h0M202 161h0M162 156h0M168 157h0M174 157h0M180 157h0M186 157h0M192 157h0M198 156h0M204 156h0M210 156h0M159 151h0M165 151h0M171 151h0M177 152h0M183 152h0M189 151h0M195 151h0M201 151h0M207 150h0M213 150h0M157 145h0M163 145h0M169 146h0M175 146h0M181 146h0M187 146h0M193 146h0M199 145h0M205 145h0M211 144h0M217 144h0M257 133h0M155 139h0M161 140h0M167 140h0M174 140h0M180 140h0M186 140h0M192 140h0M198 140h0M204 139h0M257 128h0M155 133h0M161 134h0M167 134h0M173 134h0M179 134h0M186 134h0M192 134h0M255 123h0M257 122h0M259 120h0M156 127h0M162 128h0M168 128h0M174 128h0M180 128h0M252 118h0M255 117h0M257 116h0M259 114h0M157 121h0M163 122h0M169 122h0M249 113h0M252 112h0M255 110h0M258 109h0M259 108h0M148 114h0M154 115h0M243 109h0M247 108h0M250 106h0M253 105h0M256 104h0M258 102h0M140 107h0M146 108h0M151 108h0M241 103h0M245 102h0M248 101h0M251 99h0M254 98h0M256 97h0M134 100h0M139 101h0M144 101h0M150 102h0M155 103h0M239 97h0M243 96h0M246 95h0M249 93h0M252 92h0M254 91h0M128 93h0M133 94h0M138 94h0M143 95h0M149 96h0M154 96h0M160 97h0M234 92h0M238 91h0M242 90h0M245 89h0M248 87h0M250 86h0M252 84h0M129 86h0M133 87h0M138 88h0M143 89h0M149 90h0M154 90h0M160 91h0M233 86h0M237 85h0M241 84h0M244 82h0M247 81h0M249 80h0M251 78h0M126 79h0M130 80h0M134 81h0M139 82h0M144 83h0M149 84h0M155 85h0M161 85h0M167 85h0M233 80h0M237 79h0M240 77h0M243 76h0M245 75h0M247 73h0M124 72h0M127 74h0M131 75h0M135 76h0M140 77h0M145 78h0M151 78h0M156 79h0M162 79h0M168 80h0M233 73h0M126 67h0M129 68h0M133 69h0M138 70h0M142 71h0M147 72h0M153 73h0M158 74h0M164 74h0M170 74h0M230 68h0M233 67h0M236 66h0M132 63h0M136 64h0M140 65h0M145 66h0M150 67h0M155 68h0M161 68h0M167 69h0M173 69h0M179 69h0M227 63h0M230 62h0M233 61h0M235 59h0M236 58h0M136 58h0M139 59h0M143 61h0M148 62h0M153 62h0M158 63h0M164 64h0M170 64h0M176 64h0M182 64h0M224 59h0M227 57h0M229 56h0M231 54h0M139 54h0M143 55h0M147 56h0M152 57h0M157 58h0M162 59h0M168 59h0M174 59h0M180 59h0M218 55h0M221 54h0M224 52h0M226 51h0M143 50h0M147 51h0M151 52h0M156 53h0M161 54h0M167 54h0M173 55h0M221 48h0M148 46h0M151 47h0M155 49h0M160 49h0M166 50h0M190 51h0M150 42h0M152 43h0M156 44h0M160 45h0M189 47h0M195 46h0M183 44h0M189 43h0M194 43h0M183 41h0M187 40h0M192 40h0M185 38h0"/>
-                    <radialGradient id="mg-glow"><stop offset="0" stop-color="#e8452c" stop-opacity=".3"/><stop offset="1" stop-color="#e8452c" stop-opacity="0"/></radialGradient>
-                  </defs>
-                  <g transform="rotate(-9 180 122)"><circle class="mg-sunglow" cx="299.5" cy="139" r="34" fill="url(#mg-glow)"/><ellipse class="mg-orbit mg-orbit-back" cx="180" cy="122" rx="138" ry="34"/></g>
-                  <circle cx="185" cy="122" r="84" fill="#14141218"/>
-                  <circle class="mg-sphere" cx="180" cy="115" r="84"/>
-                  <g clip-path="url(#mg-earth)">
-                    <g class="mg-lines"><ellipse cx="180" cy="115" rx="30" ry="84"/><ellipse cx="180" cy="115" rx="62" ry="84"/><path d="M96 115h168M104 78h152M104 152h152"/></g>
-                    <use class="mg-land" href="#mg-dots"/>
-                    <ellipse class="mg-night mg-night-fill" cx="60" cy="115" rx="80" ry="130"/>
-                    <g clip-path="url(#mg-dark)"><use class="mg-land mg-land-night" href="#mg-dots"/></g>
-                  </g>
-                  <circle class="mg-rim" cx="180" cy="115" r="84"/>
-                  <g transform="rotate(-9 180 122)"><ellipse class="mg-orbit" cx="180" cy="122" rx="138" ry="34" clip-path="url(#mg-front)"/><circle class="mg-sun" cx="299.5" cy="139" r="7.5"/></g>
-                  <g class="mg-tag mg-tag-asleep" transform="translate(122 73)"><circle r="3"/><rect x="-39" y="-8" width="32" height="15" rx="3.5"/><text x="-23" y="2.6">SFO</text></g>
-                  <g class="mg-tag" transform="translate(226 57)"><circle r="3"/><rect x="7" y="-8" width="32" height="15" rx="3.5"/><text x="23" y="2.6">LDN</text></g>
-                  <g class="mg-note" transform="translate(30 44) rotate(-6)"><text>Let them</text><text y="15">sleep.</text><path d="M1 22q24 5 46-1"/></g>
-                </svg></div>
-                <div class="exhibit-bottomline"><span>Same planet. Different plans.</span><img class="tiny-spark" src="/favicon.svg" alt="" width="18" height="18"></div>
-              </div>
-              <div class="project-body">
-                <div class="project-identity"><div><img src="/meridian/assets/app-icon.png" width="28" height="28" alt=""><h3 id="meridian-name">Meridian</h3></div><span class="platform">iPhone &amp; iPad</span></div>
-                <p class="project-hook" id="meridian-hook">Your quick call.<br class="desktop-break"> Their deep sleep.</p>
-                <p class="project-description" id="meridian-description">A world clock with one band per city. Slide through time before you interrupt someone else's tomorrow.</p>
-                <span class="project-cta">Explore Meridian <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="/neverpressstart/" class="app-row">
+            <span class="app-name">Never Press Start</span>
+            <span class="app-tag-slot"><span class="tag">Mac</span></span>
+            <span class="app-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+                <line x1="4" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+              </svg>
+            </span>
+          </a>
 
-          <article class="project project-pulse">
-            <a class="project-link" href="/weeklypulse/" aria-labelledby="pulse-name pulse-hook" aria-describedby="pulse-description">
-              <div class="exhibit pulse-exhibit" aria-hidden="true">
-                <div class="exhibit-topline"><span>04 / A little perspective</span><span class="exhibit-corner">↗</span></div>
-                <div class="pulse-art">
-                  <div class="week-slip slip-back"><span>LAST WEEK</span><div class="mini-bars"><i></i><i></i><i></i><i></i></div></div>
-                  <div class="week-slip slip-front"><span>A WEEK IN YOUR LIFE</span>
-                    <svg class="pulse-chart" viewBox="0 0 270 220" fill="none">
-                      <g stroke="#d8d6e3" stroke-width="1"><path d="m135 35 85 75-85 75-85-75Z"/><path d="m135 60 57 50-57 50-57-50Z"/><path d="m135 85 28 25-28 25-28-25Z"/><path d="M135 35v150M50 110h170"/></g>
-                      <g class="chart-shape"><path d="m135 47 67 63-67 55-48-55Z" fill="#9c8ddc" fill-opacity=".23" stroke="#8270bf" stroke-width="2"/><circle cx="135" cy="47" r="5" fill="#4e8bf5"/><circle cx="202" cy="110" r="5" fill="#22b889"/><circle cx="135" cy="165" r="5" fill="#ef7879"/><circle cx="87" cy="110" r="5" fill="#9b59b6"/></g>
-                      <g font-size="10" font-family="system-ui, sans-serif" fill="#646071" text-anchor="middle"><text x="135" y="18">WORK</text><text x="245" y="114">PLAY</text><text x="135" y="211">LOVE</text><text x="23" y="114">HEALTH</text></g>
-                    </svg>
-                    <div class="slip-footer"><span class="four-dots"><i></i><i></i><i></i><i></i></span><span>A moment to check in.</span></div>
-                  </div>
-                  <div class="pulse-sticker">Life has<br /><em>more than<br />one axis.</em><svg viewBox="0 0 80 12"><path d="M2 8Q35 1 78 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-                </div>
-                <div class="exhibit-bottomline"><span>Work. Play. Love. Health.</span><img class="tiny-spark" src="/favicon.svg" alt="" width="18" height="18" /></div>
-              </div>
-              <div class="project-body">
-                <div class="project-identity"><div><img src="/weeklypulse/assets/app-icon.png" width="28" height="28" alt="" /><h3 id="pulse-name">Weekly Pulse</h3></div><span class="platform">iPhone &amp; iPad</span></div>
-                <p class="project-hook" id="pulse-hook">What would your last<br class="desktop-break" /> twelve weeks look like?</p>
-                <p class="project-description" id="pulse-description">A private weekly check-in for the four parts of your life. A little time now, a clearer picture later.</p>
-                <span class="project-cta">Explore Weekly Pulse <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="/meridian/" class="app-row">
+            <span class="app-name">Meridian</span>
+            <span class="app-tag-slot"><span class="tag">iPhone, iPad</span></span>
+            <span class="app-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+                <line x1="4" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+              </svg>
+            </span>
+          </a>
 
-          <article class="project project-pluck">
-            <a class="project-link" href="/pluckit/" aria-labelledby="pluck-name pluck-hook" aria-describedby="pluck-description">
-              <div class="exhibit pluck-exhibit" aria-hidden="true">
-                <div class="exhibit-topline"><span>05 / Less busywork</span><span class="exhibit-corner">↗</span></div>
-                <div class="pluck-art">
-                  <div class="source-note">
-                    <div class="note-toolbar"><span class="window-dots">● ● ●</span><span>something-worth-keeping.png</span></div>
-                    <div class="note-content"><span class="note-eyebrow">NOTE TO SELF</span><p>Good ideas turn up<br />in unexpected places.</p><span class="source-highlight">Keep the good bits.</span><div class="fake-lines"><i></i><i></i></div></div>
-                    <span class="crop crop-tl"></span><span class="crop crop-tr"></span><span class="crop crop-bl"></span><span class="crop crop-br"></span>
-                  </div>
-                  <div class="lifted-text">Keep the good bits.<svg class="pluck-cursor" viewBox="0 0 32 36"><path d="m3 2 24 19-12 1-6 10Z" fill="#22221e" stroke="#fffef8" stroke-width="2"/></svg></div>
-                  <div class="pluck-caption"><svg viewBox="0 0 62 33"><path d="M3 5c5 25 26 30 50 12m-13 0 14-1-4 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Picture in. Text out.</span></div>
-                </div>
-                <div class="exhibit-bottomline"><span>A small escape for trapped text.</span><img class="tiny-spark" src="/favicon.svg" alt="" width="18" height="18" /></div>
-              </div>
-              <div class="project-body">
-                <div class="project-identity"><div><img src="/pluckit/assets/app-icon.png" width="28" height="28" alt="" /><h3 id="pluck-name">PluckIt</h3></div><span class="platform">Mac</span></div>
-                <p class="project-hook" id="pluck-hook">That text doesn’t have to<br class="desktop-break" /> stay in the picture.</p>
-                <p class="project-description" id="pluck-description">Turn screenshots and photos into editable text. All on your Mac, without the retyping.</p>
-                <span class="project-cta">Explore PluckIt <span aria-hidden="true">↗</span></span>
-              </div>
-            </a>
-          </article>
+          <a href="/weeklypulse/" class="app-row">
+            <span class="app-name">Weekly Pulse</span>
+            <span class="app-tag-slot"><span class="tag">iPhone, iPad</span></span>
+            <span class="app-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+                <line x1="4" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+              </svg>
+            </span>
+          </a>
 
-
+          <a href="/pluckit/" class="app-row">
+            <span class="app-name">PluckIt</span>
+            <span class="app-tag-slot"><span class="tag">Mac</span></span>
+            <span class="app-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+                <line x1="4" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+              </svg>
+            </span>
+          </a>
         </div>
-        <div class="collection-end"><span class="end-line"></span><p>A small collection. Always room for another good idea.</p><span class="end-line"></span></div>
-      </section>
-
-      <section class="maker" aria-labelledby="maker-title">
-        <div class="maker-heading"><img src="/assets/img/profile.jpeg" alt="Dulanga Jayawardena" width="64" height="64" loading="lazy" /><div><h2 id="maker-title">Hello, I’m Dulanga.</h2><div class="maker-note"><a href="https://dulangaj.com">A little more about me <span aria-hidden="true">↗</span></a></div></div></div>
       </section>
     </main>
-    <footer class="site-footer"><p>© 2026 Dully Labs</p><span>Made in Hong Kong - and wherever I happen to be this weekend</span><div class="footer-links"><a href="/notes/">Notes</a><a href="mailto:hello@dullylabs.com">Say hello <span aria-hidden="true">↗</span></a></div></footer>
+
+    <section class="notes-sheet" aria-labelledby="notes-heading">
+      <h2 id="notes-heading" class="notes-title">Notes</h2>
+      <a href="/notes/launch-at-login-ad-hoc-signed-macos-apps/" class="note-row">
+        <span class="note-tag-slot"><span class="note-tag">Note</span></span>
+        <span class="note-title">Launch at login for ad-hoc-signed macOS apps</span>
+        <span class="note-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
+            <line x1="4" y1="12" x2="19" y2="12" />
+            <polyline points="13 6 19 12 13 18" />
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <footer class="site-footer">
+      <a href="#top" class="footer-mark" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="butt" aria-hidden="true">
+          <line x1="12" y1="2" x2="12" y2="22" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+        </svg>
+      </a>
+      <span class="footer-copy">© 2026 Dully Labs</span>
+      <a href="mailto:hello@dullylabs.com" class="footer-email">hello@dullylabs.com</a>
+    </footer>
   </div>
+
+  <script>
+    (function () {
+      try {
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) return;
+
+        // Scroll-triggered staggered reveal for app rows and notes sheet
+        if ('IntersectionObserver' in window) {
+          document.documentElement.classList.add('js-reveal-ready');
+          var appRows = Array.prototype.slice.call(document.querySelectorAll('.app-row'));
+          var notesSheet = document.querySelector('.notes-sheet');
+
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var el = entry.target;
+                if (el.classList.contains('app-row')) {
+                  var idx = appRows.indexOf(el);
+                  el.style.transitionDelay = (idx * 80) + 'ms';
+                }
+                el.classList.add('is-visible');
+                observer.unobserve(el);
+              }
+            });
+          }, { threshold: 0.12 });
+
+          appRows.forEach(function (row) { observer.observe(row); });
+          if (notesSheet) observer.observe(notesSheet);
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-reveal-ready');
+      }
+    })();
+  </script>
 </body>
 </html>
