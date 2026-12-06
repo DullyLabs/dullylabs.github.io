@@ -924,7 +924,9 @@
 
     /* Responsive */
     @media (min-width: 1000px) {
-      .apps-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .apps-section { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      .project-link:nth-of-type(even) { margin-top: 46px; }
+      .project-link:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 20px); }
       .exhibit { height: 440px; }
       .project-body { min-height: auto; padding: 32px 0 30px; }
     }
