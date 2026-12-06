@@ -219,8 +219,9 @@
 
     /* Apps Gallery */
     .apps-section {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: 40px;
     }
 
     .sr-only {
@@ -922,6 +923,12 @@
     }
 
     /* Responsive */
+    @media (min-width: 1000px) {
+      .apps-section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .exhibit { height: 440px; }
+      .project-body { min-height: auto; padding: 32px 0 30px; }
+    }
+
     @media (max-width: 700px) {
       :root {
         --gutter: 18px;
@@ -1343,29 +1350,20 @@
           document.documentElement.classList.add('js-animate');
         }
 
-        // Activate exhibit animations when scrolling through the middle of the viewport
-        // Works dynamically for any number of .project-link blocks
-        if (reducedMotion || !('IntersectionObserver' in window)) return;
-
-        var cards = document.querySelectorAll('.project-link');
-        if (!cards.length) return;
+        // Touch screens have no hover: play a card's animation while its illustration
+        // is between the middle and the top quarter of the screen.
+        if (reducedMotion || !('IntersectionObserver' in window) || !matchMedia('(hover: none)').matches) return;
 
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-active');
-            } else {
-              entry.target.classList.remove('is-active');
-            }
+            entry.target.closest('.project-link').classList.toggle('is-active', entry.isIntersecting);
           });
-        }, {
-          rootMargin: '-32% 0px -32% 0px',
-          threshold: 0.05
-        });
+        }, { rootMargin: '-25% 0px -50% 0px' });
 
-        cards.forEach(function (card) {
-          observer.observe(card);
-        });
+        // Wait for the first scroll, so cards already in the band on load don't animate unseen.
+        addEventListener('scroll', function () {
+          document.querySelectorAll('.project-link .exhibit').forEach(function (exhibit) { observer.observe(exhibit); });
+        }, { once: true, passive: true });
       } catch (e) {
         // Fail silently; all content remains visible
       }
