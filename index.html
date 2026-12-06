@@ -127,7 +127,7 @@
       display: flex;
       align-items: center;
       gap: 17px;
-      padding-top: 8px;
+      padding-top: 2px;
     }
 
     .nav-link {
@@ -777,14 +777,15 @@
       font-weight: 400;
       font-size: clamp(29px, 2.5vw, 36px);
       line-height: 1.18;
-      text-wrap: pretty;
+      text-wrap: balance;
       letter-spacing: -0.8px;
       color: var(--ink);
     }
 
     .project-description {
       margin: 13px 0 0;
-      max-width: 48ch;
+      max-width: 58ch;
+      text-wrap: pretty;
       color: var(--muted);
       font-size: 13px;
       line-height: 23px;
@@ -816,6 +817,8 @@
       line-height: 1.35;
       color: var(--muted);
     }
+
+    .nowrap { white-space: nowrap; }
 
     .founder-portrait {
       display: inline-block;
@@ -925,9 +928,15 @@
       transform: scaleX(1);
     }
 
-    a:focus-visible {
+    ::selection {
+      background: #dfe6d0;
+      color: #252720;
+    }
+
+    a:focus-visible:not(.project-link) {
       outline: 2px solid var(--ink);
-      outline-offset: 5px;
+      outline-offset: 4px;
+      border-radius: 2px;
     }
 
     .nav-link, .footer-link, .studio-cta {
@@ -935,6 +944,8 @@
       display: inline-flex;
       align-items: center;
     }
+
+    .nav-link::after, .footer-link::after { bottom: 6px; }
 
     @media (prefers-color-scheme: dark) {
       .gmb-exhibit { background: #b9c5a8; }
@@ -1352,7 +1363,7 @@
 
       <section class="studio-section" aria-label="About Dully Labs">
         <p class="studio-copy">
-          Dully Labs is the one-person studio of
+          Dully Labs is the <span class="nowrap">one-person</span> studio of
           <img class="founder-portrait" src="/assets/img/profile.jpeg" alt="Dulanga Jayawardena" width="65" height="65" />
           <a class="founder-link" href="https://dulangaj.com">Dulanga Jayawardena</a>.
         </p>
