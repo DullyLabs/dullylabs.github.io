@@ -14,7 +14,7 @@ Then open `http://localhost:4173`.
 
 ## Homepage
 
-`index.html` is self-contained (inline styles and script) and was designed with Juice (tryjuice.ai). To add an app, copy an `a.app-row`. Other pages use `assets/home.css` and `assets/theme.js`.
+`index.html` is self-contained (inline styles and script) and was designed with Juice (tryjuice.ai). To add or remove an app, add or delete its `a.project-link` block; nothing else depends on how many there are. Other pages use `assets/home.css` and `assets/theme.js`.
 
 The share card (`assets/img/og.png`) is rendered from `og.html`; the comment at the top of that file has the headless Chrome command to regenerate it.
 

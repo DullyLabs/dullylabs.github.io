@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <link rel="canonical" href="https://dullylabs.com/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dully Labs · Apps for humans made in Hong Kong</title>
-  <meta name="description" content="Dully Labs is a one-person app studio in Hong Kong making Minibus Commuter, Never Press Start, Meridian, Weekly Pulse and PluckIt for iPhone, Apple Watch, iPad and Mac." />
+  <title>Dully Labs · Small software for simple, daily joys</title>
+  <meta name="description" content="Dully Labs is a one-person app studio in Hong Kong, run by Dulanga Jayawardena, making small apps for iPhone, Apple Watch, iPad and Mac." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dullylabs.com/" />
   <meta property="og:site_name" content="Dully Labs" />
   <meta property="og:title" content="Dully Labs" />
-  <meta property="og:description" content="Dully Labs is a one-person app studio in Hong Kong making Minibus Commuter, Never Press Start, Meridian, Weekly Pulse and PluckIt for iPhone, Apple Watch, iPad and Mac." />
+  <meta property="og:description" content="Dully Labs is a one-person app studio in Hong Kong, run by Dulanga Jayawardena, making small apps for iPhone, Apple Watch, iPad and Mac." />
   <!-- Share card rendered from /og.html (see its header comment); bump ?v= here and on twitter:image after re-rendering. -->
   <meta property="og:image" content="https://dullylabs.com/assets/img/og.png?v=3" />
   <meta property="og:image:type" content="image/png" />
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="The Dully Labs asterisk and wordmark with the words Small apps. Interesting possibilities. Beside them, a little cabinet holding a green minibus, a weekly radar chart and a note with its text being lifted out." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dully Labs" />
-  <meta name="twitter:description" content="Dully Labs is a one-person app studio in Hong Kong making Minibus Commuter, Never Press Start, Meridian, Weekly Pulse and PluckIt for iPhone, Apple Watch, iPad and Mac." />
+  <meta name="twitter:description" content="Dully Labs is a one-person app studio in Hong Kong, run by Dulanga Jayawardena, making small apps for iPhone, Apple Watch, iPad and Mac." />
   <meta name="twitter:image" content="https://dullylabs.com/assets/img/og.png?v=3" />
   <meta name="twitter:image:alt" content="The Dully Labs asterisk and wordmark with the words Small apps. Interesting possibilities. Beside them, a little cabinet holding a green minibus, a weekly radar chart and a note with its text being lifted out." />
   <meta name="theme-color" content="#f6f3ec" />
@@ -27,49 +27,33 @@
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,700;1,9..40,400&family=Libre+Baskerville:wght@400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #e8e8e8;
-      --bg-sheet: #ffffff;
-      --ink: #000000;
-      --ink-date: #111111;
-      --muted: #999999;
-      --muted-label: #aaaaaa;
-      --pill-dark-bg: #000000;
-      --pill-dark-fg: #ffffff;
-      --pill-muted-bg: #999999;
-      --pill-muted-fg: #ffffff;
-      --btn-hero-bg: #000000;
-      --btn-hero-fg: #e8e8e8;
-      --tag-bg: #f2f2f2;
-      --tag-fg: #000000;
-      --tag-note-bg: #dddddd;
-      --tag-note-fg: #000000;
-      --photo-bg: #d8d8d8;
+      --bg: #ffffff;
+      --surface: #f6f6f6;
+      --ink: #252720;
+      --ink-strong: #000000;
+      --muted: #7c7d77;
+      --rule: #eeeeee;
+      --shadow-hover: 0 8px 25px rgba(37, 39, 32, 0.06);
+      --serif: "Tinos", Georgia, "Times New Roman", serif;
+      --sans: "Arimo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --col-max: 1316px;
+      --gutter: 61px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg-page: #141414;
-        --bg-sheet: #1f1f1f;
-        --ink: #f5f5f5;
-        --ink-date: #e0e0e0;
-        --muted: #8a8a8a;
-        --muted-label: #777777;
-        --pill-dark-bg: #f5f5f5;
-        --pill-dark-fg: #111111;
-        --pill-muted-bg: #3a3a3a;
-        --pill-muted-fg: #f5f5f5;
-        --btn-hero-bg: #f5f5f5;
-        --btn-hero-fg: #141414;
-        --tag-bg: #2c2c2c;
-        --tag-fg: #f5f5f5;
-        --tag-note-bg: #333333;
-        --tag-note-fg: #f5f5f5;
-        --photo-bg: #2a2a2a;
+        --bg: #141512;
+        --surface: #1e201b;
+        --ink: #f1f0ea;
+        --ink-strong: #ffffff;
+        --muted: #9a9b94;
+        --rule: #2a2c26;
+        --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.38);
       }
     }
 
@@ -79,17 +63,17 @@
 
     html {
       scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       margin: 0;
-      padding: 16px;
-      background-color: var(--bg-page);
+      background: var(--bg);
       color: var(--ink);
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 400;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.6;
     }
 
     a {
@@ -97,708 +81,1293 @@
       text-decoration: none;
     }
 
-    .page-frame {
-      max-width: 1408px;
+    img, svg {
+      display: block;
+    }
+
+    .page {
+      width: min(var(--col-max), calc(100% - (var(--gutter) * 2)));
       margin: 0 auto;
-    }
-
-    .sheet {
-      background-color: var(--bg-sheet);
-      border-radius: 16px;
-      padding: 0 32px 16px;
-    }
-
-    .notes-sheet {
-      background-color: var(--bg-sheet);
-      border-radius: 14px;
-      margin-top: 16px;
-      padding: 22px 32px;
     }
 
     /* Header */
     .site-header {
-      height: 77px;
+      height: 130px;
+      padding-top: 40px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
     }
 
     .brand-mark {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      margin-left: -7px;
-      color: var(--ink);
+      border-radius: 3px;
+      overflow: hidden;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .brand-mark svg {
-      width: 29px;
-      height: 29px;
-      display: block;
+    .brand-mark img {
+      width: 36px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 3px;
     }
 
-    .brand-name {
-      font-family: 'Libre Baskerville', Georgia, serif;
-      font-size: 21px;
-      line-height: 26px;
-      font-weight: 400;
-      color: var(--ink);
-      margin: 0;
+    .brand-mark:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
     }
 
-    .pill-wrap {
-      display: inline-flex;
+    .site-nav {
+      display: flex;
       align-items: center;
-      min-height: 44px;
+      gap: 17px;
+      padding-top: 8px;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 27px;
-      padding: 6px 14px;
-      border-radius: 25px;
+    .nav-link {
+      position: relative;
       font-size: 13px;
-      line-height: 16px;
       font-weight: 400;
-      white-space: nowrap;
-      transition: transform 160ms ease, background-color 150ms ease, color 150ms ease;
+      color: var(--ink);
+      padding-bottom: 2px;
     }
 
-    .pill:hover {
-      transform: scale(1.02);
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.18s ease;
     }
 
-    .pill:active {
-      transform: scale(0.97);
-      transition-duration: 120ms;
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
     }
 
-    .pill--dark {
-      background-color: var(--pill-dark-bg);
-      color: var(--pill-dark-fg);
-    }
-
-    .pill--muted {
-      background-color: var(--pill-muted-bg);
-      color: var(--pill-muted-fg);
+    .nav-link:focus-visible {
+      outline: none;
     }
 
     /* Hero */
     .hero {
-      min-height: 762px;
-      padding-top: 127px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      min-height: 567px;
+      display: grid;
+      place-items: center;
+      padding: 40px 0 80px;
+    }
+
+    .hero-statement {
+      margin: 0;
+      max-width: 950px;
       text-align: center;
-    }
-
-    .portrait-frame {
-      width: 317px;
-      height: 317px;
-      border-radius: 50%;
-      overflow: hidden;
-      background-color: var(--photo-bg);
-      flex-shrink: 0;
-      animation: portraitFade 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 250ms ease;
-    }
-
-    .portrait-frame:hover img {
-      transform: scale(1.03);
-    }
-
-    .hero-headline {
-      margin: 32px 0 0;
-      font-size: 47px;
-      line-height: 49px;
-      font-weight: 300;
-      letter-spacing: -1.6px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(38px, 4.3vw, 62px);
+      line-height: 1.145;
+      letter-spacing: -1.8px;
       color: var(--ink);
-    }
-
-    .hero-line-mask {
-      display: block;
-      overflow: hidden;
     }
 
     .hero-line {
       display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
     }
 
-    .hero-line--1 {
-      animation: lineReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+    .hero-line-inner {
+      display: block;
     }
 
-    .hero-line--2 {
-      animation: lineReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+    /* JS-enhanced load animations (never hides content without JS) */
+    .js-animate .site-header {
+      opacity: 0;
+      animation: fadeIn 400ms ease forwards;
     }
 
-    .hero-copy {
-      margin: 24px 0 0;
-      max-width: 390px;
-      font-size: 16px;
-      line-height: 22px;
-      font-weight: 400;
-      color: var(--muted);
-      animation: fadeSimple 400ms ease 970ms both;
+    .js-animate .hero-line-inner {
+      transform: translateY(30px);
+      opacity: 0;
+      animation: heroRise 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .hero-btn {
-      margin-top: 20px;
-      width: 126px;
-      height: 27px;
-      padding: 4px 14px;
-      border-radius: 24px;
-      background-color: var(--btn-hero-bg);
-      color: var(--btn-hero-fg);
-      font-size: 14px;
-      line-height: 18px;
-      font-weight: 400;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 160ms ease;
-      animation: fadeSimple 400ms ease 1070ms both;
+    .js-animate .hero-line:nth-child(1) .hero-line-inner { animation-delay: 200ms; }
+    .js-animate .hero-line:nth-child(2) .hero-line-inner { animation-delay: 340ms; }
+    .js-animate .hero-line:nth-child(3) .hero-line-inner { animation-delay: 480ms; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
     }
 
-    .hero-btn:hover {
-      transform: scale(1.02);
+    @keyframes heroRise {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
 
-    .hero-btn:active {
-      transform: scale(0.97);
-      transition-duration: 120ms;
-    }
-
-    /* Apps Section */
-    .section-header {
-      margin-top: 19px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 22px;
-      line-height: 28px;
-      font-weight: 400;
-      color: var(--ink);
-    }
-
-    .app-list {
-      margin-top: 38px;
+    /* Apps Gallery */
+    .apps-section {
       display: flex;
       flex-direction: column;
     }
 
-    .app-row {
-      min-height: 62px;
-      display: grid;
-      grid-template-columns: 1fr auto 28px;
-      column-gap: 16px;
-      align-items: center;
-      padding: 8px 0;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    .app-name {
-      font-size: 22px;
-      line-height: 28px;
-      font-weight: 400;
-      color: var(--ink);
-      padding-right: 16px;
+    .project-link {
+      display: block;
+      border-radius: 3px;
+      margin-bottom: 56px;
+      outline: none;
     }
 
-    .app-tag-slot {
+    .project-link:focus-visible .exhibit {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* Exhibit Mat */
+    .exhibit {
+      height: 675px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      color: #252720;
+      transition: box-shadow 0.35s ease;
+    }
+
+    .gmb-exhibit { background: #dfe6d0; }
+    .neverpressstart-exhibit { background: #e8d9cf; }
+    .meridian-exhibit { background: #ded8cb; color: #141412; }
+    .pulse-exhibit { background: #e6e1f0; }
+    .pluck-exhibit { background: #ede7bb; }
+
+    .exhibit-topline,
+    .exhibit-bottomline {
+      position: absolute;
+      left: 23px;
+      right: 23px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      color: #252720;
     }
 
-    .tag {
+    .exhibit-topline {
+      top: 26px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .exhibit-corner {
       display: inline-flex;
       align-items: center;
-      background-color: var(--tag-bg);
-      color: var(--tag-fg);
-      border-radius: 24px;
-      padding: 7px 10px;
-      font-size: 11px;
-      line-height: 14px;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      transition: transform 0.25s ease;
+    }
+
+    .exhibit-bottomline {
+      bottom: 25px;
+      font-size: 13px;
       font-weight: 400;
-      white-space: nowrap;
+      letter-spacing: 0.3px;
     }
 
-    .app-arrow {
-      display: flex;
-      justify-content: flex-end;
-      color: var(--ink);
-      transition: transform 180ms ease;
-    }
-
-    .app-arrow svg,
-    .note-arrow svg {
-      width: 16px;
-      height: 16px;
+    .tiny-spark {
       display: block;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #252720;
     }
 
-    .app-row:hover .app-arrow {
-      transform: translateX(4px);
+    /* Exhibit Scenes */
+    .gmb-art,
+    .pulse-art,
+    .pluck-art {
+      position: absolute;
+      width: 460px;
+      height: 310px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
     }
 
-
-    /* Notes Section */
-    .notes-title {
-      margin: 0 0 39px;
-      font-size: 22px;
-      line-height: 28px;
-      font-weight: 400;
-      color: var(--ink);
+    /* 1. Minibus Commuter */
+    .road {
+      position: absolute;
+      left: -600px;
+      right: -600px;
+      top: 232px;
+      height: 26px;
+      background: #55605a;
+      border-top: 3px solid #3f4a44;
     }
 
-    .note-row {
-      min-height: 64px;
+    .road::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 11px;
+      border-top: 3px dashed #d9d2ad;
+    }
+
+    .stop-plate {
+      position: absolute;
+      left: 352px;
+      top: 82px;
+      width: 52px;
+      padding: 5px 4px 6px;
+      background: #00734f;
+      color: #f9f4da;
+      text-align: center;
+      font-size: 7px;
+      letter-spacing: 0.6px;
+      line-height: 1.3;
+      border-radius: 3px;
+      box-shadow: 0 8px 18px #2b3a2e26;
+    }
+
+    .stop-plate b {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .stop-plate::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 4px;
+      height: 118px;
+      margin-left: -2px;
+      background: #7a7f74;
+    }
+
+    .gmb-bus {
+      position: absolute;
+      left: 36px;
+      top: 106px;
+      width: 340px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wheel {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gmb-sticker {
+      position: absolute;
+      left: 44px;
+      top: 50px;
+      transform: rotate(-6deg);
+      color: #3f5a35;
+      font: 500 19px/1.1 var(--serif);
+      transition: opacity 0.3s ease;
+    }
+
+    .gmb-sticker em { font-style: normal; }
+    .gmb-sticker svg { width: 80px; margin-top: 3px; }
+
+    /* 2. Never Press Start */
+    .neverpressstart-art {
+      position: absolute;
+      width: min(280px, 85%);
+      height: 240px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .neverpressstart-plinth {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 165px;
+      height: 29px;
+      border-radius: 50%;
+      background: #66564a;
+      box-shadow: 0 9px 0 #473c34, 0 18px 22px #473c3426;
+    }
+
+    .neverpressstart-button {
+      position: absolute;
+      left: 30%;
+      width: 40%;
+      top: 127px;
+      height: 45px;
       display: grid;
-      grid-template-columns: 130px 1fr auto;
-      column-gap: 10px;
-      align-items: center;
-      padding: 8px 0;
+      place-items: center;
+      border-radius: 50%;
+      background: #bd372e;
+      color: #fff3e5;
+      border: 2px solid #d55648;
+      box-shadow: 0 10px 0 #812820, 0 14px 0 5px #b4a08b;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
     }
 
-    .note-tag-slot {
+    .neverpressstart-dome {
+      position: absolute;
+      left: 13%;
+      right: 13%;
+      top: 13px;
+      height: 167px;
+      border: 2px solid #fff9eeaa;
+      border-bottom-color: #fff9ee66;
+      border-radius: 100px 100px 22px 22px;
+      background: linear-gradient(110deg, #fffdf540, transparent 45%, #fffdf526);
+      box-shadow: inset 8px 2px 12px #fff9ee33;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .neverpressstart-dome::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 32px;
+      width: 20px;
+      height: 76px;
+      border-left: 5px solid #fffdf599;
+      border-radius: 50%;
+      transform: rotate(15deg);
+    }
+
+    .neverpressstart-label {
+      position: absolute;
+      top: 215px;
+      width: 100%;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+    }
+
+    .neverpressstart-label span {
+      display: block;
+      margin-top: 3px;
+      font: 500 12px var(--serif);
+      letter-spacing: 0;
+    }
+
+    /* 3. Meridian */
+    .meridian-art {
+      position: absolute;
+      inset: 60px 24px 60px;
       display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meridian-globe {
+      width: min(590px, 100%);
+      height: 100%;
+      overflow: visible;
+    }
+
+    .mg-sphere { fill: #f6f2e8; }
+    .mg-lines { fill: none; stroke: #14141216; stroke-width: 0.8; }
+    .mg-land { fill: none; stroke: #1c1b18; stroke-width: 2.5; stroke-linecap: round; }
+    .mg-land-night { stroke: #6f6b62; }
+    .mg-night-fill { fill: #1c1b18; }
+    .mg-rim { fill: none; stroke: #14141240; stroke-width: 0.8; }
+    .mg-orbit { fill: none; stroke: #e8452c; stroke-width: 1.1; stroke-dasharray: 5 5; }
+    .mg-orbit-back { opacity: 0.4; }
+    .mg-sun, .mg-tag circle { fill: #e8452c; }
+    .mg-tag rect { fill: #f6f2e8; stroke: #14141233; stroke-width: 0.8; }
+    .mg-tag text { font: 600 7px/1 var(--sans); letter-spacing: 0.14em; fill: #1c1b18; text-anchor: middle; }
+    .mg-tag-asleep rect { fill: #1c1b18; stroke: #f6f2e84d; }
+    .mg-tag-asleep text { fill: #a8a397; }
+    .mg-note text { font: 500 13.5px/1 var(--serif); fill: #57524a; }
+    .mg-note path { fill: none; stroke: #57524a; stroke-width: 1.2; stroke-linecap: round; }
+    .mg-night, .mg-sun, .mg-sunglow { transform-box: view-box; }
+    .mg-night { transform-origin: 180px 115px; transform: translateX(0) rotate(10deg); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mg-night, .mg-sun, .mg-sunglow { transition: transform 0.6s ease; }
+      .mg-tag-asleep rect { transition: fill 0.3s ease 0.25s, stroke 0.3s ease 0.25s; }
+      .mg-tag-asleep text { transition: fill 0.1s ease 0.35s; }
+    }
+
+    /* 4. Weekly Pulse */
+    .week-slip {
+      position: absolute;
+      background: #fffdf9;
+      box-shadow: 0 12px 24px #483c5a16;
+      border: 1px solid #ffffff99;
+      border-radius: 3px;
+    }
+
+    .slip-back {
+      width: 184px;
+      height: 203px;
+      top: 51px;
+      left: 65px;
+      transform: rotate(-13deg);
+      padding: 15px;
+      font-size: 8px;
+      letter-spacing: 1px;
+      color: #797082;
+      background: #f4f1f8;
+    }
+
+    .mini-bars {
+      height: 105px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      padding-top: 25px;
+    }
+
+    .mini-bars i { width: 19px; height: 80%; background: #9fb8e8; border-radius: 3px; }
+    .mini-bars i:nth-child(2) { height: 50%; background: #97d4bf; }
+    .mini-bars i:nth-child(3) { height: 68%; background: #e8a6a6; }
+    .mini-bars i:nth-child(4) { height: 40%; background: #c7a4d2; }
+
+    .slip-front {
+      width: 235px;
+      top: 23px;
+      left: 119px;
+      padding: 17px 11px 11px;
+      transform: rotate(6deg);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slip-front > span {
+      display: block;
+      text-align: center;
+      letter-spacing: 1.5px;
+      font-size: 8px;
+      color: #6c6576;
+    }
+
+    .pulse-chart { width: 100%; margin: 11px 0 8px; }
+    .chart-shape { transform-origin: 135px 110px; transition: transform 0.65s ease; }
+
+    .slip-footer {
+      border-top: 1px solid #e9e6eb;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #757079;
+      font-size: 7px;
+    }
+
+    .four-dots { display: flex; gap: 4px; }
+    .four-dots i { width: 5px; height: 5px; border-radius: 50%; background: #4e8bf5; }
+    .four-dots i:nth-child(2) { background: #22b889; }
+    .four-dots i:nth-child(3) { background: #ef7879; }
+    .four-dots i:nth-child(4) { background: #9b59b6; }
+
+    .pulse-sticker {
+      position: absolute;
+      left: 310px;
+      top: 172px;
+      transform: rotate(-11deg);
+      color: #5d5079;
+      font: 500 19px/1.1 var(--serif);
+    }
+
+    .pulse-sticker em { font-style: normal; }
+    .pulse-sticker svg { width: 80px; margin-top: 3px; }
+
+    /* 5. PluckIt */
+    .source-note {
+      position: absolute;
+      width: 290px;
+      height: 223px;
+      left: 66px;
+      top: 31px;
+      background: #fffdf2;
+      transform: rotate(-7deg);
+      box-shadow: 0 12px 25px #625a2f18;
+    }
+
+    .note-toolbar {
+      height: 28px;
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border-bottom: 1px solid #e7e4d8;
+      color: #787669;
+      font-size: 7px;
+    }
+
+    .window-dots { font-size: 6px; color: #c5c1ae; }
+    .note-content { padding: 18px 24px; }
+    .note-eyebrow { font-size: 7px; letter-spacing: 1.8px; color: #898271; }
+    .note-content p { font: 500 19px/1.35 var(--serif); margin: 9px 0; color: #252720; }
+    .source-highlight { display: inline-block; background: #f1e59b; color: #6f6643; font-size: 15px; padding: 0 4px; }
+    .fake-lines { display: grid; gap: 7px; margin-top: 12px; }
+    .fake-lines i { height: 3px; background: #e9e6d8; width: 92%; }
+    .fake-lines i:last-child { width: 65%; }
+
+    .crop { position: absolute; width: 10px; height: 10px; border-color: #8b855e; border-style: solid; }
+    .crop-tl { top: -5px; left: -5px; border-width: 1px 0 0 1px; }
+    .crop-tr { top: -5px; right: -5px; border-width: 1px 1px 0 0; }
+    .crop-bl { bottom: -5px; left: -5px; border-width: 0 0 1px 1px; }
+    .crop-br { bottom: -5px; right: -5px; border-width: 0 1px 1px 0; }
+
+    .lifted-text {
+      position: absolute;
+      top: 167px;
+      left: 153px;
+      padding: 7px 13px;
+      background: #f4db48;
+      color: #36311c;
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: -0.7px;
+      white-space: nowrap;
+      transform: rotate(3deg);
+      box-shadow: 0 7px 0 #776b1820, 0 14px 24px #6457181a;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    .pluck-cursor {
+      position: absolute;
+      bottom: -28px;
+      right: 7px;
+      width: 29px;
+      height: 33px;
+      transition: opacity 0.3s ease;
+    }
+
+    .pluck-caption {
+      position: absolute;
+      top: 246px;
+      left: 183px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transform: rotate(-4deg);
+      color: #6d6232;
+      font: 500 15px var(--serif);
+    }
+
+    .pluck-caption svg { width: 48px; margin-top: -21px; }
+
+    /* Exhibit Interactions: Focus, Active (scroll), and Hover */
+    .project-link:is(:focus-visible, .is-active) .exhibit { box-shadow: var(--shadow-hover); }
+    .project-link:is(:focus-visible, .is-active) .exhibit-corner { transform: translate(3px, -3px); }
+    .project-link:is(:focus-visible, .is-active) .gmb-bus { transform: translateX(14px); }
+    .project-link:is(:focus-visible, .is-active) .wheel { transform: rotate(60deg); }
+    .project-link:is(:focus-visible, .is-active) .neverpressstart-dome { transform: translateY(-7px); }
+    .project-link:is(:focus-visible, .is-active) .slip-front { transform: rotate(0deg) translateY(-6px); }
+    .project-link:is(:focus-visible, .is-active) .chart-shape { transform: scale(0.86, 1.1); }
+    .project-link:is(:focus-visible, .is-active) .lifted-text { transform: translate(7px, -12px) rotate(-1deg); box-shadow: 0 12px 0 #776b1812, 0 20px 26px #64571820; }
+    .project-link:is(:focus-visible, .is-active) .mg-night { transform: translateX(-30px) rotate(0deg); }
+    .project-link:is(:focus-visible, .is-active) :is(.mg-sun, .mg-sunglow) { transform: translate(-17px, 6px); }
+    .project-link:is(:focus-visible, .is-active) .mg-tag-asleep rect { fill: #f6f2e8; stroke: #14141233; }
+    .project-link:is(:focus-visible, .is-active) .mg-tag-asleep text { fill: #1c1b18; }
+
+    @media (hover: hover) {
+      .project-link:hover .exhibit { box-shadow: var(--shadow-hover); }
+      .project-link:hover .exhibit-corner { transform: translate(3px, -3px); }
+      .project-link:hover .gmb-bus { transform: translateX(14px); }
+      .project-link:hover .wheel { transform: rotate(60deg); }
+      .project-link:hover .neverpressstart-dome { transform: translateY(-7px); }
+      .project-link:hover .slip-front { transform: rotate(0deg) translateY(-6px); }
+      .project-link:hover .chart-shape { transform: scale(0.86, 1.1); }
+      .project-link:hover .lifted-text { transform: translate(7px, -12px) rotate(-1deg); box-shadow: 0 12px 0 #776b1812, 0 20px 26px #64571820; }
+      .project-link:hover .mg-night { transform: translateX(-30px) rotate(0deg); }
+      .project-link:hover :is(.mg-sun, .mg-sunglow) { transform: translate(-17px, 6px); }
+      .project-link:hover .mg-tag-asleep rect { fill: #f6f2e8; stroke: #14141233; }
+      .project-link:hover .mg-tag-asleep text { fill: #1c1b18; }
+    }
+
+    /* Information Strip */
+    .project-body {
+      margin-top: 24px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 49px 0 44px;
+      min-height: 297px;
+      display: flex;
+      flex-direction: column;
       justify-content: flex-start;
     }
 
-    .note-tag {
-      display: inline-flex;
+    .project-identity {
+      display: flex;
       align-items: center;
-      background-color: var(--tag-note-bg);
-      color: var(--tag-note-fg);
-      border-radius: 24px;
-      padding: 12px 10px;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-identity-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .app-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 7px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+    }
+
+    .app-icon-wrap img,
+    .app-icon-wrap svg {
+      width: 40px;
+      height: 40px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .project-name {
+      margin: 0;
+      font-family: var(--sans);
       font-size: 13px;
-      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: var(--ink);
+    }
+
+    .platform {
+      color: var(--muted);
+      font-size: 10px;
       font-weight: 400;
+      border: 1px solid var(--rule);
+      padding: 2px 9px;
+      border-radius: 20px;
       white-space: nowrap;
     }
 
-    .note-title {
-      font-size: 22px;
-      line-height: 28px;
+    .project-hook {
+      margin: 19px 0 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(29px, 2.5vw, 36px);
+      line-height: 1.14;
+      letter-spacing: -0.8px;
+      color: var(--ink);
+    }
+
+    .project-description {
+      margin: 13px 0 0;
+      max-width: 435px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 23px;
+    }
+
+    /* Studio Section */
+    .studio-section {
+      padding: 84px 0 161px;
+      border-bottom: 1px solid var(--rule);
+      text-align: center;
+    }
+
+    .studio-copy {
+      margin: 0 auto;
+      max-width: 870px;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 44px;
+      letter-spacing: -0.8px;
+      color: var(--ink);
+    }
+
+    .studio-copy + .studio-copy {
+      margin-top: 12px;
+    }
+
+    .founder-portrait {
+      display: inline-block;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      vertical-align: middle;
+      margin: -6px 8px 0;
+      background: var(--surface);
+      filter: grayscale(100%);
+    }
+
+    .founder-link {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--rule);
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .founder-link:hover,
+    .founder-link:focus-visible {
+      text-decoration-color: currentColor;
+    }
+
+    .studio-cta-wrap {
+      margin-top: 38px;
+    }
+
+    .studio-cta {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 14px;
       font-weight: 400;
       color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      transition: text-decoration-thickness 0.15s ease;
     }
 
-    .note-arrow {
-      color: var(--ink);
-      transition: transform 180ms ease;
-    }
-
-    .note-row:hover .note-arrow {
-      transform: translateX(4px);
+    .studio-cta:hover,
+    .studio-cta:focus-visible {
+      text-decoration-thickness: 2px;
+      outline: none;
     }
 
     /* Footer */
     .site-footer {
-      margin-top: 16px;
-      padding: 0 32px 27px;
+      min-height: 148px;
+      padding: 42px 0 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 29px;
-      font-size: 14px;
-      line-height: 18px;
-      font-weight: 400;
-      color: var(--ink);
+      gap: 24px;
     }
 
-    .footer-mark {
-      display: inline-flex;
+    .footer-left {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      margin-left: -6px;
+      gap: 20px;
+    }
+
+    .copyright {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-strong);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .footer-link {
+      position: relative;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      padding-bottom: 2px;
+      transition: color 0.18s ease;
+    }
+
+    .footer-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.18s ease;
+    }
+
+    .footer-link:hover,
+    .footer-link:focus-visible {
       color: var(--ink);
+      outline: none;
     }
 
-    .footer-mark svg {
-      width: 23px;
-      height: 23px;
-      display: block;
+    .footer-link:hover::after,
+    .footer-link:focus-visible::after {
+      transform: scaleX(1);
     }
 
-    /* Keyframes */
-    @keyframes portraitFade {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    @keyframes lineReveal {
-      from {
-        transform: translateY(105%);
-      }
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeSimple {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    /* Scroll reveal classes applied only via JS when supported */
-    .js-reveal-ready .app-row {
-      opacity: 0;
-      transition: opacity 400ms ease;
-    }
-
-    .js-reveal-ready .app-row.is-visible {
-      opacity: 1;
-    }
-
-    .js-reveal-ready .app-row .app-arrow {
-      transform: translateX(-8px);
-      transition: transform 300ms ease 100ms;
-    }
-
-    .js-reveal-ready .app-row.is-visible .app-arrow {
-      transform: translateX(0);
-    }
-
-    .js-reveal-ready .app-row.is-visible:hover .app-arrow {
-      transform: translateX(4px);
-      transition: transform 180ms ease;
-    }
-
-    .js-reveal-ready .notes-sheet {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 500ms ease, transform 500ms ease;
-    }
-
-    .js-reveal-ready .notes-sheet.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive <= 700px */
+    /* Responsive */
     @media (max-width: 700px) {
-      body {
-        padding: 10px;
-      }
-
-      .sheet {
-        border-radius: 12px;
-        padding: 0 16px 16px;
-      }
-
-      .notes-sheet {
-        border-radius: 12px;
-        padding: 22px 16px;
+      :root {
+        --gutter: 18px;
       }
 
       .site-header {
-        height: 65px;
+        height: 96px;
+        padding-top: 26px;
       }
 
-      .brand-name {
-        font-size: 18px;
-        line-height: 22px;
-      }
-
-      .pill {
+      .nav-link {
         font-size: 11px;
-        line-height: 14px;
       }
 
       .hero {
-        min-height: 620px;
-        padding-top: 78px;
+        min-height: 390px;
+        padding: 24px 0 48px;
       }
 
-      .portrait-frame {
-        width: 240px;
-        height: 240px;
+      .hero-statement {
+        font-size: 38px;
+        line-height: 44px;
+        letter-spacing: -1.1px;
       }
 
-      .hero-headline {
-        font-size: 34px;
-        line-height: 36px;
-        letter-spacing: -1px;
+      .hero-line {
+        display: inline;
+        overflow: visible;
       }
 
-      .hero-copy {
-        font-size: 14px;
+      .hero-line-inner {
+        display: inline;
+      }
+
+      .exhibit {
+        height: 430px;
+      }
+
+      .exhibit-topline,
+      .exhibit-bottomline {
+        left: 18px;
+        right: 18px;
+        font-size: 10px;
+      }
+
+      .exhibit-topline { top: 18px; }
+      .exhibit-bottomline { bottom: 18px; }
+
+      .gmb-art,
+      .pulse-art {
+        transform: translate(-50%, -50%) scale(0.86);
+      }
+
+      .pluck-art {
+        transform: translate(-50%, -50%) scale(0.68);
+      }
+
+      .neverpressstart-art {
+        transform: translate(-50%, -50%) scale(0.86);
+      }
+
+      .meridian-art {
+        inset: 44px 4px 34px;
+      }
+
+      .project-body {
+        padding: 35px 0 32px;
+        min-height: auto;
+      }
+
+      .project-hook {
+        font-size: 29px;
+        line-height: 1.15;
+      }
+
+      .project-description {
+        font-size: 12px;
         line-height: 20px;
+        max-width: 390px;
       }
 
-      .app-row {
-        grid-template-columns: auto 1fr;
-        grid-template-rows: auto auto;
-        gap: 12px;
-        padding: 12px 0;
+      .studio-section {
+        padding: 64px 0 96px;
       }
 
-      .app-name {
-        grid-column: 1 / -1;
-        font-size: 18px;
-        line-height: 24px;
-        padding-right: 0;
+      .studio-copy {
+        font-size: 28px;
+        line-height: 36px;
+        letter-spacing: -0.6px;
       }
 
-      .app-tag-slot {
-        justify-content: flex-start;
-      }
-
-      .tag {
-        font-size: 9px;
-        line-height: 12px;
-      }
-
-      .app-arrow {
-        display: none;
-      }
-
-
-      .note-row {
-        grid-template-columns: 65px 1fr auto;
-      }
-
-      .note-title {
-        font-size: 17px;
-        line-height: 22px;
+      .founder-portrait {
+        width: 50px;
+        height: 50px;
+        margin: -4px 6px 0;
       }
 
       .site-footer {
-        padding: 0 16px 27px;
-        flex-wrap: wrap;
-        gap: 12px;
-        font-size: 11px;
-        line-height: 15px;
-      }
-
-      .footer-copy,
-      .footer-email {
-        flex-basis: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: auto;
+        padding: 32px 0 44px;
       }
     }
 
+    /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .portrait-frame,
-      .hero-line--1,
-      .hero-line--2,
-      .hero-copy,
-      .hero-btn {
+      html { scroll-behavior: auto; }
+      .js-animate .site-header,
+      .js-animate .hero-line-inner {
         animation: none !important;
-      }
-
-      .pill,
-      .hero-btn,
-      .portrait-frame img,
-      .app-arrow,
-      .note-arrow {
-        transition: color 150ms ease, background-color 150ms ease !important;
-      }
-
-      .pill:hover,
-      .pill:active,
-      .hero-btn:hover,
-      .hero-btn:active,
-      .portrait-frame:hover img,
-      .app-row:hover .app-arrow,
-      .note-row:hover .note-arrow {
+        opacity: 1 !important;
         transform: none !important;
       }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .exhibit {
+        transition: box-shadow 150ms ease !important;
+      }
+      .project-link .gmb-bus,
+      .project-link .wheel,
+      .project-link .neverpressstart-dome,
+      .project-link .chart-shape,
+      .project-link .exhibit-corner,
+      .project-link .mg-night,
+      .project-link .mg-sun,
+      .project-link .mg-sunglow {
+        transform: none !important;
+      }
+      .project-link .slip-front { transform: rotate(6deg) !important; }
+      .project-link .lifted-text { transform: rotate(3deg) !important; }
     }
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dullylabs.com/#organization","name":"Dully Labs","url":"https://dullylabs.com/","logo":"https://dullylabs.com/apple-touch-icon.png","email":"hello@dullylabs.com"},{"@type":"WebSite","@id":"https://dullylabs.com/#website","name":"Dully Labs","url":"https://dullylabs.com/","publisher":{"@id":"https://dullylabs.com/#organization"}}]}</script>
 </head>
-<body id="top">
-  <div class="page-frame">
-    <main class="sheet">
-      <header class="site-header">
-        <a href="/" class="brand-mark" aria-label="Dully Labs home">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="butt" aria-hidden="true">
-            <line x1="12" y1="2" x2="12" y2="22" />
-            <line x1="2" y1="12" x2="22" y2="12" />
-            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-            <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
-          </svg>
-        </a>
-        <p class="brand-name">Dully Labs</p>
-        <div class="pill-wrap">
-          <a href="mailto:hello@dullylabs.com" class="pill pill--dark">Contact</a>
-        </div>
-      </header>
+<body>
+  <div class="page">
+    <header class="site-header" id="top">
+      <a class="brand-mark" href="#top" aria-label="Dully Labs home">
+        <img src="/apple-touch-icon.png" alt="Dully Labs logo" width="36" height="36" />
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#apps">Apps</a>
+        <a class="nav-link" href="/notes/">Notes</a>
+      </nav>
+    </header>
 
+    <main>
       <section class="hero" aria-label="Introduction">
-        <div class="portrait-frame" id="hero-portrait">
-          <img
-            src="/assets/img/profile.jpeg"
-            alt="Dulanga Jayawardena"
-            width="317"
-            height="317"
-          >
-        </div>
-        <h1 class="hero-headline">
-          <span class="hero-line-mask"><span class="hero-line hero-line--1">Apps for humans</span></span>
-          <span class="hero-line-mask"><span class="hero-line hero-line--2">made in Hong Kong</span></span>
+        <h1 class="hero-statement">
+          <span class="hero-line"><span class="hero-line-inner">Dully Labs makes small software</span></span>
+          <span class="hero-line"><span class="hero-line-inner">for simple, daily joys. Made with care,</span></span>
+          <span class="hero-line"><span class="hero-line-inner">shipped with soul.</span></span>
         </h1>
-        <p class="hero-copy">
-          Dully Labs is a one-person app studio in Hong Kong, run by Dulanga Jayawardena.
-        </p>
-        <a href="https://dulangaj.com" class="hero-btn">About Me</a>
       </section>
 
-      <section aria-labelledby="apps-heading">
-        <div class="section-header">
-          <h2 id="apps-heading" class="section-title">Apps</h2>
-        </div>
+      <section class="apps-section" id="apps" aria-labelledby="apps-heading">
+        <h2 id="apps-heading" class="sr-only">Apps</h2>
 
-        <div class="app-list">
-          <a href="/minibus-commuter/" class="app-row">
-            <span class="app-name">Minibus Commuter</span>
-            <span class="app-tag-slot"><span class="tag">iPhone, Apple Watch</span></span>
-            <span class="app-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
-                <line x1="4" y1="12" x2="19" y2="12" />
-                <polyline points="13 6 19 12 13 18" />
+        <!-- Minibus Commuter -->
+        <a class="project-link project-gmb" href="/minibus-commuter/">
+          <div class="exhibit gmb-exhibit" aria-hidden="true">
+            <div class="exhibit-topline">
+              <span>Minibus Commuter</span>
+              <span class="exhibit-corner">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
+              </span>
+            </div>
+            <div class="gmb-art">
+              <div class="road"></div>
+              <div class="stop-plate"><b>小巴站</b>MINIBUS STOP</div>
+              <svg class="gmb-bus" viewBox="0 0 1100 440">
+                <ellipse cx="557" cy="387" rx="465" ry="22" fill="#142d20" opacity=".13"/>
+                <path d="M87 119Q88 78 139 76L840 68Q897 69 928 107L1000 205Q1024 222 1028 269L1028 339Q1026 365 993 365H80Q55 360 57 333L66 163Q67 131 87 119" fill="#f9f4da" stroke="#183e2d" stroke-width="4"/>
+                <path d="M89 120Q97 86 140 87L838 80Q879 80 905 114Z" fill="#00734f"/>
+                <path d="M65 252H1024V335Q1025 358 991 359H78Q56 356 59 334Z" fill="#00734f"/>
+                <path d="M59 328H1027V348Q1024 364 991 366H79Q55 361 59 348Z" fill="#234b34"/>
+                <g fill="#2f5246" stroke="#193c2e" stroke-width="6"><rect x="112" y="135" width="142" height="105" rx="10"/><rect x="270" y="135" width="142" height="105" rx="10"/><rect x="428" y="135" width="142" height="105" rx="10"/><rect x="586" y="135" width="142" height="105" rx="10"/><path d="M849 132H906L970 226H849Z"/></g>
+                <rect x="746" y="130" width="88" height="218" rx="5" fill="#ede5c8" stroke="#254b37" stroke-width="5"/><rect x="759" y="145" width="61" height="95" rx="4" fill="#2f5246"/><rect x="753" y="253" width="74" height="75" fill="#00734f"/><path d="M789 140V331" stroke="#34563b" stroke-width="3"/>
+                <path d="M79 290H109M939 284H1009" stroke="#eddfb0" stroke-width="15"/>
+                <g class="wheel" style="transform-origin:227px 349px"><circle cx="227" cy="349" r="57" fill="#1d2924" stroke="#f0e6c9" stroke-width="8"/><circle cx="227" cy="349" r="29" fill="#9eab99" stroke="#536355" stroke-width="9"/><path d="M227 325V373M203 349H251" stroke="#536355" stroke-width="7"/></g>
+                <g class="wheel" style="transform-origin:878px 349px"><circle cx="878" cy="349" r="57" fill="#1d2924" stroke="#f0e6c9" stroke-width="8"/><circle cx="878" cy="349" r="29" fill="#9eab99" stroke="#536355" stroke-width="9"/><path d="M878 325V373M854 349H902" stroke="#536355" stroke-width="7"/></g>
+                <text x="421" y="300" fill="#f6edd5" text-anchor="middle" font-size="30" font-weight="bold" letter-spacing="9">香港專線小巴</text>
+                <rect x="608" y="157" width="99" height="60" rx="3" fill="#fff9e5"/><text x="657" y="199" fill="#c8102e" text-anchor="middle" font-size="45" font-weight="bold">31</text>
               </svg>
-            </span>
-          </a>
+              <div class="gmb-sticker">Next one<br /><em>in 3 min.</em><svg viewBox="0 0 80 12"><path d="M2 8Q35 1 78 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            </div>
+            <div class="exhibit-bottomline">
+              <span>Kennedy Town → Causeway Bay.</span>
+              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-identity">
+              <div class="project-identity-left">
+                <span class="app-icon-wrap" aria-hidden="true" style="background:#00734f;">
+                  <svg viewBox="0 0 40 40" width="40" height="40">
+                    <rect width="40" height="40" rx="7" fill="#00734f"/>
+                    <rect x="7" y="11" width="26" height="16" rx="4" fill="#f9f4da"/>
+                    <rect x="7" y="21" width="26" height="6" rx="2" fill="#005c3f"/>
+                    <circle cx="13" cy="28" r="2.5" fill="#1d2924"/>
+                    <circle cx="27" cy="28" r="2.5" fill="#1d2924"/>
+                  </svg>
+                </span>
+                <h3 class="project-name">Minibus Commuter</h3>
+              </div>
+              <span class="platform">iPhone, Apple Watch</span>
+            </div>
+            <p class="project-hook">Your minibus, right on time.</p>
+            <p class="project-description">Get live arrival times for the minibuses you use. Save the stops you care about and see when your next bus is coming. Works with Siri, on iPhone and Apple Watch. Free, with no ads and no tracking.</p>
+          </div>
+        </a>
 
-          <a href="/neverpressstart/" class="app-row">
-            <span class="app-name">Never Press Start</span>
-            <span class="app-tag-slot"><span class="tag">Mac</span></span>
-            <span class="app-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
-                <line x1="4" y1="12" x2="19" y2="12" />
-                <polyline points="13 6 19 12 13 18" />
-              </svg>
-            </span>
-          </a>
+        <!-- Never Press Start -->
+        <a class="project-link project-neverpressstart" href="/neverpressstart/">
+          <div class="exhibit neverpressstart-exhibit" aria-hidden="true">
+            <div class="exhibit-topline">
+              <span>Never Press Start</span>
+              <span class="exhibit-corner">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
+              </span>
+            </div>
+            <div class="neverpressstart-art">
+              <div class="neverpressstart-plinth"></div>
+              <div class="neverpressstart-button">START</div>
+              <div class="neverpressstart-dome"></div>
+              <div class="neverpressstart-label">THE UNPRESSED BUTTON<span>In mint condition. Naturally.</span></div>
+            </div>
+            <div class="exhibit-bottomline">
+              <span>Doing nothing. Beautifully.</span>
+              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-identity">
+              <div class="project-identity-left">
+                <span class="app-icon-wrap" style="background:#e8d9cf;">
+                  <img src="/neverpressstart/assets/app-icon.png" alt="" width="40" height="40" />
+                </span>
+                <h3 class="project-name">Never Press Start</h3>
+              </div>
+              <span class="platform">Mac</span>
+            </div>
+            <p class="project-hook">A pomodoro timer that starts itself.</p>
+            <p class="project-description">A pomodoro timer for Mac that starts itself. Begin working and the timer starts; step away and time away from your Mac counts as a break. When a session ends, it fills the screen.</p>
+          </div>
+        </a>
 
-          <a href="/meridian/" class="app-row">
-            <span class="app-name">Meridian</span>
-            <span class="app-tag-slot"><span class="tag">iPhone, iPad</span></span>
-            <span class="app-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
-                <line x1="4" y1="12" x2="19" y2="12" />
-                <polyline points="13 6 19 12 13 18" />
+        <!-- Meridian -->
+        <a class="project-link project-meridian" href="/meridian/">
+          <div class="exhibit meridian-exhibit" aria-hidden="true">
+            <div class="exhibit-topline">
+              <span>Meridian</span>
+              <span class="exhibit-corner">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
+              </span>
+            </div>
+            <div class="meridian-art">
+              <svg class="meridian-globe" viewBox="0 0 360 230" role="presentation">
+                <defs>
+                  <clipPath id="mg-earth"><circle cx="180" cy="115" r="84"/></clipPath>
+                  <clipPath id="mg-front"><rect x="0" y="122" width="360" height="120"/></clipPath>
+                  <clipPath id="mg-dark"><ellipse class="mg-night" cx="60" cy="115" rx="80" ry="130"/></clipPath>
+                  <path id="mg-dots" d="M173 190h0M176 187h0M182 187h0M173 184h0M179 184h0M185 184h0M171 180h0M177 180h0M183 180h0M190 180h0M170 176h0M176 176h0M182 176h0M189 176h0M195 176h0M164 171h0M170 172h0M176 172h0M182 172h0M188 172h0M194 172h0M164 167h0M170 167h0M176 167h0M183 167h0M189 167h0M195 167h0M201 166h0M166 162h0M172 162h0M178 162h0M184 162h0M190 162h0M196 162h0M202 161h0M162 156h0M168 157h0M174 157h0M180 157h0M186 157h0M192 157h0M198 156h0M204 156h0M210 156h0M159 151h0M165 151h0M171 151h0M177 152h0M183 152h0M189 151h0M195 151h0M201 151h0M207 150h0M213 150h0M157 145h0M163 145h0M169 146h0M175 146h0M181 146h0M187 146h0M193 146h0M199 145h0M205 145h0M211 144h0M217 144h0M257 133h0M155 139h0M161 140h0M167 140h0M174 140h0M180 140h0M186 140h0M192 140h0M198 140h0M204 139h0M257 128h0M155 133h0M161 134h0M167 134h0M173 134h0M179 134h0M186 134h0M192 134h0M255 123h0M257 122h0M259 120h0M156 127h0M162 128h0M168 128h0M174 128h0M180 128h0M252 118h0M255 117h0M257 116h0M259 114h0M157 121h0M163 122h0M169 122h0M249 113h0M252 112h0M255 110h0M258 109h0M259 108h0M148 114h0M154 115h0M243 109h0M247 108h0M250 106h0M253 105h0M256 104h0M258 102h0M140 107h0M146 108h0M151 108h0M241 103h0M245 102h0M248 101h0M251 99h0M254 98h0M256 97h0M134 100h0M139 101h0M144 101h0M150 102h0M155 103h0M239 97h0M243 96h0M246 95h0M249 93h0M252 92h0M254 91h0M128 93h0M133 94h0M138 94h0M143 95h0M149 96h0M154 96h0M160 97h0M234 92h0M238 91h0M242 90h0M245 89h0M248 87h0M250 86h0M252 84h0M129 86h0M133 87h0M138 88h0M143 89h0M149 90h0M154 90h0M160 91h0M233 86h0M237 85h0M241 84h0M244 82h0M247 81h0M249 80h0M251 78h0M126 79h0M130 80h0M134 81h0M139 82h0M144 83h0M149 84h0M155 85h0M161 85h0M167 85h0M233 80h0M237 79h0M240 77h0M243 76h0M245 75h0M247 73h0M124 72h0M127 74h0M131 75h0M135 76h0M140 77h0M145 78h0M151 78h0M156 79h0M162 79h0M168 80h0M233 73h0M126 67h0M129 68h0M133 69h0M138 70h0M142 71h0M147 72h0M153 73h0M158 74h0M164 74h0M170 74h0M230 68h0M233 67h0M236 66h0M132 63h0M136 64h0M140 65h0M145 66h0M150 67h0M155 68h0M161 68h0M167 69h0M173 69h0M179 69h0M227 63h0M230 62h0M233 61h0M235 59h0M236 58h0M136 58h0M139 59h0M143 61h0M148 62h0M153 62h0M158 63h0M164 64h0M170 64h0M176 64h0M182 64h0M224 59h0M227 57h0M229 56h0M231 54h0M139 54h0M143 55h0M147 56h0M152 57h0M157 58h0M162 59h0M168 59h0M174 59h0M180 59h0M218 55h0M221 54h0M224 52h0M226 51h0M143 50h0M147 51h0M151 52h0M156 53h0M161 54h0M167 54h0M173 55h0M221 48h0M148 46h0M151 47h0M155 49h0M160 49h0M166 50h0M190 51h0M150 42h0M152 43h0M156 44h0M160 45h0M189 47h0M195 46h0M183 44h0M189 43h0M194 43h0M183 41h0M187 40h0M192 40h0M185 38h0"/>
+                  <radialGradient id="mg-glow"><stop offset="0" stop-color="#e8452c" stop-opacity=".3"/><stop offset="1" stop-color="#e8452c" stop-opacity="0"/></radialGradient>
+                </defs>
+                <g transform="rotate(-9 180 122)"><circle class="mg-sunglow" cx="299.5" cy="139" r="34" fill="url(#mg-glow)"/><ellipse class="mg-orbit mg-orbit-back" cx="180" cy="122" rx="138" ry="34"/></g>
+                <circle cx="185" cy="122" r="84" fill="#14141218"/>
+                <circle class="mg-sphere" cx="180" cy="115" r="84"/>
+                <g clip-path="url(#mg-earth)">
+                  <g class="mg-lines"><ellipse cx="180" cy="115" rx="30" ry="84"/><ellipse cx="180" cy="115" rx="62" ry="84"/><path d="M96 115h168M104 78h152M104 152h152"/></g>
+                  <use class="mg-land" href="#mg-dots"/>
+                  <ellipse class="mg-night mg-night-fill" cx="60" cy="115" rx="80" ry="130"/>
+                  <g clip-path="url(#mg-dark)"><use class="mg-land mg-land-night" href="#mg-dots"/></g>
+                </g>
+                <circle class="mg-rim" cx="180" cy="115" r="84"/>
+                <g transform="rotate(-9 180 122)"><ellipse class="mg-orbit" cx="180" cy="122" rx="138" ry="34" clip-path="url(#mg-front)"/><circle class="mg-sun" cx="299.5" cy="139" r="7.5"/></g>
+                <g class="mg-tag mg-tag-asleep" transform="translate(122 73)"><circle r="3"/><rect x="-39" y="-8" width="32" height="15" rx="3.5"/><text x="-23" y="2.6">SFO</text></g>
+                <g class="mg-tag" transform="translate(226 57)"><circle r="3"/><rect x="7" y="-8" width="32" height="15" rx="3.5"/><text x="23" y="2.6">LDN</text></g>
+                <g class="mg-note" transform="translate(30 44) rotate(-6)"><text>Let them</text><text y="15">sleep.</text><path d="M1 22q24 5 46-1"/></g>
               </svg>
-            </span>
-          </a>
+            </div>
+            <div class="exhibit-bottomline">
+              <span>Same planet. Different plans.</span>
+              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-identity">
+              <div class="project-identity-left">
+                <span class="app-icon-wrap" style="background:#ded8cb;">
+                  <img src="/meridian/assets/app-icon.png" alt="" width="40" height="40" />
+                </span>
+                <h3 class="project-name">Meridian</h3>
+              </div>
+              <span class="platform">iPhone, iPad</span>
+            </div>
+            <p class="project-hook">A world clock for people who care about other people's time.</p>
+            <p class="project-description">A world clock for iPhone and iPad. See the current time in every city that matters to you, organized in one calm view. Slide through time to see what it will be for each person.</p>
+          </div>
+        </a>
 
-          <a href="/weeklypulse/" class="app-row">
-            <span class="app-name">Weekly Pulse</span>
-            <span class="app-tag-slot"><span class="tag">iPhone, iPad</span></span>
-            <span class="app-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
-                <line x1="4" y1="12" x2="19" y2="12" />
-                <polyline points="13 6 19 12 13 18" />
-              </svg>
-            </span>
-          </a>
+        <!-- Weekly Pulse -->
+        <a class="project-link project-pulse" href="/weeklypulse/">
+          <div class="exhibit pulse-exhibit" aria-hidden="true">
+            <div class="exhibit-topline">
+              <span>Weekly Pulse</span>
+              <span class="exhibit-corner">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
+              </span>
+            </div>
+            <div class="pulse-art">
+              <div class="week-slip slip-back"><span>LAST WEEK</span><div class="mini-bars"><i></i><i></i><i></i><i></i></div></div>
+              <div class="week-slip slip-front">
+                <span>A WEEK IN YOUR LIFE</span>
+                <svg class="pulse-chart" viewBox="0 0 270 220" fill="none">
+                  <g stroke="#d8d6e3" stroke-width="1"><path d="m135 35 85 75-85 75-85-75Z"/><path d="m135 60 57 50-57 50-57-50Z"/><path d="m135 85 28 25-28 25-28-25Z"/><path d="M135 35v150M50 110h170"/></g>
+                  <g class="chart-shape"><path d="m135 47 67 63-67 55-48-55Z" fill="#9c8ddc" fill-opacity=".23" stroke="#8270bf" stroke-width="2"/><circle cx="135" cy="47" r="5" fill="#4e8bf5"/><circle cx="202" cy="110" r="5" fill="#22b889"/><circle cx="135" cy="165" r="5" fill="#ef7879"/><circle cx="87" cy="110" r="5" fill="#9b59b6"/></g>
+                  <g font-size="10" font-family="system-ui, sans-serif" fill="#646071" text-anchor="middle"><text x="135" y="18">WORK</text><text x="245" y="114">PLAY</text><text x="135" y="211">LOVE</text><text x="23" y="114">HEALTH</text></g>
+                </svg>
+                <div class="slip-footer"><span class="four-dots"><i></i><i></i><i></i><i></i></span><span>A moment to check in.</span></div>
+              </div>
+              <div class="pulse-sticker">Life has<br /><em>more than<br />one axis.</em><svg viewBox="0 0 80 12"><path d="M2 8Q35 1 78 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+            </div>
+            <div class="exhibit-bottomline">
+              <span>Work. Play. Love. Health.</span>
+              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-identity">
+              <div class="project-identity-left">
+                <span class="app-icon-wrap" style="background:#e6e1f0;">
+                  <img src="/weeklypulse/assets/app-icon.png" alt="" width="40" height="40" />
+                </span>
+                <h3 class="project-name">Weekly Pulse</h3>
+              </div>
+              <span class="platform">iPhone, iPad</span>
+            </div>
+            <p class="project-hook">A private weekly check-in.</p>
+            <p class="project-description">A private weekly check-in for iPhone and iPad. Rate four parts of your life — work, play, love, and health — and see how each one changes over the weeks.</p>
+          </div>
+        </a>
 
-          <a href="/pluckit/" class="app-row">
-            <span class="app-name">PluckIt</span>
-            <span class="app-tag-slot"><span class="tag">Mac</span></span>
-            <span class="app-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
-                <line x1="4" y1="12" x2="19" y2="12" />
-                <polyline points="13 6 19 12 13 18" />
-              </svg>
-            </span>
-          </a>
+        <!-- PluckIt -->
+        <a class="project-link project-pluck" href="/pluckit/">
+          <div class="exhibit pluck-exhibit" aria-hidden="true">
+            <div class="exhibit-topline">
+              <span>PluckIt</span>
+              <span class="exhibit-corner">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
+              </span>
+            </div>
+            <div class="pluck-art">
+              <div class="source-note">
+                <div class="note-toolbar"><span class="window-dots">● ● ●</span><span>something-worth-keeping.png</span></div>
+                <div class="note-content"><span class="note-eyebrow">NOTE TO SELF</span><p>Good ideas turn up<br />in unexpected places.</p><span class="source-highlight">Keep the good bits.</span><div class="fake-lines"><i></i><i></i></div></div>
+                <span class="crop crop-tl"></span><span class="crop crop-tr"></span><span class="crop crop-bl"></span><span class="crop crop-br"></span>
+              </div>
+              <div class="lifted-text">Keep the good bits.<svg class="pluck-cursor" viewBox="0 0 32 36"><path d="m3 2 24 19-12 1-6 10Z" fill="#22221e" stroke="#fffef8" stroke-width="2"/></svg></div>
+              <div class="pluck-caption"><svg viewBox="0 0 62 33"><path d="M3 5c5 25 26 30 50 12m-13 0 14-1-4 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Picture in. Text out.</span></div>
+            </div>
+            <div class="exhibit-bottomline">
+              <span>A small escape for trapped text.</span>
+              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-identity">
+              <div class="project-identity-left">
+                <span class="app-icon-wrap" style="background:#ede7bb;">
+                  <img src="/pluckit/assets/app-icon.png" alt="" width="40" height="40" />
+                </span>
+                <h3 class="project-name">PluckIt</h3>
+              </div>
+              <span class="platform">Mac</span>
+            </div>
+            <p class="project-hook">Pull text out of any picture.</p>
+            <p class="project-description">Pull editable text out of screenshots and photos on your Mac. Capture anything on screen and PluckIt turns it into text you can edit and use.</p>
+          </div>
+        </a>
+      </section>
+
+      <section class="studio-section" aria-label="About Dully Labs">
+        <p class="studio-copy">
+          Dully Labs is the one-person studio of
+          <img class="founder-portrait" src="/assets/img/profile.jpeg" alt="Dulanga Jayawardena" width="65" height="65" />
+          <a class="founder-link" href="https://dulangaj.com">Dulanga Jayawardena</a>.
+        </p>
+        <p class="studio-copy">
+          Apps are just the start — for more ideas, stories and software thinking, see Notes.
+        </p>
+        <div class="studio-cta-wrap">
+          <a class="studio-cta" href="/notes/">Read the notes</a>
         </div>
       </section>
     </main>
 
-    <section class="notes-sheet" aria-labelledby="notes-heading">
-      <h2 id="notes-heading" class="notes-title">Notes</h2>
-      <a href="/notes/launch-at-login-ad-hoc-signed-macos-apps/" class="note-row">
-        <span class="note-tag-slot"><span class="note-tag">Note</span></span>
-        <span class="note-title">Launch at login for ad-hoc-signed macOS apps</span>
-        <span class="note-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter">
-            <line x1="4" y1="12" x2="19" y2="12" />
-            <polyline points="13 6 19 12 13 18" />
-          </svg>
-        </span>
-      </a>
-    </section>
-
     <footer class="site-footer">
-      <a href="#top" class="footer-mark" aria-label="Back to top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="butt" aria-hidden="true">
-          <line x1="12" y1="2" x2="12" y2="22" />
-          <line x1="2" y1="12" x2="22" y2="12" />
-          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
-        </svg>
-      </a>
-      <span class="footer-copy">© 2026 Dully Labs</span>
-      <a href="mailto:hello@dullylabs.com" class="footer-email">hello@dullylabs.com</a>
+      <div class="footer-left">
+        <a class="brand-mark" href="#top" aria-label="Back to top">
+          <img src="/apple-touch-icon.png" alt="" width="36" height="36" />
+        </a>
+        <p class="copyright">© 2026 Dully Labs</p>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="/notes/">Notes</a>
+        <a class="footer-link" href="mailto:hello@dullylabs.com">hello@dullylabs.com</a>
+      </div>
     </footer>
   </div>
 
   <script>
     (function () {
       try {
-        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reducedMotion) return;
-
-        // Scroll-triggered staggered reveal for app rows and notes sheet
-        if ('IntersectionObserver' in window) {
-          document.documentElement.classList.add('js-reveal-ready');
-          var appRows = Array.prototype.slice.call(document.querySelectorAll('.app-row'));
-          var notesSheet = document.querySelector('.notes-sheet');
-
-          var observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                var el = entry.target;
-                if (el.classList.contains('app-row')) {
-                  var idx = appRows.indexOf(el);
-                  el.style.transitionDelay = (idx * 80) + 'ms';
-                }
-                el.classList.add('is-visible');
-                observer.unobserve(el);
-              }
-            });
-          }, { threshold: 0.12 });
-
-          appRows.forEach(function (row) { observer.observe(row); });
-          if (notesSheet) observer.observe(notesSheet);
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reducedMotion) {
+          document.documentElement.classList.add('js-animate');
         }
+
+        // Activate exhibit animations when scrolling through the middle of the viewport
+        // Works dynamically for any number of .project-link blocks
+        if (reducedMotion || !('IntersectionObserver' in window)) return;
+
+        var cards = document.querySelectorAll('.project-link');
+        if (!cards.length) return;
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-active');
+            } else {
+              entry.target.classList.remove('is-active');
+            }
+          });
+        }, {
+          rootMargin: '-32% 0px -32% 0px',
+          threshold: 0.05
+        });
+
+        cards.forEach(function (card) {
+          observer.observe(card);
+        });
       } catch (e) {
-        document.documentElement.classList.remove('js-reveal-ready');
+        // Fail silently; all content remains visible
       }
     })();
   </script>
