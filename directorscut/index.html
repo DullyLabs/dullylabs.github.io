@@ -69,7 +69,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .sb{position:relative}
 #stage0{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 #stage{position:relative;display:block;width:100%;height:100%;outline-offset:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent);opacity:0;transition:opacity .1s}
-#stage.ready{opacity:1}
+#stage.ready{opacity:1;touch-action:none;cursor:grab}
+#stage.ready:active{cursor:grabbing}
+.aside{position:absolute;z-index:2;pointer-events:none;transform:translate(-50%,-100%);background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:10px;font:600 clamp(11px,1vw,14px)/1.2 system-ui;white-space:nowrap;box-shadow:0 2px 10px #0004;opacity:0;transition:opacity .35s}
+.aside:after{content:"";position:absolute;left:50%;bottom:-4px;width:9px;height:9px;background:inherit;transform:translateX(-50%) rotate(45deg)}
 @media (pointer:coarse){.tg{height:48px}#theme,#menu{width:48px}}
 .rig{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px}
 .deck{display:contents}
@@ -169,7 +172,7 @@ h1{font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacin
 </svg>
 <div class="hero" id="hero">
 <header class="top"><button class="tg" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg class="i"><use href="#bars"/></svg></button><a class="wm" href="/" aria-label="Director's Cut, a Dully Labs app. Dully Labs home">Director's Cut</a><div><nav aria-label="Site"><a class="tg key" href="/directorscut/support/"><i></i>SUPPORT</a><a class="tg key" href="/directorscut/privacy/"><i></i>PRIVACY</a><a class="tg key" href="/"><i></i>DULLY LABS</a></nav><div><button class="tg" id="trk" aria-pressed="true" aria-keyshortcuts="T">Tracker <kbd>T</kbd></button><button class="tg" id="theme" aria-label="Switch theme" aria-keyshortcuts="L" title="Switch theme (L)"><svg class="i"><use href="#moon"/></svg></button></div></div><nav class="sheet" id="sheet" aria-label="Site" hidden><a href="/directorscut/support/">Support</a><a href="/directorscut/privacy/">Privacy</a><a href="/">Dully Labs</a></nav></header>
-<div class="sw" id="sw"><div class="sb" id="sb"><canvas id="stage0" aria-hidden="true"></canvas><canvas id="stage" tabindex="0" role="application" aria-label="Stage. Arrow keys or W A S D to walk, Space to jump, C to crouch."></canvas><canvas id="tracking" aria-hidden="true"></canvas></div></div>
+<div class="sw" id="sw"><div class="sb" id="sb"><canvas id="stage0" aria-hidden="true"></canvas><canvas id="stage" tabindex="0" role="application" aria-label="Stage. Drag to look around, tap to reset the view. Arrow keys or W A S D to walk, Space to jump, C to crouch."></canvas><canvas id="tracking" aria-hidden="true"></canvas></div></div>
 <div class="rig">
 <div class="ph"><div class="body" id="body"><i class="tl"></i><i class="di"></i><div class="scr"><div class="vfw"><canvas id="vf" role="img" aria-label="Phone viewfinder showing the live edit"></canvas><span class="rec"><i></i>REC</span><span class="zm" id="zm" aria-hidden="true">1×</span></div></div></div>
 <svg class="tri" viewBox="0 0 120 72" aria-hidden="true"><g stroke="currentColor" stroke-width="3" fill="none"><path d="M60 16L10 72M60 16v56M60 16l50 56"/><path d="M60 10l38 12" stroke-linecap="round"/><path d="M35 44h50" stroke-width="2" opacity=".6"/></g><g fill="currentColor"><circle cx="60" cy="12" r="5"/><circle cx="98" cy="22" r="2"/><ellipse cx="10" cy="70" rx="5" ry="2"/><ellipse cx="60" cy="70" rx="5" ry="2"/><ellipse cx="110" cy="70" rx="5" ry="2"/></g><rect x="42" width="36" height="7" rx="2" fill="#5a5a5e"/></svg></div>
@@ -615,7 +618,7 @@ let lastTrk='',lastTrkW=0;
 document.fonts?.addEventListener?.('loadingdone',()=>{lastTrk=''});
 function drawTracking(){
  sctx.setTransform(dpr(),0,0,dpr(),0,0);sctx.clearRect(0,0,sw,sh);
- if(trk){const[h,col]=overlay(sctx,r=>({x:((r.x-.5)*(16/9)/stageAr+.5)*sw,y:r.y*sh,w:r.w*(16/9)/stageAr*sw,h:r.h*sh}),D.deck==='W');const[t]=LOCK();sctx.font='500 10px '+FM;if(t!==lastTrk){lastTrk=t;lastTrkW=sctx.measureText(t).width}sctx.fillStyle=col;sctx.fillRect(h.x,h.y-16,lastTrkW+8,14);sctx.fillStyle='#0b0d0e';sctx.textBaseline='middle';sctx.textAlign='left';sctx.fillText(t,h.x+4,h.y-9)}
+ if(trk&&!tracking.hidden){const[h,col]=overlay(sctx,r=>({x:((r.x-.5)*(16/9)/stageAr+.5)*sw,y:r.y*sh,w:r.w*(16/9)/stageAr*sw,h:r.h*sh}),D.deck==='W');const[t]=LOCK();sctx.font='500 10px '+FM;if(t!==lastTrk){lastTrk=t;lastTrkW=sctx.measureText(t).width}sctx.fillStyle=col;sctx.fillRect(h.x,h.y-16,lastTrkW+8,14);sctx.fillStyle='#0b0d0e';sctx.textBaseline='middle';sctx.textAlign='left';sctx.fillText(t,h.x+4,h.y-9)}
 }
 function drawVFOverlay(r){
  const d=dpr(),cw=vf.width/d,ch=vf.height/d;vctx.setTransform(d,0,0,d,0,0);
@@ -783,15 +786,129 @@ async function upgrade3D(){
   return{side,thigh,shin,ankle,arm,elbow};
  });
 
- // 52 audience spheres collapsed into 2 instanced draw calls.
- const seats=[material('#3b2929'),material('#2a2020')];
- for(let row=0;row<2;row++){
-  const aud=new THREE.InstancedMesh(UNIT_SPHERE,seats[row],26);aud.receiveShadow=true;scene.add(aud);
-  for(let i=0;i<13;i++){
-   const x=(i-6)*.83,z=3.5+row*.65;
-   dummy.position.set(x,.18,z);dummy.rotation.set(0,0,0);dummy.scale.set(.23,.23,.23);dummy.updateMatrix();aud.setMatrixAt(i*2,dummy.matrix);
-   dummy.position.set(x,-.2,z);dummy.scale.set(.36,.36,.36*.65);dummy.updateMatrix();aud.setMatrixAt(i*2+1,dummy.matrix);
+ // Batch by shape, with per-instance colours. Only the nodding head moves.
+ const rounds=[],blocks=[],wheels=[],screens=[],chat=[];
+ const part=(batch,color,x,y,z,w,h,d,tilt=0)=>batch.push({color,x,y,z,w,h,d,tilt});
+ const rubber='#201b20',silver='#b8b2ae';
+ part(blocks,C.audience,0,-1.03,4.6,13,.1,3.2);
+ let nod;
+ for(let i=0;i<22;i++){
+  const col=i%11,x=(col-5)*.94,z=i<11?3.98:5.14;
+  const chair=i===9,mobile=i%5===1,notes=i===3,down=mobile||notes,lean=down ? .22 : i%3===0 ? .14 : 0;
+  const complexion=[C.skin,'#85472f','#d48b60','#563123','#edb482'][i%5];
+  const hair=[C.hair,silver,'#24181a',C.wood,'#ad512c','#191516'][i%6];
+  const shirt=[C.suit,C.plant,C.pot,C.caution,C.curtain,C.water,C.suitDark][i%7];
+  const w=.42+i%4*.045,y=.13+(i*3%7)*.038,hz=z-lean;
+  const block=(...args)=>part(blocks,...args),oval=(...args)=>part(rounds,...args);
+  block(C.audience2,x,-.52,z,.61,.09,.54);
+  block(chair?rubber:C.curtainFold,x,-.28,z+.24,.59,.53,.09);
+  for(const side of [-1,1]){
+   const leg=x+side*.14;
+   block(rubber,leg,-.43,z-.21,.2,.17,.49);
+   block(C.suitDark,leg,-.7,z-.39,.17,.45,.17);
+   block(rubber,leg,-.92,z-.46,.19,.11,.29);
+   if(chair){
+    const wx=x+side*.36;
+    part(wheels,silver,wx,-.64,z,1,1,1);
+    block(silver,wx,-.64,z,.03,.63,.03);
+    block(silver,wx,-.64,z,.03,.03,.63);
+    oval(rubber,wx,-.89,z-.45,.06,.09,.09);
+    block(rubber,wx,-.3,z-.05,.08,.06,.46);
+   }else block(C.audience,leg,-.76,z,.07,.44,.32);
+   oval(shirt,x+side*w*.46,-.18,hz,.095,.23,.11,-.42);
+   oval(complexion,x+side*(mobile ? .09 : .16),-.29,hz-.24,.073,.07,.09);
   }
+  oval(shirt,x,(y-.62)/2,z-lean/2,w/2,(y+.37)/2,.19,-lean*1.8);
+  oval(complexion,x,y,hz,.186,.21,.19);
+  if(i===5)nod=rounds.length-1;
+  oval(hair,x,y+.09,hz+(down ? .105 : .035),.202,i%4===0 ? .19 : .145,.2);
+  if(i%4===2)oval(hair,x,y+.13,hz+.2,.105,.11,.1);
+  if(i%4===3)oval(hair,x,y-.05,hz+.13,.2,.25,.1);
+  if(mobile){
+   oval('#acebff',x,y-.13,hz-.12,.09,.05,.075);
+   block(rubber,x,-.23,hz-.27,.16,.25,.035,-.5);
+   part(screens,'#93edff',x,-.218,hz-.248,.13,.21,.012,-.5);
+  }else if(notes){
+   block(C.screen,x,-.32,hz-.29,.36,.025,.29,-.32);
+   block(C.caution,x+.12,-.21,hz-.27,.025,.24,.025,.42);
+  }
+  if([1,3,7,9,13,19].includes(i))chat.push(new THREE.Vector3(x,y+.4,hz));
+ }
+ function place(m,i,p,dy=0,dz=0){
+  dummy.position.set(p.x,p.y+dy,p.z+dz);dummy.rotation.set(p.tilt,0,0);
+  dummy.scale.set(p.w,p.h,p.d);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+ }
+ function batch(geo,list,mat=material('#fff')){
+  const m=new THREE.InstancedMesh(geo,mat,list.length);
+  list.forEach((p,i)=>{place(m,i,p);m.setColorAt(i,new THREE.Color(p.color))});
+  scene.add(m);return m;
+ }
+ const crowd=batch(new THREE.SphereGeometry(1,9,6),rounds);
+ batch(UNIT_BOX,blocks);batch(UNIT_BOX,screens,new THREE.MeshBasicMaterial());
+ batch(new THREE.TorusGeometry(.31,.034,5,20).rotateY(PI/2),wheels);
+
+ const lines=['Is this on my phone?','I blinked. Cut that.','Zoom in on my good ear.','Who hired the tripod?','My thumb was in shot.','Do we clap in 4K?','That cut woke me up.','I wrote down “um”.','The mic gets a solo?','I came for the chairs.','My phone is taking notes.','Is there a snack break?','Was that on the test?','I need that slide.','My battery says bye.','I was filming my shoe.','Can we retake my laugh?','Even the plant has a mark.','I just waved at a lens.','Portrait? In this economy?'];
+ const bubble=document.createElement('span');
+ bubble.className='aside';bubble.setAttribute('aria-hidden','true');stage.parentNode.append(bubble);
+ let next=2,talker,margin=0,nodded=false;
+ function audience(view){
+  if(!rm||nodded){
+   const dip=rm?0:Math.max(0,Math.sin(T*3))**6;
+   for(const j of [nod,nod+1])place(crowd,j,rounds[j],-.055*dip,-.075*dip);
+   crowd.instanceMatrix.needsUpdate=true;nodded=!rm;
+  }
+  if(rm){bubble.hidden=true;return}
+  const visible=p=>{
+   _v0.copy(p).project(view);
+   return Math.abs(_v0.z)<1&&Math.abs(_v0.x)<1-margin&&_v0.y<1-80/sh&&_v0.y>-.94;
+  };
+  if(T>=next){
+   bubble.hidden=false;bubble.textContent=lines[Math.floor(R(0,lines.length))];
+   margin=(bubble.offsetWidth+6)/sw;
+   const options=chat.filter(visible);
+   talker=options[Math.floor(R(0,options.length))];next=T+(talker?4.6:.6);
+  }
+  bubble.hidden=!talker||!visible(talker);
+  if(!bubble.hidden){
+   bubble.style.left=(1+_v0.x)*50+'%';bubble.style.top=(1-_v0.y)*50+'%';
+   bubble.style.opacity=next-T>1.3?'1':'0';
+  }
+ }
+
+ const view=camera.clone();
+ let drag,yaw=0,pitch=0,vx=0,vy=0,released=0,prev=T;
+ stage.onpointerdown=e=>{
+  if(!gpu||drag||e.button!==0)return;
+  stage.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp};vx=vy=0;
+ };
+ stage.onpointermove=e=>{
+  if(e.pointerId!==drag?.id)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,dt=Math.max(12,e.timeStamp-drag.t);
+  if(!drag.moved&&Math.hypot(dx,dy)<6)return;
+  yaw=cl(yaw-dx*.006,-1.24,1.24);pitch=cl(pitch+dy*.004,-.1,.52);
+  vx=cl(-6*dx/dt,-1,1);vy=cl(4*dy/dt,-.55,.55);
+  drag={id:drag.id,x:e.clientX,y:e.clientY,t:e.timeStamp,moved:true};
+ };
+ stage.onpointerup=e=>{if(e.pointerId===drag?.id&&!drag.moved)yaw=pitch=0};
+ stage.onlostpointercapture=e=>{
+  if(e.pointerId!==drag?.id)return;
+  if(e.timeStamp-drag.t>90)vx=vy=0;
+  drag=null;released=T;
+ };
+ function orbit(){
+  const dt=T-prev;prev=T;
+  if(!drag&&!rm&&(yaw||pitch)){
+   const decay=Math.exp(-6*dt),back=T-released>3?Math.exp(-1.1*dt):1;
+   yaw=cl(yaw+vx*dt,-1.24,1.24)*back;pitch=cl(pitch+vy*dt,-.1,.52)*back;
+   vx*=decay;vy*=decay;
+   if(Math.abs(yaw)+Math.abs(pitch)<.0005)yaw=pitch=vx=vy=0;
+  }
+  if(!yaw&&!pitch)return camera;
+  const angle=Math.atan2(2.05,camZ)+pitch,r=Math.hypot(2.05,camZ),d=r*Math.cos(angle);
+  view.aspect=stageAr;view.updateProjectionMatrix();
+  view.position.set(d*Math.sin(yaw),1.65+r*Math.sin(angle),d*Math.cos(yaw));
+  view.lookAt(0,1.65-Math.max(0,pitch)*1.7,0);view.updateMatrixWorld();return view;
  }
 
  const fill=new THREE.HemisphereLight('#d9e4fa','#8d5436',.85);scene.add(fill,new THREE.AmbientLight('#f3cdb0',.6));
@@ -1045,10 +1162,14 @@ async function upgrade3D(){
 
  function render(r){
   const wideW=stageAr<16/9-1e-3?Math.round(stage.height*16/9):stage.width;
-  if(wideW*r.w>=vf.width*1.5&&stage.height*r.h>=vf.height*1.5){
+  const visitor=orbit();
+  // The fixed tracking boxes only align with the front view.
+  tracking.hidden=visitor!==camera;
+  audience(visitor);
+  if(visitor===camera&&wideW*r.w>=vf.width*1.5&&stage.height*r.h>=vf.height*1.5){
    if(wideW===stage.width){
     // Desktop 16:9: 1 scene + 1 vol + 1 composite, then crop viewfinder directly from stage.
-    renderCamera(camera,stage.width,stage.height,surface,stageVol);
+    renderCamera(visitor,stage.width,stage.height,surface,stageVol);
     vctx.setTransform(1,0,0,1,0,0);
     vctx.drawImage(stage,r.x*stage.width,r.y*stage.height,r.w*stage.width,r.h*stage.height,0,0,vf.width,vf.height);
    }else{
@@ -1059,12 +1180,12 @@ async function upgrade3D(){
     const sx=stageAr/(16/9);composite(stage.width,stage.height,(1-sx)*.5,0,sx,1);
    }
   }else{
-   // High zoom (4x TIGHT on phone or small window): render programCamera separately for full sharpness.
+   // Orbit and high zoom need an independent, fixed-angle program render.
    programCamera.copy(sourceCamera);programCamera.setViewOffset(W,H,r.x*W,r.y*H,r.w*W,r.h*H);
    programCamera.aspect=16/9;programCamera.updateProjectionMatrix();
    renderCamera(programCamera,vf.width,vf.height,programSurface,programVol);
    vctx.setTransform(1,0,0,1,0,0);vctx.drawImage(stage,0,stage.height-vf.height,vf.width,vf.height,0,0,vf.width,vf.height);
-   renderCamera(camera,stage.width,stage.height,surface,stageVol);
+   renderCamera(visitor,stage.width,stage.height,surface,stageVol);
   }
  }
 
