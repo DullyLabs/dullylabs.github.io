@@ -400,7 +400,7 @@ function physics(dt){
 }
 
 // ---------- tracker (Spotter, 10 Hz) ----------
-const TZ={x:.4008,y:.4008,w:.1983,h:.1983};
+const TZ={x:.375,y:.375,w:.25,h:.25};
 const ins=(r,f)=>({x:r.x+r.w*f,y:r.y+r.h*f,w:r.w*(1-2*f),h:r.h*(1-2*f)});
 const inside=(a,b)=>b.x>=a.x&&b.y>=a.y&&b.x+b.w<=a.x+a.w&&b.y+b.h<=a.y+a.h;
 const st={head:null,raw:null,subject:null,lost:false,speed:0,stat:true,inZ:false,near:true,bad:0,good:0,anc:null,pmx:null};
