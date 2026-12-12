@@ -68,7 +68,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .sw{position:relative;min-height:0;display:flex;align-items:flex-end;justify-content:center}
 .sb{position:relative}
 #stage0{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#stage{position:relative;display:block;width:100%;height:100%;outline-offset:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent);opacity:0;transition:opacity 80ms ease-out}
+#stage{position:relative;display:block;width:100%;height:100%;outline-offset:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent);opacity:0}
 #stage.ready{opacity:1}
 @media (pointer:coarse){.tg{height:48px}#theme,#menu{width:48px}}
 .rig{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px}
@@ -250,7 +250,7 @@ function bonk(spd){const dx=sp.x-800;
  if(Math.abs(kick)>4&&glass.s==0){glass={s:1,x:850,y:550,vx:160*Math.sign(kick),vy:-200,a:0,av:9*Math.sign(kick)}}}
 function splash(){puddle={x:glass.x,y:778,t:T};glass.s=2;glass.t=T}
 
-let gpu=null,gpuReadyAt=0,stage0Alive=true;
+let gpu=null,stage0Alive=true,upgrading=typeof WebGL2RenderingContext!=='undefined',stage0FirstDraw=0,stage0LastDraw=-1e9,stage0Dirty=true;
 const POSE={};
 function evalPose(){
  const g=1-sp.air;
@@ -600,13 +600,13 @@ const LOCK=()=>st.lost?['NO SUBJECT',C.tally]:st.inZ?['HEAD · IN ZONE',C.ok]:hi
 
 const vf=$('vf'),vctx=vf.getContext('2d'),zm=$('zm');
 const dpr=()=>Math.min(devicePixelRatio||1,1.5);
-function size(c,scale=dpr()){const w=Math.round(c.clientWidth*scale),h=Math.round(c.clientHeight*scale);if(c.width!=w||c.height!=h){c.width=w;c.height=h}}
+function size(c,scale=dpr()){const w=Math.round(c.clientWidth*scale),h=Math.round(c.clientHeight*scale);if(c.width!=w||c.height!=h){c.width=w;c.height=h;return true}return false}
 function layout(){
  const r=$('sw').getBoundingClientRect(),ar=phone()?1.35:16/9;let w=r.width,h=w/ar;if(h>r.height){h=r.height;w=h*ar}
  $('sb').style.width=w+'px';$('hero').style.setProperty('--sw',w+'px');$('sb').style.height=h+'px';
  sw=w;sh=h;stageAr=ar;camZ=phone()?13.5:11.8;syncCamBasis();dpRect=null;
  size(tracking);size(vf);
- if(stage0Alive)size(stage0);
+ if(stage0Alive&&size(stage0))stage0Dirty=true;
  if(gpu)gpu.resize(w,h,ar,camZ);
 }
 new ResizeObserver(layout).observe($('sw'));new ResizeObserver(layout).observe($('body'));
@@ -630,11 +630,10 @@ function renderAll(now){
   gpu.render(r);
   drawTracking();
   drawVFOverlay(r);
-  if(stage0Alive){
-   if(now-gpuReadyAt>110){stage0Alive=false;stage0.width=0;stage0.height=0;stage0.style.display='none'}
-   else drawStage0(s0ctx,stage0.width,stage0.height,stageAr,FULL);
-  }
- }else{
+  if(stage0Alive){stage0Alive=false;stage0.width=0;stage0.height=0;stage0.style.display='none'}
+ }else if(!upgrading||stage0Dirty||(now-stage0FirstDraw>=400&&now-stage0LastDraw>=100)){
+  if(!stage0FirstDraw)stage0FirstDraw=now;
+  stage0LastDraw=now;stage0Dirty=false;
   if(stage0Alive)drawStage0(s0ctx,stage0.width,stage0.height,stageAr,FULL);
   vctx.setTransform(1,0,0,1,0,0);drawStage0(vctx,vf.width,vf.height,16/9,r);
   drawTracking();
@@ -660,18 +659,18 @@ document.addEventListener('visibilitychange',run);
 layout();spot();renderAll(performance.now());run();
 
 // ---------- Stage 1: async Three.js + half-res bilateral volumetric upgrade ----------
+const yieldTask=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=r;c.port2.postMessage(null)});
 async function upgrade3D(){
- // Verify WebGL2 support before downloading Three.js and immediately release the probe context.
- const probe=document.createElement('canvas'),gl2=probe.getContext('webgl2');
- if(!gl2)return;
- gl2.getExtension('WEBGL_lose_context')?.loseContext();
+ if(!upgrading)return;
  let THREE;
- try{THREE=await import('three')}catch(e){return}
+ try{THREE=await import('three')}catch(e){upgrading=false;return}
 
- const renderer=new THREE.WebGLRenderer({canvas:stage,antialias:false,alpha:false,powerPreference:'high-performance'});
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({canvas:stage,antialias:false,alpha:false,powerPreference:'high-performance'})}catch(e){upgrading=false;return}
  renderer.setPixelRatio(dpr());
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
  renderer.toneMapping=THREE.NoToneMapping;
+ await yieldTask();
  const scene=new THREE.Scene();scene.background=new THREE.Color('#21191b');
  const camera=new THREE.PerspectiveCamera(39,stageAr,.1,40);
  camera.position.set(0,3.7,camZ);camera.lookAt(0,1.65,0);camera.updateMatrixWorld();
@@ -952,18 +951,21 @@ async function upgrade3D(){
  }
 
  const DOWN=new THREE.Vector3(0,-1,0),aim=new THREE.Vector3();
- // Bounding cone circumscribing the projector's square SpotLight shadow frustum.
- const PROJ_ANG=Math.atan(Math.tan(projector.angle)*Math.SQRT2),PROJ_SIN=Math.sin(PROJ_ANG),PROJ_COS=Math.cos(PROJ_ANG);
- function inProjCone(x,y,z,r){
-  const vx=x-projector.position.x,vy=y-projector.position.y,vz=z-projector.position.z;
-  const d=uVol.lightDirection.value[1],a=vx*d.x+vy*d.y+vz*d.z;
-  if(a<-r||a>projector.distance+r)return false;
-  const perp=Math.sqrt(Math.max(0,vx*vx+vy*vy+vz*vz-a*a));
-  return perp*PROJ_COS-a*PROJ_SIN<=r;
+ const _box=new THREE.Box3(),_sph=new THREE.Sphere();
+ projector.updateMatrixWorld();projector.target.updateMatrixWorld();projector.shadow.updateMatrices(projector);
+ const projFrustum=new THREE.Frustum().setFromProjectionMatrix(_m.multiplyMatrices(projector.shadow.camera.projectionMatrix,projector.shadow.camera.matrixWorldInverse));
+ function hitsProj(obj){
+  if(obj.isInstancedMesh){obj.computeBoundingSphere();return projFrustum.intersectsObject(obj)}
+  if(obj.isMesh){obj.updateMatrixWorld();return projFrustum.intersectsObject(obj)}
+  return projFrustum.intersectsSphere(_box.setFromObject(obj).getBoundingSphere(_sph));
  }
- let projWasActive=true,prevChairX=NaN,prevGlassX=NaN,prevGlassY=NaN,prevGlassVis=true;
+ let projWasActive=true,lecDirty=false,micDirty=false,prevSpX=NaN,prevSpY=NaN,prevSpH=NaN,prevSpYaw=NaN,prevSit=false,prevChairX=NaN,prevGlassX=NaN,prevGlassY=NaN,prevGlassVis=true;
  function updateWorld(){
   animateActor();
+  const speakerMoved=!rm||sp.x!==prevSpX||sp.y!==prevSpY||sp.h!==prevSpH||sp.yaw!==prevSpYaw||sp.cr>1e-4||sp.land>0||sp.sq>0||sp.sit!==prevSit;
+  prevSpX=sp.x;prevSpY=sp.y;prevSpH=sp.h;prevSpYaw=sp.yaw;prevSit=sp.sit;
+  const lecMoving=Math.abs(LEC.a)>1e-4||Math.abs(LEC.v)>1e-4,lecMoved=lecDirty||lecMoving;lecDirty=lecMoving;
+  const micMoving=Math.abs(MIC.a)>1e-4||Math.abs(MIC.v)>1e-4,micMoved=micDirty||micMoving;micDirty=micMoving;
   lectern.rotation.z=LEC.a;mic.rotation.z=MIC.a;
   const cxW=(CHAIR.x-800)/160,chairMoved=cxW!==prevChairX;prevChairX=cxW;
   chair.position.set(cxW,0,worldZ(CHAIR.y));
@@ -981,7 +983,6 @@ async function upgrade3D(){
   }
   const gx=glass.s?(glass.x-800)/160:.3,gy=glass.s?Math.max(.08,(760-glass.y)/180):1.28,gz=worldZ(760),gVis=glass.s!==2||T-glass.t<1;
   const glassMoved=gx!==prevGlassX||gy!==prevGlassY||gVis!==prevGlassVis;
-  const oldGx=prevGlassX,oldGy=prevGlassY;
   prevGlassX=gx;prevGlassY=gy;prevGlassVis=gVis;
   glassMesh.visible=gVis;glassMesh.position.set(gx,gy,gz);glassMesh.rotation.z=glass.s?glass.a||PI/2:0;
   spill.visible=!!puddle;if(puddle){spill.position.set((puddle.x-800)/160,.045,worldZ(puddle.y));spill.material.opacity=.55*Math.min(1,12-(T-puddle.t))}
@@ -994,18 +995,13 @@ async function upgrade3D(){
    uVol.lightDirection.value[i].copy(aim);
    uVol.lightColor.value[i].copy(l.color).multiplyScalar(i?projector.intensity/30:key.intensity/45);
   }
-  let projActive=inProjCone(speaker.position.x,speaker.position.y+.9,speaker.position.z,1.15);
-  if(!projActive&&(Math.abs(LEC.a)>1e-4||Math.abs(LEC.v)>1e-4))projActive=inProjCone(lectern.position.x,.65,lectern.position.z,.9);
-  if(!projActive&&(Math.abs(MIC.a)>1e-4||Math.abs(MIC.v)>1e-4))projActive=inProjCone(mic.position.x,.75,mic.position.z,.9);
-  if(!projActive&&chairMoved)projActive=inProjCone(chair.position.x,.55,chair.position.z,.75);
-  if(!projActive&&leavesMoved)projActive=inProjCone(-4,.85,-1.4,.7);
-  if(!projActive&&glassMoved)projActive=inProjCone(gx,gy,gz,.25)||(!Number.isNaN(oldGx)&&inProjCone(oldGx,oldGy,gz,.25));
-  if(!projActive&&papersMoved){
-   for(let i=0;i<papers.length;i++){
-    const p=papers[i];
-    if(inProjCone(p.s?(p.x-800)/160:p.lx/160,p.s?Math.max(.045,(760-p.y)/180):1.21,p.s?worldZ(p.fy||760):worldZ(760),.25)){projActive=true;break}
-   }
-  }
+  let projActive=speakerMoved&&hitsProj(speaker);
+  if(!projActive&&lecMoved)projActive=hitsProj(lectern);
+  if(!projActive&&micMoved)projActive=hitsProj(mic);
+  if(!projActive&&chairMoved)projActive=hitsProj(chair);
+  if(!projActive&&leavesMoved)projActive=hitsProj(leavesMesh);
+  if(!projActive&&papersMoved)projActive=hitsProj(papersMesh);
+  if(!projActive&&glassMoved)projActive=hitsProj(glassMesh);
   if(projActive||projWasActive){projector.shadow.needsUpdate=true;projWasActive=projActive}
   renderer.shadowMap.needsUpdate=true;
  }
@@ -1072,11 +1068,23 @@ async function upgrade3D(){
  }
 
  resize(sw,sh,stageAr,camZ);
- // Warm first frame before fading in so the swap never flashes blank.
+ updateWorld();
+ await yieldTask();
+ if(renderer.compileAsync){
+  const wideW=stageAr<16/9-1e-3?Math.round(stage.height*16/9):stage.width;
+  surface.setSize(Math.max(1,wideW),Math.max(1,stage.height));
+  stageVol.setSize(Math.max(1,Math.round(wideW*VOL_SCALE)),Math.max(1,Math.round(stage.height*VOL_SCALE)));
+  const mainCam=wideW===stage.width?camera:sourceCamera;
+  renderer.setRenderTarget(surface);const p0=renderer.compileAsync(scene,mainCam);
+  renderer.setRenderTarget(stageVol);const p1=renderer.compileAsync(volScene,ortho);
+  renderer.setRenderTarget(null);const p2=renderer.compileAsync(compScene,ortho);
+  await Promise.all([p0,p1,p2]);
+ }
+ // Warm first frame before showing #stage so the swap never flashes blank.
  updateWorld();
  render(crop(D.deck));
  gpu={updateWorld,render,resize,headRect:headRect3,subjRect:subjRect3};
- gpuReadyAt=performance.now();
+ upgrading=false;
  stage.classList.add('ready');
 }
 upgrade3D();
