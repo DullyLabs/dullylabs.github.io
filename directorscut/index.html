@@ -219,7 +219,7 @@ mb.onclick=()=>menu(sheet.hidden);sheet.onclick=e=>e.target.closest('a')&&menu(f
 // ---------- world state ----------
 let T=0;// demo clock
 const spring=(o,w,z,dt)=>{o.v+=(-w*w*o.a-2*z*w*o.v)*dt;o.a+=o.v*dt};
-const sp={x:300,y:720,h:0,vh:0,vx:0,vy:0,yaw:0,prep:0,air:0,land:0,cr:0,hold:false,ph:0,go:null,sq:0,sit:false,blink:0,nb:3,mouth:0,mp:0,card:-9,nc:3,gest:-9,ng:4,stum:-9,slide:-9,inP:false,trip:-9,side:0,bub:null,stars:-9,bonkCd:0,plantCd:0,chairCd:0};
+const sp={x:300,y:720,h:0,vh:0,vx:0,vy:0,yaw:0,prep:0,air:0,land:0,cr:0,low:0,gait:0,hold:false,ph:0,go:null,sq:0,sit:false,blink:0,nb:3,mouth:0,mp:0,card:-9,nc:3,gest:-9,ng:4,stum:-9,slide:-9,inP:false,trip:-9,side:0,bub:null,stars:-9,bonkCd:0,plantCd:0,chairCd:0};
 const LEC={a:0,v:0},MIC={a:0,v:0},CHAIR={x:1380,y:690,v:0};
 const LEAF=Array.from({length:7},(_,i)=>({b:-1.1+i*2.2/6,a:0,v:0}));
 const papers=Array.from({length:3},(_,i)=>({lx:-38+i*26,ly:-214,r:R(-.1,.1),s:0}));
@@ -287,19 +287,30 @@ if(!ap.on){ap.on=1;ap.t=T;if(s[0]=='go')setTarget(s[1],s[2]);if(s[0]=='jump')jum
 if(s[0]=='go'?!sp.go:s[0]=='jump'||T-ap.t>=s[1]){ap.i=(ap.i+1)%AP.length;ap.on=0}}
 
 // ---------- physics ----------
+const sneakSpeed=144,depthRatio=160/55,halfStride=.2;
 function physics(dt){
- let dx=0,dy=0,vmax=330;for(const k of act)if(V[k]){dx+=V[k][0];dy+=V[k][1]}
+ let dx=0,dy=0,vmax=330+(sneakSpeed-330)*sp.low;for(const k of act)if(V[k]){dx+=V[k][0];dy+=V[k][1]}
  let tx=0,ty=0;
  if(dx||dy){const l=Math.hypot(dx,dy);tx=dx/l*vmax;ty=dy/l*vmax}
  else if(sp.go){const ex=sp.go[0]-sp.x,ey=sp.go[1]-sp.y,d=Math.hypot(ex,ey);if(d<3){sp.go=null}else{const v=Math.min(vmax,Math.sqrt(2*2600*Math.max(0,d-2)));tx=ex/d*v;ty=ey/d*v}}
+ // Stage depth covers more ground per pixel than horizontal travel.
+ if(tx||ty){
+  const pace=1+sp.low*(Math.hypot(tx,ty*depthRatio)/Math.hypot(tx,ty)-1);
+  tx/=pace;ty/=pace;
+ }
  if(sp.sit){tx=ty=0}
  if(T-sp.slide>.4){const ex=tx-sp.vx,ey=ty-sp.vy,d=Math.hypot(ex,ey);if(d>0){const acc=Math.hypot(tx,ty)<Math.hypot(sp.vx,sp.vy)?2600:2200,st=Math.min(d,acc*dt);sp.vx+=ex/d*st;sp.vy+=ey/d*st}}
  sp.x=cl(sp.x+sp.vx*dt,-140,1740);sp.y=cl(sp.y+sp.vy*dt,640,800);
  if(sp.y==640||sp.y==800)sp.vy=0;if(sp.x==-140||sp.x==1740)sp.vx=0;
  const spd=Math.hypot(sp.vx,sp.vy);
  const ease=1-Math.exp(-14*dt);
- sp.yaw+=((spd>10?Math.atan2(sp.vx,Math.max(100,sp.vy)):0)-sp.yaw)*ease;
- if(!sp.vh)sp.ph+=spd*dt/38;
+ const travel=Math.hypot(sp.vx,sp.vy*depthRatio);
+ const facing=spd>10?Math.atan2(sp.vx,Math.max(100,sp.vy)):0;
+ const yaw=spd>10?facing+(Math.atan2(sp.vx,sp.vy*depthRatio)-facing)*sp.low:0;
+ const turn=yaw-sp.yaw;
+ if(spd>10||!sp.hold||sp.sit)sp.yaw+=Math.atan2(Math.sin(turn),Math.cos(turn))*ease;
+ sp.gait+=(Math.min(1,travel/sneakSpeed)-sp.gait)*ease;
+ if(!sp.vh)sp.ph+=(spd/38*(1-sp.low)+travel/160*PI/(2*halfStride)*sp.low)*dt;
  // One-way tops in stage coordinates. A small second landing settles on the prop.
  const bx=sp.x-420,by=sp.y-770;
  if(!sp.h&&Math.abs(bx)<90&&Math.abs(by)<23){
@@ -323,6 +334,7 @@ function physics(dt){
  }
  sp.air+=((sp.vh?1:0)-sp.air)*ease;
  const want=sp.prep ? .8 : sp.hold&&!sp.vh?1:0;sp.cr+=(want-sp.cr)*ease;
+ sp.low+=((sp.hold&&!sp.vh&&!sp.prep&&!sp.sit?1:0)-sp.low)*ease;
  if(sp.hold&&!sp.sit&&spd<20&&sp.h==0&&Math.abs(sp.x-CHAIR.x)<70&&Math.abs(sp.y-CHAIR.y)<30){sp.sit=true;sp.x=CHAIR.x;sp.y=CHAIR.y+.5;sp.vx=sp.vy=0;sp.go=null}
  // lectern collision
  sp.bonkCd-=dt;
@@ -487,23 +499,33 @@ function animateActor(){
  const impact=rm?0:Math.sin(PI*sp.sq/.1),land=Math.sin(PI*sp.land/.24);
  const bend=sp.sit ? .55 : Math.max(sp.cr,.56*land),air=sp.air*(1-land*.75);
  const walk=Math.min(1,Math.hypot(sp.vx,sp.vy)/220)*(1-sp.air)*(1-bend);
- const idle=rm?0:(1-walk)*(1-air),breath=.012*idle*Math.sin(T*2.6);
+ const low=sp.sit?0:Math.min(sp.low,bend);
+ const sneak=low*sp.gait;
+ // A linear stance cancels ground travel.
+ const phase=sp.ph,stride=2*Math.asin(Math.sin(phase))/PI;
+ const sway=-Math.cos(phase)*sneak;
+ const idle=rm?0:(1-walk-sneak)*(1-air),breath=.012*idle*Math.sin(T*2.6);
  const step=Math.sin(sp.ph)*walk,bob=.055*step*step;
  speaker.position.set((sp.x-800)/160,.035+sp.h/150,worldZ(sp.y));
  speaker.rotation.y=sp.yaw;speaker.scale.set(1+.055*impact,1-.075*impact,1+.055*impact);
- hips.position.set(.026*idle*Math.sin(T*1.6),.7-.36*bend-bob,sp.sit?0:-.17*bend);
- torso.rotation.set(.65*bend+.13*walk,.2*step,-hips.position.x);
+ hips.position.set(.026*idle*Math.sin(T*1.6)+.035*sway,.7-.36*bend+.105*low-bob-.022*sneak*stride*stride,sp.sit?0:-.17*bend+.045*low);
+ torso.rotation.set(.65*bend-.16*low+.13*walk,.2*step+.1*stride*sneak,-hips.position.x);
  torso.position.y=breath;head.position.y=.78+breath*.5-bob*.25;
  head.rotation.set(-torso.rotation.x*.8+.05*step,-.15*step,.04*idle*Math.sin(T*1.8));
  for(const {side,thigh,shin,ankle,arm,elbow} of limbs){
   // Solve equal-length legs from the desired ankle position.
-  const reach=sp.sit ? .31 : side*step*.23-hips.position.z+side*.12*air;
-  const drop=hips.position.y-.07-.16*walk*Math.max(0,side*Math.cos(sp.ph))-(.12+.07*side)*air;
-  const knee=Math.acos(cl(Math.hypot(drop,reach)/.64,0,1));
-  thigh.rotation.x=-Math.atan2(reach,drop)-knee;shin.rotation.x=2*knee;
+  const swing=Math.max(0,side*Math.cos(phase));
+  const lift=swing*swing*sneak;
+  const reach=sp.sit ? .31 : side*(step*.23+halfStride*stride*sneak)-hips.position.z+side*.12*air;
+  const drop=hips.position.y-.07-.085*lift-.16*walk*Math.max(0,side*Math.cos(sp.ph))-(.12+.07*side)*air;
+  const spread=side*.055*low-.035*sway;
+  const height=Math.hypot(drop,spread);
+  const knee=Math.acos(cl(Math.hypot(height,reach)/.64,0,1));
+  thigh.rotation.set(-Math.atan2(reach,height)-knee,0,Math.atan2(spread,drop),"ZXY");shin.rotation.x=2*knee;
+  ankle.rotation.z=-thigh.rotation.z;
   ankle.rotation.x=-thigh.rotation.x-shin.rotation.x+.32*air;
-  arm.rotation.set(side*step*.8+(sp.prep ? .65 : -1.45*bend)-.5*air,0,side*(.12+2.48*air+.2*bend));
-  elbow.rotation.x=-.18-.45*walk-.35*bend;
+  arm.rotation.set(side*(step*.8+.36*stride*sneak)+(sp.prep ? .65 : 1.32*low-1.45*bend)-.5*air,0,side*(.12+2.48*air+.2*bend));
+  elbow.rotation.x=-.18-.45*walk-.35*bend-.66*low;
  }
 }
 for(let row=0;row<2;row++)for(let i=0;i<13;i++){const m=material(row?'#2a2020':'#3b2929');ball(.23,m,(i-6)*.83,.18,3.5+row*.65);const back=ball(.36,m,(i-6)*.83,-.2,3.5+row*.65);back.scale.set(1,1,.65)}
