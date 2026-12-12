@@ -219,16 +219,13 @@ mb.onclick=()=>menu(sheet.hidden);sheet.onclick=e=>e.target.closest('a')&&menu(f
 // ---------- world state ----------
 let T=0;// demo clock
 const spring=(o,w,z,dt)=>{o.v+=(-w*w*o.a-2*z*w*o.v)*dt;o.a+=o.v*dt};
-const sp={x:300,y:720,h:0,vh:0,vx:0,vy:0,yaw:0,prep:0,air:0,land:0,cr:0,low:0,gait:0,hold:false,ph:0,go:null,sq:0,sit:false,blink:0,nb:3,mouth:0,mp:0,card:-9,nc:3,gest:-9,ng:4,slide:-9,inP:false,trip:-9,side:0,bub:null,stars:-9,micCd:0,stubbed:0,bonkCd:0,plantCd:0,chairCd:0};
+const sp={x:300,y:720,h:0,vh:0,vx:0,vy:0,yaw:0,prep:0,air:0,land:0,cr:0,low:0,gait:0,hold:false,ph:0,go:null,sq:0,sit:false,slide:-9,inP:false,trip:-9,side:0,micCd:0,stubbed:0,bonkCd:0,plantCd:0,chairCd:0};
 const LEC={a:0,v:0},MIC={a:0,v:0},CHAIR={x:1380,y:690,v:0};
 const LEAF=Array.from({length:7},(_,i)=>({b:-1.1+i*2.2/6,a:0,v:0}));
 const papers=Array.from({length:3},(_,i)=>({lx:-38+i*26,ly:-214,r:R(-.1,.1),s:0}));
-let glass={s:0,al:1},drops=[],puddle=null,shake=0;
-const AUD=[];[[905,10],[945,11],[985,12]].forEach(([y,n],r)=>{for(let i=0;i<n;i++)AUD.push({x:800+(i-(n-1)/2)*150+R(-12,12),y,c:(i+r)%2,d:Math.random()<.25?(Math.random()<.5?1:2):0,tn:-9,td:1,jd:-9,ha:-9})});
-let nTurn=4;
+let glass={s:0},puddle=null;
 const CABLE=[];for(let i=0;i<=24;i++){const t=i/24,u=1-t;CABLE.push([u*u*640+2*t*u*360+t*t*60,u*u*700+2*t*u*760+t*t*860])}
 const cableY=x=>{for(let i=1;i<CABLE.length;i++){const[a,b]=CABLE[i-1],[c,d]=CABLE[i];if(x<=a&&x>=c)return b+(d-b)*(a-x)/(a-c)}return null};
-const depth=y=>.92+.08*(y-640)/160;
 function projectedRect(x,y,z,w,h){
  const a=new THREE.Vector3(x-w/2,y+h/2,z).project(sourceCamera),b=new THREE.Vector3(x+w/2,y-h/2,z).project(sourceCamera);
  return {x:(a.x+1)/2,y:(1-a.y)/2,w:(b.x-a.x)/2,h:(a.y-b.y)/2,top:(1-a.y)*H/2};
@@ -237,8 +234,6 @@ function headRect(){const center=head.getWorldPosition(new THREE.Vector3());retu
 function subjRect(){const h=headRect(),foot=speaker.position.clone().project(sourceCamera);return {...h,x:h.x-h.w*.2,w:h.w*1.4,h:(1-foot.y)/2-h.y}}
 
 // ---------- comedy ----------
-function bubble(t){sp.bub={t,at:T}}
-function laugh(ex){for(const a of AUD)a.jd=T+Math.abs(a.x-ex)/150*.03;[...AUD].sort((a,b)=>Math.abs(a.x-ex)-Math.abs(b.x-ex)).slice(0,3).forEach(a=>a.ha=T);if(!rm)shake=.25}
 // Keep the impact direction through the first beat, even if the player lets go.
 let gag='',hitAt=-9,foot=1;
 function react(kind){
@@ -249,8 +244,8 @@ function bonk(spd){const dx=sp.x-800;
  react('bonk');sp.vx*=-.55;sp.vy*=-.55;sp.go=null;
  const kick=6*Math.min(1,spd/300)*(dx<0?1:-1);LEC.v+=kick*PI/180*14;
 for(const p of papers)if(p.s==0){p.s=1;p.x=800+p.lx;p.y=760+p.ly;p.vx=R(-200,200);p.vy=-R(400,600);p.t=T}
-if(Math.abs(kick)>4&&glass.s==0){glass={s:1,x:850,y:550,vx:160*Math.sign(kick),vy:-200,a:0,av:9*Math.sign(kick),al:1}}laugh(800)}
-function splash(){const n=rm?4:14;for(let i=0;i<n;i++)drops.push({x:glass.x,y:772,vx:R(-250,250),vy:-R(300,600),r:R(3,5),fy:772+R(-8,8)});puddle={x:glass.x,y:778,t:T};glass.s=2;glass.t=T;bubble('Oops.');laugh(glass.x)}
+if(Math.abs(kick)>4&&glass.s==0){glass={s:1,x:850,y:550,vx:160*Math.sign(kick),vy:-200,a:0,av:9*Math.sign(kick)}}}
+function splash(){puddle={x:glass.x,y:778,t:T};glass.s=2;glass.t=T}
 
 // ---------- input ----------
 let lastIn=-1e9,ap=null;
@@ -325,15 +320,15 @@ function physics(dt){
  const bx=sp.x-420,by=sp.y-770;
 
  if(Math.abs(bx)>98||Math.abs(by)>26)sp.stubbed=0;
- if(!sp.h&&Math.abs(bx)<90&&Math.abs(by)<23){
-  if(ap&&sp.go)jump();
-  else if(spd>185&&sp.stubbed<=0&&!sp.prep){react('toe');sp.stubbed=1;sp.vx=sp.vy=0}
+ if(sp.h<90&&Math.abs(bx)<90&&Math.abs(by)<23){
+  if(!sp.h&&ap&&sp.go)jump();
+  else if(!sp.h&&spd>185&&sp.stubbed<=0&&!sp.prep){react('toe');sp.stubbed=1;sp.vx=sp.vy=0}
   if(Math.abs(bx)/90>Math.abs(by)/23)sp.x=420+Math.sign(bx)*90;
   else sp.y=770+(by<0?-23:23);
  }
- const floor=Math.abs(bx)<=66&&Math.abs(by)<=18?90:
-  Math.abs(sp.x-800)<=86&&Math.abs(sp.y-760)<=19?178:
-  Math.abs(sp.x-CHAIR.x)<=44&&Math.abs(sp.y-CHAIR.y)<=15?78:0;
+ const floor=Math.abs(bx)<=90&&Math.abs(by)<=23?90:
+  ((sp.x-800)/116)**2+((sp.y-760)/30)**2<=1?178:
+  Math.abs(sp.x-CHAIR.x)<=84&&Math.abs(sp.y-CHAIR.y)<=29?78:0;
  sp.land=Math.max(0,sp.land-dt);sp.sq=Math.max(0,sp.sq-dt);
  if(sp.prep){sp.prep=Math.max(0,sp.prep-dt);if(!sp.prep)sp.vh=1330}
  if(sp.h>floor||sp.vh){
@@ -348,11 +343,11 @@ function physics(dt){
  sp.air+=((sp.vh?1:0)-sp.air)*ease;
  const want=sp.prep ? .8 : sp.hold&&!sp.vh?1:0;sp.cr+=(want-sp.cr)*ease;
  sp.low+=((sp.hold&&!sp.vh&&!sp.prep&&!sp.sit?1:0)-sp.low)*ease;
- if(sp.hold&&!sp.sit&&spd<20&&sp.h==0&&Math.abs(sp.x-CHAIR.x)<70&&Math.abs(sp.y-CHAIR.y)<30){react('sit');sp.sit=true;sp.x=CHAIR.x;sp.y=CHAIR.y+.5;sp.vx=sp.vy=0;sp.go=null}
+ if(sp.hold&&!sp.sit&&spd<20&&sp.h==0&&Math.abs(sp.x-CHAIR.x)<92&&Math.abs(sp.y-CHAIR.y)<37){react('sit');sp.sit=true;sp.x=CHAIR.x;sp.y=CHAIR.y+.5;sp.vx=sp.vy=0;sp.go=null}
  // lectern collision
  sp.bonkCd-=dt;
  const ex=(sp.x-800)/116,ey=(sp.y-760)/30;
- if(ex*ex+ey*ey<1&&sp.h<178){if(spd>120&&sp.bonkCd<=0){bonk(spd);sp.bonkCd=.9}const d=Math.hypot(ex,ey)||1;sp.x=800+ex/d*116;sp.y=cl(760+ey/d*30,640,800)}
+ if(ex*ex+ey*ey<1&&sp.h<178){if(!sp.h&&spd>120&&sp.bonkCd<=0){bonk(spd);sp.bonkCd=.9}const d=Math.hypot(ex,ey)||1;sp.x=800+ex/d*116;sp.y=cl(760+ey/d*30,640,800)}
  // The stand swings away, then comes back at nose height.
  sp.micCd-=dt;
  const mx=sp.x-640,my=sp.y-700;
@@ -362,19 +357,18 @@ function physics(dt){
  }
  // plant
  sp.plantCd-=dt;const px=(sp.x-150)/70,py=(sp.y-640)/26;
- if(px*px+py*py<1&&spd>60&&!sp.h&&sp.plantCd<=0){react('sneeze');sp.vx*=.35;sp.vy*=.35;sp.plantCd=1.25;for(const l of LEAF)l.v+=R(-18,18)*PI/180*10*3;laugh(150)}
+ if(px*px+py*py<1&&spd>60&&!sp.h&&sp.plantCd<=0){react('sneeze');sp.vx*=.35;sp.vy*=.35;sp.plantCd=1.25;for(const l of LEAF)l.v+=R(-18,18)*PI/180*10*3}
  // chair
- const cx=(sp.x-CHAIR.x)/76,cy=(sp.y-CHAIR.y)/22;
- if(cx*cx+cy*cy>1.25)sp.chairCd=0;
- if(cx*cx+cy*cy<1&&spd>150&&sp.chairCd<=0&&!sp.sit&&!sp.h){react('chair');sp.chairCd=1;CHAIR.v=Math.sign(sp.vx)*Math.sqrt(2*600*40);sp.vx=sp.vy=0}
  // Chair seat (0.55 m) plus body radius, in stage units.
  const ox=84-Math.abs(sp.x-CHAIR.x),oy=29-Math.abs(sp.y-CHAIR.y);
+ if(ox<-10||oy<-10)sp.chairCd=0;
+ if(ox>0&&oy>0&&spd>150&&sp.chairCd<=0&&!sp.sit&&!sp.h){react('chair');sp.chairCd=1;CHAIR.v=Math.sign(sp.vx||1)*Math.sqrt(2*600*40);sp.vx=sp.vy=0}
  if(sp.h<78&&!sp.sit&&ox>0&&oy>0){if(ox/84<oy/29)sp.x+=Math.sign(sp.x-CHAIR.x||1)*ox;else sp.y+=Math.sign(sp.y-CHAIR.y||1)*oy}
  if(sp.sit)CHAIR.v=0;
  if(CHAIR.v){const s=Math.sign(CHAIR.v);CHAIR.x=cl(CHAIR.x+CHAIR.v*dt,1180,1560);CHAIR.v-=s*600*dt;if(Math.sign(CHAIR.v)!=s)CHAIR.v=0}
  // trip on cable
  const cy2=cableY(sp.x),side=cy2==null?0:Math.sign(sp.y-cy2);
- if(side&&sp.side&&side!=sp.side&&sp.h==0&&spd>200&&T-sp.trip>1.5&&sp.micCd<=0){react('trip');sp.trip=T;sp.vx*=.45;sp.vy*=.45;bubble('Whoa!');MIC.v+=10*PI/180*14;laugh(sp.x)}
+ if(side&&sp.side&&side!=sp.side&&sp.h==0&&spd>200&&T-sp.trip>1.5&&sp.micCd<=0){react('trip');sp.trip=T;sp.vx*=.45;sp.vy*=.45;MIC.v+=10*PI/180*14}
  if(side||cy2==null)sp.side=side;
  // puddle slide
  const inP=puddle&&Math.abs(sp.x-puddle.x)<45&&Math.abs(sp.y-puddle.y)<16&&sp.h==0;
@@ -387,16 +381,8 @@ function physics(dt){
   if(p.s==3&&T-p.rt>.3)p.s=0}
  // glass
  if(glass.s==1){glass.vy+=2600*dt;glass.x+=glass.vx*dt;glass.y+=glass.vy*dt;glass.a+=glass.av*dt;if(glass.y>=772){glass.y=772;splash()}}
- if(glass.s==2&&T-glass.t>8)glass={s:0,al:0,t:T};
- if(glass.s==0&&glass.al<1)glass.al=Math.min(1,glass.al+dt*2);
- for(const d of drops){d.vy+=2600*dt;d.x+=d.vx*dt;d.y+=d.vy*dt}drops=drops.filter(d=>!(d.vy>0&&d.y>d.fy));
+ if(glass.s==2&&T-glass.t>8)glass={s:0};
  if(puddle&&T-puddle.t>12)puddle=null;
- shake=Math.max(0,shake-dt);
- // idle life
- const settled=spd<5&&sp.h==0;
- if(T>sp.nb){sp.blink=T;sp.nb=T+R(2.5,5)}
- if(settled){if(T>sp.nc){sp.card=T;sp.nc=T+R(2,4)}if(T>sp.ng){sp.gest=T;sp.ng=T+R(3,6)}if(T>sp.mp)sp.mouth=(Math.sin(T*7*2*PI)*.5+.5)*6;if(Math.random()<dt*.6)sp.mp=T+.3}else{sp.mouth=0;sp.ng=Math.max(sp.ng,T+2)}
- if(!rm&&T>nTurn){const a=AUD[Math.random()*AUD.length|0];a.tn=T;a.td=Math.random()<.5?-1:1;nTurn=T+R(4,9)}
 }
 
 // ---------- tracker (Spotter, 10 Hz) ----------
@@ -451,7 +437,7 @@ function direct(dt){const dw=T-D.entry;
 const crop=d=>d=='T'?TZ:d=='P'?(pun?rectOf(pun):plan()):(wide.s<.9995?rectOf(wide):{x:0,y:0,w:1,h:1});
 
 // World units are metres: a 10 m stage and a 1.65 m speaker.
-const renderer=new THREE.WebGLRenderer({canvas:stage,antialias:true,alpha:false});
+const renderer=new THREE.WebGLRenderer({canvas:stage,antialias:false,alpha:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 renderer.toneMapping=THREE.NoToneMapping;
@@ -473,9 +459,9 @@ function grain(rough=false){const c=document.createElement('canvas');c.width=512
 }
 const timber=new THREE.MeshStandardMaterial({map:grain(),roughnessMap:grain(true),roughness:.8});
 box(10.8,.24,6.2,woodEdge,0,-.15,0);
-for(let row=0;row<23;row++)for(let col=0;col<4;col++){
- const board=box(2.68,.065,.257,timber,-4.04+col*2.69,.002,-2.93+row*.268);board.rotation.y=(row+col)%2?Math.PI:0;
-}
+// One instanced draw for the 92 boards; they only receive shadows.
+const boards=new THREE.InstancedMesh(new THREE.BoxGeometry(2.68,.065,.257),timber,92);boards.receiveShadow=true;scene.add(boards);
+{const o=new THREE.Object3D();for(let row=0;row<23;row++)for(let col=0;col<4;col++){o.position.set(-4.04+col*2.69,.002,-2.93+row*.268);o.rotation.y=(row+col)%2?Math.PI:0;o.updateMatrix();boards.setMatrixAt(row*4+col,o.matrix)}}
 box(10.8,4.8,.22,material('#46302c'),0,2.3,-3.18);
 // Closed front and back surfaces give the fabric an actual 6 cm thickness.
 for(const side of [-1,1]){const geo=new THREE.BoxGeometry(1.35,4.6,.06,48,1,1),pos=geo.attributes.position;
@@ -578,7 +564,7 @@ function animateActor(){
   elbow.rotation.x=-.18-.45*walk-.35*bend-.66*low-.85*brace-.45*toe-.36*balance;
  }
 }
-for(let row=0;row<2;row++)for(let i=0;i<13;i++){const m=material(row?'#2a2020':'#3b2929');ball(.23,m,(i-6)*.83,.18,3.5+row*.65);const back=ball(.36,m,(i-6)*.83,-.2,3.5+row*.65);back.scale.set(1,1,.65)}
+const seats=[material('#3b2929'),material('#2a2020')];for(let row=0;row<2;row++)for(let i=0;i<13;i++){const m=seats[row],h=ball(.23,m,(i-6)*.83,.18,3.5+row*.65),back=ball(.36,m,(i-6)*.83,-.2,3.5+row*.65);back.scale.set(1,1,.65);h.castShadow=back.castShadow=false}
 const fill=new THREE.HemisphereLight('#d9e4fa','#8d5436',.85);scene.add(fill,new THREE.AmbientLight('#f3cdb0',.6));
 const key=new THREE.SpotLight('#ffbd83',100,16,.42,.5,1.4),projector=new THREE.SpotLight('#afccff',60,16,.32,.3,1.4);
 for(const l of [key,projector]){scene.add(l,l.target);l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.normalBias=.025;l.shadow.bias=-.0002;}
@@ -607,10 +593,11 @@ post.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({u
  color=clamp((color*(2.51*color+.03))/(color*(2.43*color+.59)+.14),0.,1.);gl_FragColor=vec4(color,1.);
  #include <colorspace_fragment>
  }`})));
+const DOWN=new THREE.Vector3(0,-1,0),aim=new THREE.Vector3();
 function updateWorld(){animateActor();
  lectern.rotation.z=LEC.a;mic.rotation.z=MIC.a;chair.position.set((CHAIR.x-800)/160,0,worldZ(CHAIR.y));leaves.forEach((l,i)=>l.rotation.z=(i-3)*.2+LEAF[i].a);
  paperMeshes.forEach((m,i)=>{const p=papers[i];m.position.set(p.s?(p.x-800)/160:p.lx/160,p.s?Math.max(.045,(760-p.y)/180):1.21,p.s?worldZ(p.fy||760):worldZ(760));m.rotation.set(p.s===1?T*2:0,p.r,0)});glassMesh.visible=glass.s!==2||T-glass.t<1;glassMesh.position.set(glass.s?(glass.x-800)/160:.3,glass.s?Math.max(.08,(760-glass.y)/180):1.28,worldZ(760));glassMesh.rotation.z=glass.s?glass.a||Math.PI/2:0;spill.visible=!!puddle;if(puddle){spill.position.set((puddle.x-800)/160,.045,worldZ(puddle.y));spill.material.opacity=.55*Math.min(1,12-(T-puddle.t))}key.target.position.copy(speaker.position).y+=1;updateSlide();
- [key,projector].forEach((l,i)=>{fixtures[i].children[0].material.color.copy(l.color);fixtures[i].position.copy(l.position);fixtures[i].quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),new THREE.Vector3().subVectors(l.target.position,l.position).normalize());
+ [key,projector].forEach((l,i)=>{fixtures[i].children[0].material.color.copy(l.color);fixtures[i].position.copy(l.position);fixtures[i].quaternion.setFromUnitVectors(DOWN,aim.subVectors(l.target.position,l.position).normalize());
  const c=lightCameras[i];c.position.copy(l.position);c.lookAt(l.target.position);c.updateMatrixWorld();u.lightMatrix.value[i].multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);u.lightDirection.value[i].subVectors(l.target.position,l.position).normalize();u.lightColor.value[i].copy(l.color).multiplyScalar(i?projector.intensity/30:key.intensity/45);
  fixtures[i].visible=false;renderer.shadowMap.needsUpdate=false;scene.overrideMaterial=depthMaterial;renderer.setRenderTarget(lightDepth[i]);renderer.render(scene,c);scene.overrideMaterial=null;fixtures[i].visible=true;
  });renderer.shadowMap.needsUpdate=true;
@@ -641,7 +628,7 @@ function renderVF(){const r=crop(D.deck);programCamera.copy(sourceCamera);progra
  // Keep the phone's 16:9 frame independent of the stage's responsive aspect ratio.
  programCamera.aspect=16/9;programCamera.updateProjectionMatrix();renderCamera(programCamera,vf.width,vf.height,programSurface);
  vctx.setTransform(1,0,0,1,0,0);vctx.drawImage(stage,0,stage.height-vf.height,vf.width,vf.height,0,0,vf.width,vf.height);const d=dpr(),cw=vf.width/d,ch=vf.height/d;vctx.setTransform(d,0,0,d,0,0);
- overlay(vctx,q=>({x:(q.x-r.x)/r.w*cw,y:(q.y-r.y)/r.h*ch,w:q.w/r.w*cw,h:q.h/r.h*ch}),D.deck==='W');vctx.textAlign="left";const [label,color]=LOCK();vctx.font='500 8px '+FM;vctx.fillStyle='#0b0d0ecc';vctx.fillRect(4,ch-16,110,13);vctx.fillStyle=color;vctx.fillText(label,8,ch-6);zm.textContent=({W:'WIDE',T:'TIGHT',P:'PUNCH'})[D.deck]+' · '+(1/r.w).toFixed(1)+'×';
+ overlay(vctx,q=>({x:(q.x-r.x)/r.w*cw,y:(q.y-r.y)/r.h*ch,w:q.w/r.w*cw,h:q.h/r.h*ch}),D.deck==='W');vctx.textAlign="left";const [label,color]=LOCK();vctx.font='500 8px '+FM;vctx.fillStyle='#0b0d0ecc';vctx.fillRect(4,ch-16,110,13);vctx.fillStyle=color;vctx.fillText(label,8,ch-6);const z=({W:'WIDE',T:'TIGHT',P:'PUNCH'})[D.deck]+' · '+(1/r.w).toFixed(1)+'×';if(zm.textContent!==z)zm.textContent=z;
 }
 
 // ---------- loop ----------
