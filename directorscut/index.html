@@ -787,12 +787,12 @@ async function upgrade3D(){
   return{side,thigh,shin,ankle,arm,elbow};
  });
 
- // Batch by shape, with per-instance colours. Only the nodding head moves.
+ // Keep each head contiguous in the shared sphere batch.
  const rounds=[],blocks=[],wheels=[],screens=[],chat=[];
  const part=(batch,color,x,y,z,w,h,d,tilt=0)=>batch.push({color,x,y,z,w,h,d,tilt});
  const rubber='#201b20',silver='#b8b2ae';
  part(blocks,C.audience,0,-1.03,4.6,13,.1,3.2);
- let nod;
+ const heads=[];
  for(let i=0;i<22;i++){
   const col=i%11,x=(col-5)*.94,z=i<11?3.98:5.14;
   const chair=i===9,mobile=i%5===1,notes=i===3,down=mobile||notes,lean=down ? .22 : i%3===0 ? .14 : 0;
@@ -820,8 +820,14 @@ async function upgrade3D(){
    oval(complexion,x+side*(mobile ? .09 : .16),-.29,hz-.24,.073,.07,.09);
   }
   oval(shirt,x,(y-.62)/2,z-lean/2,w/2,(y+.37)/2,.19,-lean*1.8);
+  const start=rounds.length;
   oval(complexion,x,y,hz,.186,.21,.19);
-  if(i===5)nod=rounds.length-1;
+  for(const side of [-1,1]){
+   oval(rubber,x+side*.069,y-.012,hz-.179,.019,.029,.014);
+   oval(complexion,x+side*.181,y,hz,.033,.054,.036);
+   if(i%4===1)oval('#584236',x+side*.069,y-.012,hz-.17,.065,.057,.012);
+  }
+  oval('#662f28',x,y-.089,hz-.171,.044,.013,.012);
   oval(hair,x,y+.09,hz+(down ? .105 : .035),.202,i%4===0 ? .19 : .145,.2);
   if(i%4===2)oval(hair,x,y+.13,hz+.2,.105,.11,.1);
   if(i%4===3)oval(hair,x,y-.05,hz+.13,.2,.25,.1);
@@ -833,11 +839,15 @@ async function upgrade3D(){
    block(C.screen,x,-.32,hz-.29,.36,.025,.29,-.32);
    block(C.caution,x+.12,-.21,hz-.27,.025,.24,.025,.42);
   }
-  if([1,3,7,9,13,19].includes(i))chat.push(new THREE.Vector3(x,y+.4,hz));
+  const anchor=new THREE.Vector3(x,y+.4,hz);
+  heads.push({x,y,hz,start,end:rounds.length,down,anchor});
+  if(i<11||i===13||i===19)chat.push({anchor,role:notes?'notes':mobile?'phone':'idle'});
  }
- function place(m,i,p,dy=0,dz=0){
-  dummy.position.set(p.x,p.y+dy,p.z+dz);dummy.rotation.set(p.tilt,0,0);
-  dummy.scale.set(p.w,p.h,p.d);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);
+ function place(m,i,p,pose,blink=false){
+  dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(p.tilt,0,0);
+  dummy.scale.set(p.w,blink ? .004 : p.h,p.d);dummy.updateMatrix();
+  if(pose)dummy.matrix.premultiply(pose);
+  m.setMatrixAt(i,dummy.matrix);
  }
  function batch(geo,list,mat=material('#fff')){
   const m=new THREE.InstancedMesh(geo,mat,list.length);
@@ -848,26 +858,74 @@ async function upgrade3D(){
  batch(UNIT_BOX,blocks);batch(UNIT_BOX,screens,new THREE.MeshBasicMaterial());
  batch(new THREE.TorusGeometry(.31,.034,5,20).rotateY(PI/2),wheels);
 
- const lines=['Is this on my phone?','I blinked. Cut that.','Zoom in on my good ear.','Who hired the tripod?','My thumb was in shot.','Do we clap in 4K?','That cut woke me up.','I wrote down “um”.','The mic gets a solo?','I came for the chairs.','My phone is taking notes.','Is there a snack break?','Was that on the test?','I need that slide.','My battery says bye.','I was filming my shoe.','Can we retake my laugh?','Even the plant has a mark.','I just waved at a lens.','Portrait? In this economy?'];
+ const panels=[],lamps=[];
+ for(let i=-6;i<=6;i++){
+  part(panels,i%2?'#602f32':'#47252b',i,1,6.4,.97,4,.12);
+  if(i%3===0){
+   part(panels,rubber,i,1.36,6.26,.23,.48,.14);
+   part(lamps,'#ffd399',i,1.36,6.18,.14,.36,.04);
+   part(lamps,'#ffa455',i,.64,6.18,.32,.05,.05);
+  }
+ }
+ const wall=batch(UNIT_BOX,panels),lights=batch(UNIT_BOX,lamps,new THREE.MeshBasicMaterial());
+ wall.visible=lights.visible=false;
+
+ const lines={
+  idle:['I practised my laugh.','Who claps first?','That’s my good ear.','I know that plant.','I’m in the credits, right?'],
+  phone:['I filmed my thumb.','Mum, I’m in row one.','Oh. That was a photo.'],
+  notes:['So far I’ve got “Hello”.','How do you spell “um”?','I drew the plant again.'],
+  jump:['Was that a footnote?','Ten for the landing.','Do we jump too?'],
+  duck:['I can still see you.','Is this the low point?'],
+  bonk:['Is the lectern okay?'],toe:['My toe felt that.'],mic:['The mic has a question.'],
+  sneeze:['Bless you!'],sit:['Finally, a panel.'],chair:['That seat’s taken.'],
+  trip:['That cable was in rehearsal.'],skid:['Nice save.']
+ };
+ const counts={};
  const bubble=document.createElement('span');
  bubble.className='aside';bubble.setAttribute('aria-hidden','true');stage.parentNode.append(bubble);
- let next=2,talker,margin=0,nodded=false;
+ let next=2,talker,margin=0,lastHit=-9,landed=-9,landingX=0,wasLow=false,wasLanding=false,still=false;
  function audience(view){
-  if(!rm||nodded){
-   const dip=rm?0:Math.max(0,Math.sin(T*3))**6;
-   for(const j of [nod,nod+1])place(crowd,j,rounds[j],-.055*dip,-.075*dip);
-   crowd.instanceMatrix.needsUpdate=true;nodded=!rm;
+  if(rm&&still)return;
+  still=rm;
+  const low=sp.low>.65,landing=sp.land>0;
+  const cue=hitAt!==lastHit?gag:landing&&!wasLanding?'jump':low&&!wasLow?'duck':'';
+  lastHit=hitAt;wasLow=low;wasLanding=landing;
+  if(cue==='jump'&&!rm){landed=T;landingX=speaker.position.x}
+  for(let i=0;i<heads.length;i++){
+   const {x,y,hz,start,end,down,anchor}=heads[i];
+   const phase=T+i*1.73,delay=(i>=11?.13:0)+Math.abs(x-landingX)*.045;
+   const flinch=rm?0:Math.sin(PI*cl((T-landed-delay)/.48,0,1));
+   const dip=rm?0:i===5?Math.max(0,Math.sin(T*.77))**3:.26*Math.max(0,Math.sin(phase*1.6))**8;
+   const turn=rm||down?0:cl(Math.atan2(x-speaker.position.x,hz-speaker.position.z),-.94,.94);
+   const blink=dip>.65||(!rm&&phase%3.7<.13);
+   const dy=.09*flinch-.105*dip,dz=.11*flinch-.09*dip;
+   anchor.set(x,y+.4+dy,hz+dz);
+   // Rotate around the seated head, then add its reaction.
+   _m.makeRotationY(turn).setPosition(x,y+dy,hz+dz);
+   _v1.set(-x,-y,-hz).applyMatrix4(_m);_m.setPosition(_v1);
+   for(let j=start;j<end;j++)place(crowd,j,rounds[j],_m,blink&&rounds[j].color===rubber);
   }
+  crowd.instanceMatrix.needsUpdate=true;
   if(rm){bubble.hidden=true;return}
-  const visible=p=>{
-   _v0.copy(p).project(view);
+  const rear=view.position.z<speaker.position.z;
+  if(rear)head.getWorldPosition(_v2).project(view);
+  const visible=({anchor})=>{
+   _v0.copy(anchor).project(view);
+   if(rear&&Math.abs(_v0.x-_v2.x)<.21+margin&&_v0.y<_v2.y+.36)return false;
    return Math.abs(_v0.z)<1&&Math.abs(_v0.x)<1-margin&&_v0.y<1-80/sh&&_v0.y>-.94;
   };
-  if(T>=next){
-   bubble.hidden=false;bubble.textContent=lines[Math.floor(R(0,lines.length))];
-   margin=(bubble.offsetWidth+6)/sw;
+  if(cue||T>=next){
+   margin=0;
    const options=chat.filter(visible);
-   talker=options[Math.floor(R(0,options.length))];next=T+(talker?4.6:.6);
+   talker=options[Math.floor(R(0,options.length))];
+   if(talker){
+    const key=cue||talker.role,pool=lines[key],n=counts[key]||0;
+    bubble.hidden=false;bubble.textContent=pool[n%pool.length];
+    margin=(bubble.offsetWidth+6)/sw;
+    if(!visible(talker))talker=options.find(o=>(cue||o.role===key)&&visible(o));
+    if(talker)counts[key]=n+1;
+   }
+   next=T+(talker?4.6:.6);
   }
   bubble.hidden=!talker||!visible(talker);
   if(!bubble.hidden){
@@ -1200,7 +1258,9 @@ async function upgrade3D(){
    if(visitor===view&&Math.min(eye.z,p.z)<-.48){
     curtains.visible=Math.max(Math.abs(eye.x),Math.abs(p.x))<3.6&&eye.z>-.48;
    }
+   wall.visible=lights.visible=visitor===view&&eye.z<5;
    renderCamera(visitor,stage.width,stage.height,surface,stageVol);
+   wall.visible=lights.visible=false;
    curtains.visible=true;
   }
  }
