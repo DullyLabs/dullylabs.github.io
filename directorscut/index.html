@@ -289,7 +289,7 @@ function toggleTrk(v){trk=v===undefined?!trk:v;trkB.setAttribute('aria-pressed',
 toggleTrk(trk);trkB.onclick=()=>toggleTrk();
 
 // ---------- autopilot ----------
-const AP=[['go',800,660],['talk',4],['go',610,770],['jump'],['go',420,770],['wait',1.3],['jump'],['go',420,650],['talk',5]];
+const AP=[['go',800,660],['talk',9],['go',420,650],['talk',7],['go',610,770],['jump'],['go',420,770],['wait',1.3],['jump']];
 function autopilot(){if(rm||held.size||ap===null&&performance.now()-lastIn<8000)return;if(!ap)ap={i:0,t:T,on:0};const s=AP[ap.i];
 if(!ap.on){ap.on=1;ap.t=T;if(s[0]=='go')setTarget(s[1],s[2]);if(s[0]=='jump')jump()}
 if(s[0]=='go'?!sp.go:s[0]=='jump'||T-ap.t>=s[1]){ap.i=(ap.i+1)%AP.length;ap.on=0}}
@@ -367,12 +367,9 @@ function physics(dt){
  const cx=(sp.x-CHAIR.x)/76,cy=(sp.y-CHAIR.y)/22;
  if(cx*cx+cy*cy>1.25)sp.chairCd=0;
  if(cx*cx+cy*cy<1&&spd>150&&sp.chairCd<=0&&!sp.sit&&!sp.h){react('chair');sp.chairCd=1;CHAIR.v=Math.sign(sp.vx)*Math.sqrt(2*600*40);sp.vx=sp.vy=0}
- if(!sp.h&&!sp.sit){
-  const distance=Math.hypot(cx,cy);
-  if(distance>0&&distance<.88){
-   sp.x=CHAIR.x+76*cx*.88/distance;sp.y=CHAIR.y+22*cy*.88/distance;
-  }
- }
+ // Chair seat (0.55 m) plus body radius, in stage units.
+ const ox=84-Math.abs(sp.x-CHAIR.x),oy=29-Math.abs(sp.y-CHAIR.y);
+ if(sp.h<78&&!sp.sit&&ox>0&&oy>0){if(ox/84<oy/29)sp.x+=Math.sign(sp.x-CHAIR.x||1)*ox;else sp.y+=Math.sign(sp.y-CHAIR.y||1)*oy}
  if(sp.sit)CHAIR.v=0;
  if(CHAIR.v){const s=Math.sign(CHAIR.v);CHAIR.x=cl(CHAIR.x+CHAIR.v*dt,1180,1560);CHAIR.v-=s*600*dt;if(Math.sign(CHAIR.v)!=s)CHAIR.v=0}
  // trip on cable
