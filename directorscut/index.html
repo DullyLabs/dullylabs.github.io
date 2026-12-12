@@ -172,7 +172,7 @@ h1{font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacin
 </svg>
 <div class="hero" id="hero">
 <header class="top"><button class="tg" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg class="i"><use href="#bars"/></svg></button><a class="wm" href="/" aria-label="Director's Cut, a Dully Labs app. Dully Labs home">Director's Cut</a><div><nav aria-label="Site"><a class="tg key" href="/directorscut/support/"><i></i>SUPPORT</a><a class="tg key" href="/directorscut/privacy/"><i></i>PRIVACY</a><a class="tg key" href="/"><i></i>DULLY LABS</a></nav><div><button class="tg" id="trk" aria-pressed="true" aria-keyshortcuts="T">Tracker <kbd>T</kbd></button><button class="tg" id="theme" aria-label="Switch theme" aria-keyshortcuts="L" title="Switch theme (L)"><svg class="i"><use href="#moon"/></svg></button></div></div><nav class="sheet" id="sheet" aria-label="Site" hidden><a href="/directorscut/support/">Support</a><a href="/directorscut/privacy/">Privacy</a><a href="/">Dully Labs</a></nav></header>
-<div class="sw" id="sw"><div class="sb" id="sb"><canvas id="stage0" aria-hidden="true"></canvas><canvas id="stage" tabindex="0" role="application" aria-label="Stage. Drag to look around, tap to reset the view. Arrow keys or W A S D to walk, Space to jump, C to crouch."></canvas><canvas id="tracking" aria-hidden="true"></canvas></div></div>
+<div class="sw" id="sw"><div class="sb" id="sb"><canvas id="stage0" aria-hidden="true"></canvas><canvas id="stage" tabindex="0" role="application" aria-label="Stage. Drag to walk round the theatre, tap to reset the view. Arrow keys or W A S D to walk, Space to jump, C to crouch."></canvas><canvas id="tracking" aria-hidden="true"></canvas></div></div>
 <div class="rig">
 <div class="ph"><div class="body" id="body"><i class="tl"></i><i class="di"></i><div class="scr"><div class="vfw"><canvas id="vf" role="img" aria-label="Phone viewfinder showing the live edit"></canvas><span class="rec"><i></i>REC</span><span class="zm" id="zm" aria-hidden="true">1×</span></div></div></div>
 <svg class="tri" viewBox="0 0 120 72" aria-hidden="true"><g stroke="currentColor" stroke-width="3" fill="none"><path d="M60 16L10 72M60 16v56M60 16l50 56"/><path d="M60 10l38 12" stroke-linecap="round"/><path d="M35 44h50" stroke-width="2" opacity=".6"/></g><g fill="currentColor"><circle cx="60" cy="12" r="5"/><circle cx="98" cy="22" r="2"/><ellipse cx="10" cy="70" rx="5" ry="2"/><ellipse cx="60" cy="70" rx="5" ry="2"/><ellipse cx="110" cy="70" rx="5" ry="2"/></g><rect x="42" width="36" height="7" rx="2" fill="#5a5a5e"/></svg></div>
@@ -875,7 +875,7 @@ async function upgrade3D(){
   }
  }
 
- const view=camera.clone();
+ const view=camera.clone(),wrap=a=>a-2*PI*Math.round(a/(2*PI));
  let drag,yaw=0,pitch=0,vx=0,vy=0,released=0,prev=T;
  stage.onpointerdown=e=>{
   if(!gpu||drag||e.button!==0)return;
@@ -886,7 +886,7 @@ async function upgrade3D(){
   if(e.pointerId!==drag?.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,dt=Math.max(12,e.timeStamp-drag.t);
   if(!drag.moved&&Math.hypot(dx,dy)<6)return;
-  yaw=cl(yaw-dx*.006,-1.24,1.24);pitch=cl(pitch+dy*.004,-.1,.52);
+  yaw=wrap(yaw-dx*.006);pitch=cl(pitch+dy*.004,-.1,.52);
   vx=cl(-6*dx/dt,-1,1);vy=cl(4*dy/dt,-.55,.55);
   drag={id:drag.id,x:e.clientX,y:e.clientY,t:e.timeStamp,moved:true};
  };
@@ -899,16 +899,17 @@ async function upgrade3D(){
  function orbit(){
   const dt=T-prev;prev=T;
   if(!drag&&!rm&&(yaw||pitch)){
-   const decay=Math.exp(-6*dt),back=T-released>3?Math.exp(-1.1*dt):1;
-   yaw=cl(yaw+vx*dt,-1.24,1.24)*back;pitch=cl(pitch+vy*dt,-.1,.52)*back;
+   const decay=Math.exp(-6*dt),back=T-released>6?Math.exp(-1.1*dt):1;
+   yaw=wrap(yaw+vx*dt)*back;pitch=cl(pitch+vy*dt,-.1,.52)*back;
    vx*=decay;vy*=decay;
    if(Math.abs(yaw)+Math.abs(pitch)<.0005)yaw=pitch=vx=vy=0;
   }
   if(!yaw&&!pitch)return camera;
-  const angle=Math.atan2(2.05,camZ)+pitch,r=Math.hypot(2.05,camZ),d=r*Math.cos(angle);
-  view.aspect=stageAr;view.updateProjectionMatrix();
-  view.position.set(d*Math.sin(yaw),1.65+r*Math.sin(angle),d*Math.cos(yaw));
-  view.lookAt(0,1.65-Math.max(0,pitch)*1.7,0);view.updateMatrixWorld();return view;
+  // Ellipse from the front seats (camZ) round to just behind the speaker, where it looks over the speaker at the crowd.
+  const b=(1-Math.cos(yaw))/2,L=(f,k)=>f+(k-f)*b;
+  view.aspect=stageAr;view.fov=L(39,48);view.updateProjectionMatrix();
+  view.position.set(9*Math.sin(yaw),L(3.7,2.8)+pitch*5,(camZ-1)/2+(camZ+1)/2*Math.cos(yaw));
+  view.lookAt(0,L(1.65,.2)-Math.max(0,pitch)*1.7,L(0,5));view.updateMatrixWorld();return view;
  }
 
  const fill=new THREE.HemisphereLight('#d9e4fa','#8d5436',.85);scene.add(fill,new THREE.AmbientLight('#f3cdb0',.6));
