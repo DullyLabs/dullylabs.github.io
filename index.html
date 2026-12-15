@@ -683,16 +683,30 @@
     .pluck-caption svg { width: 48px; margin-top: -21px; }
 
     /* 6. Cull Master */
+    [data-theme="dark"] .cull-exhibit { background: #d8a99f; }
+    .cull-bottom { display: none; }
+    .cull-slash { opacity: 0; }
+
+    @keyframes cull-strike {
+      0% { opacity: 1; stroke-dashoffset: 1; }
+      55% { opacity: 1; stroke-dashoffset: 0; }
+      100% { opacity: 0; stroke-dashoffset: 0; }
+    }
+
     .cull-print {
       filter: drop-shadow(2px 5px 4px #51241938);
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .cull-print { transition: transform 0.4s cubic-bezier(.2,.8,.3,1); }
-      .project-link:is(:focus-visible, .is-active) .cull-art { --fan: 12px; }
+      .project-link:is(:focus-visible, .is-active) .cull-art { --fan: 12px; --strike: cull-strike; --split-delay: 290ms; }
       @media (hover: hover) {
-        .project-link:hover .cull-art { --fan: 12px; }
+        .project-link:hover .cull-art { --fan: 12px; --strike: cull-strike; --split-delay: 290ms; }
       }
+      .cull-slash { animation: var(--strike, none) 220ms 160ms ease-out; }
+      .cull-top, .cull-bottom { transition: transform 240ms ease-out var(--split-delay, 0ms); }
+      .cull-top { clip-path: url(#cull-top); transform: translateX(calc(-.85 * var(--fan, 0px))); }
+      .cull-bottom { display: inline; clip-path: url(#cull-bottom); transform: translateX(calc(.85 * var(--fan, 0px))); }
       .cull-left { transform: translate(calc(-1 * var(--fan, 0px)), var(--fan, 0px)); }
       .cull-right { transform: translate(var(--fan, 0px), var(--fan, 0px)); }
       .cull-keeper { transform: translateY(calc(-1 * var(--fan, 0px))); }
@@ -1151,8 +1165,14 @@
             </div>
             <svg class="cull-art" viewBox="0 0 460 310" fill="#181815">
               <defs>
-                <g id="cull-portrait">
+                <clipPath id="cull-top"><path d="M-2 -2H162V75L-2 157Z"/></clipPath>
+                <clipPath id="cull-bottom"><path d="M-2 154L162 72V196H-2Z"/></clipPath>
+                <path id="cull-blade" d="M-12 160.5L172 68.5" stroke="white" stroke-width="5" pathLength="1" stroke-dasharray="1"/>
+                <filter id="cull-blur"><feGaussianBlur stdDeviation="2"/></filter>
+                <g id="cull-paper">
                   <rect width="160" height="194" rx="2" fill="#fffdf1" stroke="#492819" stroke-opacity=".25"/>
+                </g>
+                <g id="cull-portrait">
                   <path fill="#f7deb0" d="M10 10h140v140H10z"/>
                   <circle cx="80" cy="78" r="60" fill="#e23b24"/>
                   <path fill="#fff1ce" d="M10 50h52l-52 4zm140 44H99l51-5zM10 99l42 5H10z"/>
@@ -1162,29 +1182,42 @@
                   <path fill="#a72116" d="M47 115l-37-9 13 14-13 9 40-4 47 15 17-25z"/>
                   <path fill="#f04426" d="M44 110q35 13 70 3l-12 12-32 4-21-8z"/>
                 </g>
+                <g id="cull-open">
+                  <use href="#cull-portrait"/>
+                  <ellipse cx="67" cy="79" rx="4" ry="6"/>
+                  <ellipse cx="95" cy="79" rx="4" ry="6"/>
+                </g>
+                <g id="cull-soft">
+                  <use href="#cull-paper"/>
+                  <use href="#cull-open" filter="url(#cull-blur)"/>
+                  <text x="118" y="177">03</text>
+                </g>
                 <g id="cull-blink">
+                  <use href="#cull-paper"/>
                   <use href="#cull-portrait"/>
                   <path d="M59 77q7 7 15 0m14 0q7 7 15 0" stroke="#181815" stroke-width="3" fill="none"/>
+                  <text x="42" y="177">01</text>
                 </g>
               </defs>
               <g font-family="monospace" font-size="14" letter-spacing="2" text-anchor="middle">
                 <g class="cull-print cull-left">
                   <g transform="translate(133 169) rotate(-14) translate(-80 -97)">
-                    <use href="#cull-blink"/>
-                    <text x="42" y="177">01</text>
+                    <use class="cull-top" href="#cull-blink"/>
+                    <use class="cull-bottom" href="#cull-blink"/>
+                    <use class="cull-slash" href="#cull-blade"/>
                   </g>
                 </g>
                 <g class="cull-print cull-right">
                   <g transform="translate(327 169) rotate(14) translate(-80 -97)">
-                    <use href="#cull-blink"/>
-                    <text x="118" y="177">03</text>
+                    <use class="cull-top" href="#cull-soft"/>
+                    <use class="cull-bottom" href="#cull-soft"/>
+                    <use class="cull-slash" href="#cull-blade"/>
                   </g>
                 </g>
                 <g class="cull-print cull-keeper">
                   <g transform="translate(230 138) rotate(-3) scale(1.12) translate(-80 -97)">
-                    <use href="#cull-portrait"/>
-                    <ellipse cx="67" cy="79" rx="4" ry="6"/>
-                    <ellipse cx="95" cy="79" rx="4" ry="6"/>
+                    <use href="#cull-paper"/>
+                    <use href="#cull-open"/>
                     <text x="80" y="177">02</text>
                     <path d="M94 160c-22-8-48 10-33 20s49-5 38-16q-8-8-32-1" fill="none" stroke="#de3822" stroke-width="2.5" stroke-linecap="round"/>
                   </g>
@@ -1466,6 +1499,14 @@
         var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reducedMotion) {
           document.documentElement.classList.add('js-animate');
+          var cull = document.querySelector('.cull-exhibit');
+          function updateCull() {
+            var rect = cull.getBoundingClientRect();
+            cull.parentNode.classList.toggle('is-active', rect.top <= innerHeight / 2 && rect.bottom >= innerHeight / 2);
+          }
+          addEventListener('scroll', updateCull, { passive: true });
+          addEventListener('resize', updateCull);
+          updateCull();
         }
 
         // Touch screens have no hover: play a card's animation while its illustration
@@ -1480,7 +1521,7 @@
 
         // Wait for the first scroll, so cards already in the band on load don't animate unseen.
         addEventListener('scroll', function () {
-          document.querySelectorAll('.project-link .exhibit').forEach(function (exhibit) { observer.observe(exhibit); });
+          document.querySelectorAll('.project-link:not(.project-cull) .exhibit').forEach(function (exhibit) { observer.observe(exhibit); });
         }, { once: true, passive: true });
       } catch (e) {
         // Fail silently; all content remains visible
