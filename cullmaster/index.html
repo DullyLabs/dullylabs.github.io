@@ -78,15 +78,28 @@ h1{font-size:clamp(70px,8.5vw,120px);letter-spacing:-.045em;line-height:.89;marg
 section{padding:100px 0}
 h2{font-size:clamp(44px,5vw,74px);line-height:1;letter-spacing:-.065em}
 .guide,.faq{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+#how{height:340svh;padding:0}
+.guide{position:sticky;top:0;height:100svh;align-content:center}
 .steps{margin-top:38px}
+.description{display:grid;grid-template-rows:0fr;visibility:hidden}
+[aria-expanded=true]+.description{grid-template-rows:1fr;visibility:visible}
+.description p{overflow:hidden}
+.step p:after{content:"";display:block;height:1em}
 .step,details{border-top:1px solid var(--line)}
 .step button,summary{width:100%;display:flex;align-items:center;padding:20px 0;letter-spacing:-.035em;font-size:clamp(20px,1.8vw,26px);font-weight:bold;gap:16px}
 .step button:before{content:attr(data-num);color:var(--red);font: bold 15px monospace}
 .step button:after,summary:after{content:'+';margin-left:auto}
 .step button[aria-expanded=true]:after,details[open] summary:after{content:'−'}
 .step button:hover,summary:hover{color:var(--red)}
-.step p,details p{padding:0 0 22px;color:var(--muted)}
-.screen{width:min(95%,460px);margin:auto;display:block;border:10px solid #111;border-radius:26px;box-shadow:0 16px 26px #27110126;aspect-ratio:900/1288}
+.step p,details p{color:var(--muted)}
+details p{padding:0 0 22px}
+.screens{width:min(95%,460px,58svh);margin:auto;display:grid;overflow:hidden;border:10px solid #111;border-radius:26px;box-shadow:0 16px 26px #27110126}
+.screens img{grid-area:1/1;width:100%;aspect-ratio:900/1288;opacity:0}
+.screens .screen{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .description{transition:grid-template-rows .28s,visibility .28s}
+ .screens img{transition:opacity .28s}
+}
 .faq{border-top:1px solid var(--line);align-items:start;grid-template-columns:32% 1fr}
 summary{list-style:none;font-size:21px}
 summary::-webkit-details-marker{display:none}
@@ -103,7 +116,23 @@ footer{padding:35px 0;border-top:1px solid var(--line);font-weight:bold}
  .intro{font-size:17px}.store{margin-top:22px;font-size:16px;padding:13px 20px}
  .stage{margin:-20px -5% 4px}.slice{margin-top:-2%}
  .facts{flex-direction:column;align-items:start;gap:18px;padding:28px 0;width:fit-content}.facts i{display:none}
- section{padding:60px 0}.steps{margin-top:26px}.screen{width:min(100%,400px)}
+ section{padding:60px 0}
+ .guide{gap:2svh}
+ .guide>div:first-child{display:contents}
+ .guide h2{font-size:min(44px,6svh)}
+ .screens{grid-row:2;width:min(100%,320px,26svh);border-width:5px;border-radius:16px}
+ .steps{margin:0}
+ .step button{padding:1.25svh 0;font-size:19px}
+ .step p{font-size:16px;line-height:1.35}
+}
+@media(max-height:700px){
+ .steps{margin-top:0}
+ .step button{padding:7px 0;font-size:18px}
+ .step p{font-size:15px;line-height:1.25}
+ .screens{width:min(95%,52svh)}
+}
+@media(max-width:760px) and (max-height:700px){
+ .screens{width:22svh}
  footer{flex-wrap:wrap;gap:20px;font-size:16px}footer .links{flex-wrap:wrap}
 }
 @media(max-width:370px){.arrow{width:48px}.links{gap:12px;font-size:13px}.brand{font-size:18px}}
@@ -228,29 +257,31 @@ M298 14Q298 -8 282 6Q267 20 269 48Q273 68 296 44M312 2L308 55L328 51M342 5Q330 9
 <span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="15" cy="10" r="6"/><path d="M3 29q0-11 12-11l4 1m2 3 8 8m0-8-8 8"/></svg>No account needed</span><i></i>
 <span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 25H3V5h26v7M1 28h16"/><rect x="20" y="15" width="10" height="15" rx="2"/></svg>Free on iPhone, iPad and Mac</span>
 </div></div>
-<section id="how" class="wrap guide">
+<section id="how" class="wrap">
+<div class="guide">
 <div>
 <h2>How it works</h2>
 <div class="steps">
 <div class="step">
 <button data-num="01" data-screen="groups" data-alt="Similar Photos on iPad with Last 30 Days selected and three groups marked Best." aria-expanded="true" aria-controls="groups">Find similar shots</button>
-<p id="groups">Just shot a wedding? Start with Last Day. Back from holiday? Try Last 7 Days. For a monthly tidy-up, choose Last 30 Days.</p>
+<div class="description" id="groups"><p>Just shot a wedding? Start with Last Day. Back from holiday? Try Last 7 Days. For a monthly tidy-up, choose Last 30 Days.</p></div>
 </div>
 <div class="step">
 <button data-num="02" data-screen="comparison" data-alt="Five waterfall shots with scores for each photo and a yellow Best label on the first." aria-expanded="false" aria-controls="compare">Compare the group</button>
-<p id="compare" hidden>Every photo shows its score and the pick is marked Best. Sort by space saved to start with the biggest wins.</p>
+<div class="description" id="compare"><p>Every photo shows its score and the pick is marked Best. Sort by space saved to start with the biggest wins.</p></div>
 </div>
 <div class="step">
 <button data-num="03" data-screen="override" data-alt="The second waterfall photo is now marked Best. The other photos have Keep This One buttons." aria-expanded="false" aria-controls="keep">Choose your keeper</button>
-<p id="keep" hidden>Disagree with the pick? Tap Keep This One. The keeper takes on the locations, albums, captions, keywords and ratings of the photos you delete.</p>
+<div class="description" id="keep"><p>Disagree with the pick? Tap Keep This One. The keeper takes on the locations, albums, captions, keywords and ratings of the photos you delete.</p></div>
 </div>
 <div class="step">
 <button data-num="04" data-screen="delete-confirmation" data-alt="Confirmation on iPad to keep the best photo and move the other four to Recently Deleted." aria-expanded="false" aria-controls="delete">Cut the clutter</button>
-<p id="delete" hidden>See what you'll keep and how much space you'll save, then delete. Batch Mode clears many groups at once. Deleted photos go to Recently Deleted in Photos.</p>
+<div class="description" id="delete"><p>See what you'll keep and how much space you'll save, then delete. Batch Mode clears many groups at once. Deleted photos go to Recently Deleted in Photos.</p></div>
 </div>
 </div>
 </div>
-<img class="screen" src="assets/screens/groups.webp" alt="Similar Photos on iPad with Last 30 Days selected and three groups marked Best." loading="lazy">
+<div class="screens"><img class="screen" src="assets/screens/groups.webp" alt="Similar Photos on iPad with Last 30 Days selected and three groups marked Best." loading="lazy"></div>
+</div>
 </section>
 <section class="wrap faq" id="faq">
 <h2>FAQ</h2>
@@ -280,19 +311,39 @@ slice.addEventListener('click', () => {
   stage.querySelector('.art').setAttribute('aria-label', result);
 });
 
-const screenImage = document.querySelector('.screen');
-const steps = document.querySelectorAll('.step button');
-for (const button of steps) {
+const how = document.querySelector('#how');
+const steps = [...how.querySelectorAll('button')];
+const first = how.querySelector('.screen');
+const screens = steps.map((button, i) => {
+  const image = i ? first.cloneNode() : first;
+  image.src = 'assets/screens/' + button.dataset.screen + '.webp';
+  image.alt = button.dataset.alt;
+  if (i) first.parentElement.append(image);
   button.addEventListener('click', () => {
-    for (const step of steps) {
-      const current = step === button && step.getAttribute("aria-expanded") !== "true";
-      step.setAttribute('aria-expanded', current);
-      document.getElementById(step.getAttribute('aria-controls')).hidden = !current;
-    }
-    screenImage.src = 'assets/screens/' + button.dataset.screen + '.webp';
-    screenImage.alt = button.dataset.alt;
+    const top = scrollY + how.getBoundingClientRect().top + (i + .5) * stride();
+    window.scrollTo({top, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+  return image;
+});
+
+function stride() {
+  return (how.offsetHeight - how.firstElementChild.offsetHeight) / steps.length;
+}
+let active = -1;
+function syncSteps() {
+  const index = Math.floor(-how.getBoundingClientRect().top / stride());
+  const next = Math.max(0, Math.min(steps.length - 1, index));
+  if (next === active) return;
+  active = next;
+  steps.forEach((button, i) => {
+    button.setAttribute('aria-expanded', i === active);
+    screens[i].classList.toggle('screen', i === active);
+    screens[i].setAttribute('aria-hidden', i !== active);
   });
 }
+addEventListener('scroll', syncSteps, {passive:true});
+addEventListener('resize', syncSteps);
+syncSteps();
 </script>
 </body>
 </html>
