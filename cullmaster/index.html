@@ -6,23 +6,24 @@
 <meta name="theme-color" content="#faf6eb">
 <script src="/assets/theme.js"></script>
 <title>Cull Master · Photo culling for iPhone, iPad and Mac</title>
-<meta name="description" content="Find similar photos and bursts, review the best shots and cut the clutter. Free on iPhone, iPad and Mac. On-device analysis, no account needed.">
+<meta name="description" content="Cull Master groups similar photos and bursts and picks the best of each. Free on iPhone, iPad and Mac. Runs on your device, no account.">
 <link rel="canonical" href="https://dullylabs.com/cullmaster/">
-<link rel="icon" href="/cullmaster/assets/app-icon.png?v=1">
-<link rel="apple-touch-icon" href="/cullmaster/assets/app-icon.png?v=1">
+<link rel="icon" href="/cullmaster/assets/app-icon.png?v=2">
+<link rel="apple-touch-icon" href="/cullmaster/assets/app-icon.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dully Labs">
 <meta property="og:title" content="Cull Master · Keep the best shot. Cut the clutter.">
 <meta property="og:description" content="Find similar photos and bursts right on your device. Free on iPhone, iPad and Mac.">
 <meta property="og:url" content="https://dullylabs.com/cullmaster/">
-<meta property="og:image" content="https://dullylabs.com/cullmaster/assets/og.png?v=1">
+<meta property="og:image" content="https://dullylabs.com/cullmaster/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="A ninja slices through a fan of mountain photos beside the words Keep the best shot. Cut the clutter.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cull Master · Keep the best shot. Cut the clutter.">
 <meta name="twitter:description" content="Find similar photos and bursts right on your device. Free on iPhone, iPad and Mac.">
-<meta name="twitter:image" content="https://dullylabs.com/cullmaster/assets/og.png?v=1">
+<meta name="twitter:image" content="https://dullylabs.com/cullmaster/assets/og.jpg?v=2">
 <meta name="twitter:image:alt" content="A ninja slices through a fan of mountain photos beside the words Keep the best shot. Cut the clutter.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Cull Master","url":"https://dullylabs.com/cullmaster/","operatingSystem":"iOS 27, iPadOS 27, macOS 27 or later","applicationCategory":"PhotographyApplication","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"installUrl":"https://apps.apple.com/app/id6823912949","publisher":{"@type":"Organization","@id":"https://dullylabs.com/#organization","name":"Dully Labs","url":"https://dullylabs.com/"}}</script>
 <style>
@@ -37,7 +38,7 @@ a{color:inherit;text-decoration:none}
 button,summary,a{cursor:pointer;touch-action:manipulation}
 button{color:inherit;font:inherit;background:none;border:none;text-align:left}
 :focus-visible{outline:3px solid var(--red);outline-offset:5px}
-nav,footer,.links,.brand,.store,.facts,.facts span,.slice{display:flex;align-items:center}
+nav,footer,.links,.brand,.store,.facts span,.slice{display:flex;align-items:center}
 nav,footer,.facts{justify-content:space-between}
 nav{height:94px;border-bottom:1px solid var(--line)}
 .brand{font-weight:800;font-size:26px;letter-spacing:-1.4px;gap:12px}
@@ -49,6 +50,7 @@ h1,h2,p{margin:0}
 h1{font-size:clamp(70px,8.5vw,120px);letter-spacing:-.045em;line-height:.89;margin-left:-.05em;font-weight:800}
 .brush{display:block;width:96%;margin:.13em 0 .22em;color:var(--red);overflow:visible;transform:rotate(-4deg)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{width:auto;height:auto;clip-path:none;z-index:9;padding:12px 20px;background:var(--ink);color:var(--paper)}
 .intro{max-width:445px;font-size:clamp(17px,1.43vw,21px);line-height:1.48;letter-spacing:-.02em;color:var(--muted)}
 .store{width:fit-content;background:var(--ink);color:var(--paper);gap:12px;padding:15px 23px;border-radius:13px;font-weight:600;font-size:17px;letter-spacing:-.02em;margin-top:30px}
 .store:hover,.slice:hover{background:var(--red);color:var(--paper);border-color:var(--red)}
@@ -97,7 +99,7 @@ footer{padding:35px 0;border-top:1px solid var(--line);font-weight:bold}
  .links{font-size:14px;gap:18px}nav .links a:last-child{display:none}
  .hero,.guide,.faq{grid-template-columns:100%;gap:34px}
  .hero{padding:40px 0;max-width:520px}
- h1{font-size:min(17.6vw,103px)}.brush{width:96%;margin-bottom:.28em}
+ h1{font-size:min(17.6vw,103px)}.brush{margin-bottom:.28em}
  .intro{font-size:17px}.store{margin-top:22px;font-size:16px;padding:13px 20px}
  .stage{margin:-20px -5% 4px}.slice{margin-top:-2%}
  .facts{flex-direction:column;align-items:start;gap:18px;padding:28px 0;width:fit-content}.facts i{display:none}
@@ -109,10 +111,11 @@ footer{padding:35px 0;border-top:1px solid var(--line);font-weight:bold}
 </style>
 </head>
 <body>
+<a class="sr skip" href="#how">Skip to content</a>
 <header>
 <nav class="wrap" aria-label="Main">
 <a class="brand" href="./"><img src="assets/app-icon.png" alt="">Cull Master</a>
-<div class="links"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/">Dully Labs ↗</a></div>
+<div class="links"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/">Dully Labs</a></div>
 </nav>
 </header>
 <main>
@@ -131,7 +134,7 @@ M298 14Q298 -8 282 6Q267 20 269 48Q273 68 296 44M312 2L308 55L328 51M342 5Q330 9
 </g>
 <path fill="currentColor" filter="url(#dry)" d="M18 93Q231 61 512 83Q251 76 33 98L68 92Z"/>
 </svg></h1>
-<p class="intro">Cull Master groups similar photos and bursts, then picks the best shot based on sharpness and whether people’s eyes are open.</p>
+<p class="intro">Cull Master groups similar photos and bursts, then picks the best shot based on sharpness and whether people's eyes are open.</p>
 <a class="store" href="https://apps.apple.com/app/id6823912949"><svg width="24" height="28" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M16.9 0c.3 3-2 6.2-5.2 6.2C11.5 3.3 14 0 16.9 0ZM22.7 9.4c-4.4 2.6-4.1 8.6.8 10.5-1.2 3.3-3.7 7.6-6.4 7.6-1.8 0-2.7-1.2-5.1-1.2-2.1 0-3.6 1.3-5.1 1.2C4.1 27.4.3 21 .3 15.3.3 10 3.6 6.6 7.5 6.6c1.8 0 3.5 1.3 4.7 1.3 1.4 0 3.3-1.6 5.6-1.4 2.1.1 3.8 1 4.9 2.9Z"/></svg>Download on the App Store</a>
 </div>
 <div class="stage">
@@ -168,10 +171,10 @@ M298 14Q298 -8 282 6Q267 20 269 48Q273 68 296 44M312 2L308 55L328 51M342 5Q330 9
 <path d="M85 304L8 325 140 300 51 312ZM195 361L0 434 161 380 74 407ZM379 99l40-73-24 54zm-10-13 14-50-11 23zM441 510l-5 47-6-29zM88 146l-44-33 24 24zM559 392l74 17-35-14z"/>
 <circle cx="72" cy="352" r="6"/><circle cx="53" cy="365" r="3"/><circle cx="37" cy="354" r="2"/><circle cx="600" cy="165" r="6"/><circle cx="623" cy="147" r="3"/>
 </g>
-<g transform="translate(73 87) rotate(-18) scale(.89)" class="tile duplicate"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
-<g transform="translate(477 17) rotate(16) scale(.92)" class="tile duplicate"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
-<g transform="translate(54 460) rotate(-13) scale(.92)" class="tile duplicate"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
-<g transform="translate(519 209) rotate(8)" class="tile duplicate"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
+<g transform="translate(73 87) rotate(-18) scale(.89)" class="tile"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
+<g transform="translate(477 17) rotate(16) scale(.92)" class="tile"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
+<g transform="translate(54 460) rotate(-13) scale(.92)" class="tile"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
+<g transform="translate(519 209) rotate(8)" class="tile"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
 <g class="keeper">
 <g class="tile" transform="translate(431 382) rotate(13) scale(1.12)">
 <use href="#photo"/>
@@ -235,15 +238,15 @@ M298 14Q298 -8 282 6Q267 20 269 48Q273 68 296 44M312 2L308 55L328 51M342 5Q330 9
 </div>
 <div class="step">
 <button data-num="02" data-screen="comparison" data-alt="Five waterfall shots with scores for each photo and a yellow Best label on the first." aria-expanded="false" aria-controls="compare">Compare the group</button>
-<p id="compare" hidden>See which photo Cull Master picks based on sharpness and open eyes. Start with the groups that free up the most space.</p>
+<p id="compare" hidden>Every photo shows its score and the pick is marked Best. Sort by space saved to start with the biggest wins.</p>
 </div>
 <div class="step">
 <button data-num="03" data-screen="override" data-alt="The second waterfall photo is now marked Best. The other photos have Keep This One buttons." aria-expanded="false" aria-controls="keep">Choose your keeper</button>
-<p id="keep" hidden>Review what stays and how much space you’ll save. The keeper inherits locations, albums, captions, keywords and ratings from the photos you delete.</p>
+<p id="keep" hidden>Disagree with the pick? Tap Keep This One. The keeper takes on the locations, albums, captions, keywords and ratings of the photos you delete.</p>
 </div>
 <div class="step">
 <button data-num="04" data-screen="delete-confirmation" data-alt="Confirmation on iPad to keep the best photo and move the other four to Recently Deleted." aria-expanded="false" aria-controls="delete">Cut the clutter</button>
-<p id="delete" hidden>Use Batch Mode to delete across multiple groups in one go. Deleted photos go to Recently Deleted in Photos.</p>
+<p id="delete" hidden>See what you'll keep and how much space you'll save, then delete. Batch Mode clears many groups at once. Deleted photos go to Recently Deleted in Photos.</p>
 </div>
 </div>
 </div>
@@ -252,12 +255,12 @@ M298 14Q298 -8 282 6Q267 20 269 48Q273 68 296 44M312 2L308 55L328 51M342 5Q330 9
 <section class="wrap faq" id="faq">
 <h2>FAQ</h2>
 <div>
-<details><summary>How much gets cut?</summary><p>You choose. Strict groups near-identical shots. Medium groups shots of the same scene. Loose picks one shot per moment, keeping the best of every different line-up of people.</p></details>
-<details><summary>What if I’m in the photo?</summary><p>Mark your face once with This Is Me. Cull Master scores how you look in each photo and favours the shots where you look your best.</p></details>
-<details><summary>Where are my photos analysed?</summary><p>Analysis runs on your device. No account needed.</p></details>
-<details><summary>Do I need to scan again for new photos?</summary><p>No. Scans run in the background and new photos appear without a rescan. You can also work through older years two months at a time.</p></details>
-<details><summary>Can I save space on a RAW photo I keep?</summary><p>Yes. You can save a kept RAW as a much smaller HEIC.</p></details>
-<details><summary>How much does Cull Master cost?</summary><p>It’s free on iPhone, iPad and Mac. On Mac, you can do it all with the keyboard.</p></details>
+<details><summary>How much gets cut?</summary><p>You choose. Strict groups near-identical shots. Medium groups shots of the same scene. Loose keeps one shot per moment of an event, like one of every group photo on the steps.</p></details>
+<details><summary>What if I'm in the photo?</summary><p>Mark your face once with This Is Me. Cull Master then favours the shots where you look your best.</p></details>
+<details><summary>Where are my photos analysed?</summary><p>On your device. Only your culling stats sync, through your own iCloud. See the <a href="/cullmaster/privacy/">privacy policy</a>.</p></details>
+<details><summary>Do I need to scan again for new photos?</summary><p>No. Scans run in the background and new photos show up on their own. Older years come in two-month chunks.</p></details>
+<details><summary>Can I save space on a RAW photo I keep?</summary><p>Yes. Convert a RAW you keep to HEIC.</p></details>
+<details><summary>Can I use a keyboard on Mac?</summary><p>Yes. You can cull without touching the mouse.</p></details>
 </div>
 </section>
 </main>
