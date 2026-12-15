@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cull Master — Keep the best shot. Cut the clutter.</title>
+<meta name="description" content="Find similar photos and bursts, review the best shots and cut the clutter. Free on iPhone, iPad and Mac. On-device analysis, no account needed.">
+<link rel="canonical" href="https://dullylabs.com/cullmaster/">
+<link rel="icon" href="assets/app-icon.png">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cull Master — Keep the best shot. Cut the clutter.">
+<meta property="og:description" content="Find similar photos and bursts right on your device. Free on iPhone, iPad and Mac.">
+<meta property="og:url" content="https://dullylabs.com/cullmaster/">
+<meta property="og:image" content="https://dullylabs.com/cullmaster/assets/app-icon.png">
+<meta property="og:image:alt" content="Cull Master ninja slicing through photo tiles">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cull Master — Keep the best shot. Cut the clutter.">
+<meta name="twitter:description" content="Find similar photos and bursts right on your device. Free on iPhone, iPad and Mac.">
+<meta name="twitter:url" content="https://dullylabs.com/cullmaster/">
+<meta name="twitter:image" content="https://dullylabs.com/cullmaster/assets/app-icon.png">
+<meta name="twitter:image:alt" content="Cull Master ninja slicing through photo tiles">
+<style>
+:root{color-scheme:light dark;--paper:#faf6eb;--ink:#171714;--red:#c8261b;--line:#17171444;--muted:#494740}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#242320;--ink:#fff9ec;--red:#ff7865;--line:#fff9ec55;--muted:#ddd7cd}
+ .figure{filter:drop-shadow(0 0 1px #ffebc9)}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Helvetica Neue",Arial,sans-serif}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.095' d='M0 0h155v155H0z'/%3E%3C/svg%3E");z-index:3}
+.wrap{width:min(88%,1240px);margin:auto}
+a{color:inherit;text-decoration:none}
+button,summary,a{cursor:pointer;touch-action:manipulation}
+button{color:inherit;font:inherit;background:none;border:none;text-align:left}
+:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+nav,footer,.links,.brand,.store,.facts,.facts span,.slice{display:flex;align-items:center}
+nav,footer,.facts{justify-content:space-between}
+nav{height:94px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:26px;letter-spacing:-1.4px;gap:12px}
+.brand img{width:48px;height:48px;border-radius:23%}
+.links{gap:clamp(20px,3vw,48px);font-size:15px;font-weight:600}
+.links a:hover,footer a:hover{color:var(--red);text-decoration:underline}
+.hero{display:grid;grid-template-columns:44% 56%;align-items:center;padding:clamp(46px,5vw,84px) 0;position:relative}
+h1,h2,p{margin:0}
+h1{font-size:clamp(70px,8.5vw,120px);letter-spacing:-.045em;line-height:.89;margin-left:-.05em;font-weight:800}
+.brush{display:block;width:96%;margin:.13em 0 .22em;color:var(--red);overflow:visible;transform:rotate(-4deg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.intro{max-width:445px;font-size:clamp(17px,1.43vw,21px);line-height:1.48;letter-spacing:-.02em;color:var(--muted)}
+.store{width:fit-content;background:var(--ink);color:var(--paper);gap:12px;padding:15px 23px;border-radius:13px;font-weight:600;font-size:17px;letter-spacing:-.02em;margin-top:30px}
+.store:hover,.slice:hover{background:var(--red);color:var(--paper);border-color:var(--red)}
+.stage{position:relative;margin:-5% -6% -4% -3%;display:grid;justify-items:center}
+.art{width:100%;display:block;overflow:hidden}
+.slice{border:2px solid;border-radius:40px;padding:10px 20px;gap:9px;font-size:16px;font-weight:bold;margin-top:-4%;transform:rotate(-3deg);position:relative}
+.slice[hidden],.cut .blades,.reset{display:none}
+.cut .reset{display:block}
+.arrow{position:absolute;left:106%;bottom:25%;color:var(--ink)}
+.tile{filter:drop-shadow(2px 5px 3px #27110136)}
+.half,.keeper,.burst{transition:transform .55s ease,opacity .45s;transform-box:fill-box;transform-origin:center}
+.cut .top{transform:translate(50px,-105px) rotate(30deg)}
+.cut .bottom{transform:translate(-30px,110px) rotate(-25deg)}
+.cut .half,.cut .burst{opacity:0}
+.cut .keeper{transform:translate(38px,-30px) scale(1.45) rotate(9deg)}
+.flash,.best{opacity:0}
+.cut .best{opacity:1;transition:opacity .2s .4s}
+.cut .flash{animation:swipe .45s}
+@keyframes swipe{0%{opacity:0;transform:translate(-160px,80px)}40%{opacity:1}100%{opacity:0;transform:translate(40px,-20px)}}
+.band{background:#191916;color:#fff9e9}
+.facts{min-height:102px;font-weight:600;font-size:clamp(16px,1.5vw,21px);letter-spacing:-.03em;justify-content:space-evenly}
+.facts span{gap:13px}
+.facts svg{width:30px;color:#ff6251}
+.facts i{height:28px;width:1px;background:#ffffff47;transform:skew(-17deg)}
+section{padding:100px 0}
+h2{font-size:clamp(44px,5vw,74px);line-height:1;letter-spacing:-.065em}
+.guide,.faq{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.steps{margin-top:38px}
+.step,details{border-top:1px solid var(--line)}
+.step button,summary{width:100%;display:flex;align-items:center;padding:20px 0;letter-spacing:-.035em;font-size:clamp(20px,1.8vw,26px);font-weight:bold;gap:16px}
+.step button:before{content:attr(data-num);color:var(--red);font: bold 15px monospace}
+.step button:after,summary:after{content:'+';margin-left:auto}
+.step button[aria-expanded=true]:after,details[open] summary:after{content:'−'}
+.step button:hover,summary:hover{color:var(--red)}
+.step p,details p{padding:0 0 22px;color:var(--muted)}
+.screen{width:min(95%,460px);margin:auto;display:block;border:10px solid #111;border-radius:26px;box-shadow:0 16px 26px #27110126;aspect-ratio:900/1288}
+.faq{border-top:1px solid var(--line);align-items:start;grid-template-columns:32% 1fr}
+summary{list-style:none;font-size:21px}
+summary::-webkit-details-marker{display:none}
+footer{padding:35px 0;border-top:1px solid var(--line);font-weight:bold}
+@media(max-width:960px){
+ .wrap{width:91%}.intro{font-size:16px}.facts{justify-content:space-between}.hero{padding:48px 0}.slice{font-size:14px}
+}
+@media(max-width:760px){
+ .wrap{width:88%}nav{height:74px}.brand{font-size:21px;gap:8px}.brand img{width:38px;height:38px}
+ .links{font-size:14px;gap:18px}nav .links a:last-child{display:none}
+ .hero,.guide,.faq{grid-template-columns:100%;gap:34px}
+ .hero{padding:40px 0;max-width:520px}
+ h1{font-size:min(17.6vw,103px)}.brush{width:96%;margin-bottom:.28em}
+ .intro{font-size:17px}.store{margin-top:22px;font-size:16px;padding:13px 20px}
+ .stage{margin:-20px -5% 4px}.slice{margin-top:-2%}
+ .facts{flex-direction:column;align-items:start;gap:18px;padding:28px 0;width:fit-content}.facts i{display:none}
+ section{padding:60px 0}.steps{margin-top:26px}.screen{width:min(100%,400px)}
+ footer{flex-wrap:wrap;gap:20px;font-size:16px}footer .links{flex-wrap:wrap}
+}
+@media(max-width:370px){.arrow{width:48px}.links{gap:12px;font-size:13px}.brand{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.half,.keeper,.burst,.cut .best,.cut .flash{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="brand" href="./"><img src="assets/app-icon.png" alt="">Cull Master</a>
+<div class="links"><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/">Dully Labs ↗</a></div>
+</nav>
+</header>
+<main>
+<div class="hero wrap">
+<div>
+<h1>Keep the<br>best shot.<span class="sr"> Cut the clutter.</span>
+<svg class="brush" viewBox="0 0 551 99" aria-hidden="true">
+<defs>
+<filter id="dry" x="-10%" y="-20%" width="120%" height="150%"><feTurbulence baseFrequency=".11 .46" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter>
+</defs>
+<g filter="url(#dry)" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square" stroke-linejoin="bevel" transform="translate(22 11) skewX(-14)">
+<path d="M29 12Q30 -6 16 4Q0 15 1 49Q3 72 28 44M43 4Q30 98 62 39L68 2M79 6L111 2M94 5L90 56
+M137 7L169 4M153 8L150 57M180 3L175 54M203 1L198 56M178 33L201 27M241 4L219 8L216 55L240 51M220 31L235 28
+M298 14Q298 -8 282 6Q267 20 269 48Q273 68 296 44M312 2L308 55L328 51M342 5Q330 97 360 39L367 1M377 7L407 3M392 6L389 55M419 6L449 1M435 5L431 55M483 2L462 6L457 54L479 50"/>
+<path d="M459 31L477 28"/><path d="M493 57L497 5Q539 -2 496 33L517 57M531 54L532 52" transform="translate(5 0)" />
+</g>
+<path fill="currentColor" filter="url(#dry)" d="M18 93Q231 61 512 83Q251 76 33 98L68 92Z"/>
+</svg></h1>
+<p class="intro">Cull Master groups similar photos and bursts, then picks the best shot based on sharpness and whether people’s eyes are open.</p>
+<a class="store" href="https://apps.apple.com/app/id6823912949"><svg width="24" height="28" viewBox="0 0 24 28" fill="currentColor" aria-hidden="true"><path d="M16.9 0c.3 3-2 6.2-5.2 6.2C11.5 3.3 14 0 16.9 0ZM22.7 9.4c-4.4 2.6-4.1 8.6.8 10.5-1.2 3.3-3.7 7.6-6.4 7.6-1.8 0-2.7-1.2-5.1-1.2-2.1 0-3.6 1.3-5.1 1.2C4.1 27.4.3 21 .3 15.3.3 10 3.6 6.6 7.5 6.6c1.8 0 3.5 1.3 4.7 1.3 1.4 0 3.3-1.6 5.6-1.4 2.1.1 3.8 1 4.9 2.9Z"/></svg>Download on the App Store</a>
+</div>
+<div class="stage">
+<svg class="art" viewBox="0 0 680 595" role="img" aria-label="A ninja slashes through a burst of five illustrated mountain photos.">
+<defs>
+<path id="pine" d="M0 0l-4 14 2-2-6 12 4-2-9 15 7-3-13 17 11-4-15 17 14-4-19 20 26-6v10h5V74l22 6-16-19 12 4L7 47l11 4L5 34l7 3-8-15 4 2-6-12 2 2Z"/>
+<g id="photo">
+<rect width="148" height="129" rx="4" fill="#fffdf3" stroke="#29251c" stroke-width="1.6"/>
+<svg x="8" y="8" width="132" height="102" viewBox="0 0 132 102" overflow="hidden">
+<path fill="#f7dfaf" d="M0 0h132v102H0z"/>
+<circle cx="92" cy="31" r="21" fill="#e53920"/>
+<path fill="#fff4d6" d="M5 18h43l-24 2zm65 10h47l-27 2zm19 7h55l-34 2z"/>
+<path fill="#526469" d="M0 58l20-8 13 3 31-8 30 8 38-12v43H0z"/>
+<path fill="#24343c" d="M-8 70L21 54 40 40 56 20 66 20 84 40 101 53 133 66Z"/>
+<path fill="#fff5db" d="M32 47l24-27 10 0 18 20 14 11-21-11 8 10-18-16 5 11-10-12-11 14 3-10-15 15 8-13z"/>
+<path fill="#a3af9e" d="M0 67h132v35H0z"/>
+<path fill="#f8e3b5" d="M0 68h132L29 71zm52 8 80-3-19 3zm-31 6 71-2-21 3zm38 7 42-1-14 3z"/>
+<g fill="#121b1c">
+<path d="M0 53l30 7 15 9-45 2zm132 11-17 8-20 7 37 2zM0 80l40 8 13 7 54-9 25-3v19H0Z"/>
+<use href="#pine" transform="translate(8 20) scale(.78)"/><use href="#pine" transform="translate(24 37) scale(.55)"/><use href="#pine" transform="translate(36 53) scale(.4)"/>
+<use href="#pine" transform="translate(122 34) scale(.85)"/><use href="#pine" transform="translate(103 59) scale(.46)"/>
+<path d="M28 24q4-2 6 1 3-4 8-3-5 1-8 6zm12-8 4 1 5-3-5 5z"/>
+</g></svg></g>
+<clipPath id="upper"><path d="M-2-2h152v41L-2 95Z"/></clipPath>
+<clipPath id="lower"><path d="M-2 95l152-56v95H-2Z"/></clipPath>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".35" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+</defs>
+<g fill="#e33321" filter="url(#rough)">
+<circle cx="343" cy="287" r="222"/>
+<path d="M117 242Q145 83 321 58Q157 71 117 242M540 161Q620 303 527 436Q610 298 540 161M146 405Q204 513 356 518Q205 505 146 405"/>
+<circle cx="167" cy="120" r="4"/><circle cx="126" cy="181" r="7"/><circle cx="88" cy="336" r="5"/><circle cx="101" cy="353" r="3"/><circle cx="269" cy="521" r="6"/>
+</g>
+<g class="burst" fill="currentColor">
+<path d="M85 304L8 325 140 300 51 312ZM195 361L0 434 161 380 74 407ZM379 99l40-73-24 54zm-10-13 14-50-11 23zM441 510l-5 47-6-29zM88 146l-44-33 24 24zM559 392l74 17-35-14z"/>
+<circle cx="72" cy="352" r="6"/><circle cx="53" cy="365" r="3"/><circle cx="37" cy="354" r="2"/><circle cx="600" cy="165" r="6"/><circle cx="623" cy="147" r="3"/>
+</g>
+<g transform="translate(73 87) rotate(-18) scale(.89)" class="tile duplicate"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
+<g transform="translate(477 17) rotate(16) scale(.92)" class="tile duplicate"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
+<g transform="translate(54 460) rotate(-13) scale(.92)" class="tile duplicate"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
+<g transform="translate(519 209) rotate(8)" class="tile duplicate"><g class="half top"><use href="#photo" clip-path="url(#upper)"/></g><g class="half bottom"><use href="#photo" clip-path="url(#lower)"/></g></g>
+<g class="keeper">
+<g class="tile" transform="translate(431 382) rotate(13) scale(1.12)">
+<use href="#photo"/>
+<g class="best" transform="translate(129 109)">
+<circle r="22" fill="#ffd144" stroke="#151410" stroke-width="2"/><path d="M0-15l4 10 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1Z" fill="#151410"/>
+</g></g></g>
+<!-- Scarf, bent legs and tunic -->
+<g class="figure" fill="#11110f">
+<path d="M278 231Q208 247 170 224T63 217L5 201 51 233 23 246Q99 228 139 246T275 250Z" fill="#ad1c16" stroke="#151410" stroke-width="3"/>
+<path d="M259 243Q180 220 137 267L54 292 92 268 65 267Q103 266 131 248T229 221Z"/>
+<path d="M156 231q43 21 91 8l-42 9z" fill="#ed4429"/>
+<path d="M267 323L231 351 169 365 137 388 89 419 102 421 63 450 115 432 151 408 148 416 225 390 258 370 291 356Z"/>
+<path d="M225 312L199 354 229 381 306 367 346 369 317 403 285 469 257 506 259 520 311 486 316 472 381 411 409 365 414 349 397 330 318 313Z"/>
+<path d="M237 313l-40 42 23-4 18 24 16-8 23 3 42-47-25-12z"/>
+<path d="M272 224L227 246 217 271 175 300 180 315 207 319 225 310 202 303 242 284 219 331 269 350 324 313 308 291 333 252 304 230Z"/>
+<path d="M278 238L238 212 256 216 232 184 261 188 225 166 285 181Z"/>
+<!-- Hood -->
+<path d="M257 214Q236 172 271 143Q309 115 350 147L370 176 362 181 355 213 334 241 299 249 269 235Z"/>
+<path d="M291 184l72-8-8 17-39 10Z" fill="#fff5dc"/>
+<path d="M302 185l23 5-7 5-7-2zm47-3-8 8 9-3zM332 197l7-10 8 9z"/>
+<path fill="#383832" d="M259 180Q277 119 337 146Q292 140 259 180M268 194l22 26 26 4-22 4zM352 203l-29 24 19-6zM260 330l57-22-32 24zm-25 27 74-17 73 13-75-5zm-73 39 56-27-24 17zm162 46 43-57-12 28zM234 267l35-20-17 21z"/>
+<path fill="#ac1a12" d="M261 216q39 26 75 14l-13 17-54 5-17-24z"/>
+<path fill="#f24223" d="M248 216l40 18 45 2-56 7-24-15z"/>
+<!-- Sword arm -->
+<path d="M307 247l33 3 41 14 37-1 9-6 15 3 4 23-20 8-14-4-66 12-53-15-8-17z"/>
+<path fill="#403f39" d="M307 253l40 6 32 10-33-3zm32 33 54-8-31 9zM296 361l41 3-25 5z"/>
+<path d="M375 284l87-25" stroke="#0c0c0a" stroke-width="13"/>
+<path d="M392 266l5 21m6-22 5 20m-61-6 4 15m-11-16 4 15" stroke="#49483f" stroke-width="3"/>
+<path d="M441 248l10-3 16 46-10 3z"/>
+</g>
+<g class="burst" fill="#fff9e7" stroke="#24170e" stroke-width="1">
+<path d="M509 273l-26-7 19-9zm54-31 13-25 8 18zm78 3 26 6-13 12zm-70 45 18-8-3 29zm-51 11-16 24-1-19zm91-23 17-1-4 11zm-71-16-12-27 20 11zM202 185l18 7-4 11zM409 108l23-19-5 22zM221 440l24-6-13 18z"/>
+</g>
+<path fill="#d02617" d="M458 260Q583 237 681 190Q622 244 461 279L551 250Z"/>
+<path fill="#fffdf3" stroke="#211b12" stroke-width="1.5" d="M452 263Q581 238 675 199Q622 238 457 277Z"/>
+<path class="flash" stroke="white" stroke-width="23" d="M407 292L680 185"/>
+</svg>
+<button class="slice" hidden>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path class="blades" d="M7 15 18 4l4-2-2 5L9 17M4 13l7 7m-4-3-5 5M2 6h6M5 3v6M15 17h6m-3-3v6"/>
+<path class="reset" d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+<span>Slice duplicates</span>
+<svg class="arrow" aria-hidden="true" width="67" height="56" viewBox="0 0 67 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 50Q53 53 53 6M40 19 53 4 62 20"/></svg>
+</button>
+<span class="sr" role="status"></span>
+</div>
+</div>
+<div class="band">
+<div class="wrap facts">
+<span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M16 2 28 7v8q0 9-12 15Q4 24 4 15V7Z M10 15l4 4 8-8"/></svg>On-device analysis</span><i></i>
+<span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="15" cy="10" r="6"/><path d="M3 29q0-11 12-11l4 1m2 3 8 8m0-8-8 8"/></svg>No account needed</span><i></i>
+<span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 25H3V5h26v7M1 28h16"/><rect x="20" y="15" width="10" height="15" rx="2"/></svg>Free on iPhone, iPad and Mac</span>
+</div></div>
+<section id="how" class="wrap guide">
+<div>
+<h2>How it works</h2>
+<div class="steps">
+<div class="step">
+<button data-num="01" data-screen="groups" data-alt="Similar Photos on iPad with Last 30 Days selected and three groups marked Best." aria-expanded="true" aria-controls="groups">Find similar shots</button>
+<p id="groups">Just shot a wedding? Start with Last Day. Back from holiday? Try Last 7 Days. For a monthly tidy-up, choose Last 30 Days.</p>
+</div>
+<div class="step">
+<button data-num="02" data-screen="comparison" data-alt="Five waterfall shots with scores for each photo and a yellow Best label on the first." aria-expanded="false" aria-controls="compare">Compare the group</button>
+<p id="compare" hidden>See which photo Cull Master picks based on sharpness and open eyes. Start with the groups that free up the most space.</p>
+</div>
+<div class="step">
+<button data-num="03" data-screen="override" data-alt="The second waterfall photo is now marked Best. The other photos have Keep This One buttons." aria-expanded="false" aria-controls="keep">Choose your keeper</button>
+<p id="keep" hidden>Review what stays and how much space you’ll save. The keeper inherits locations, albums, captions, keywords and ratings from the photos you delete.</p>
+</div>
+<div class="step">
+<button data-num="04" data-screen="delete-confirmation" data-alt="Confirmation on iPad to keep the best photo and move the other four to Recently Deleted." aria-expanded="false" aria-controls="delete">Cut the clutter</button>
+<p id="delete" hidden>Use Batch Mode to delete across multiple groups in one go. Deleted photos go to Recently Deleted in Photos.</p>
+</div>
+</div>
+</div>
+<img class="screen" src="assets/screens/groups.webp" alt="Similar Photos on iPad with Last 30 Days selected and three groups marked Best." loading="lazy">
+</section>
+<section class="wrap faq" id="faq">
+<h2>FAQ</h2>
+<div>
+<details><summary>How much gets cut?</summary><p>You choose. Strict groups near-identical shots. Medium groups shots of the same scene. Loose picks one shot per moment, keeping the best of every different line-up of people.</p></details>
+<details><summary>What if I’m in the photo?</summary><p>Mark your face once with This Is Me. Cull Master scores how you look in each photo and favours the shots where you look your best.</p></details>
+<details><summary>Where are my photos analysed?</summary><p>Analysis runs on your device. No account needed.</p></details>
+<details><summary>Do I need to scan again for new photos?</summary><p>No. Scans run in the background and new photos appear without a rescan. You can also work through older years two months at a time.</p></details>
+<details><summary>Can I save space on a RAW photo I keep?</summary><p>Yes. You can save a kept RAW as a much smaller HEIC.</p></details>
+<details><summary>How much does Cull Master cost?</summary><p>It’s free on iPhone, iPad and Mac. On Mac, you can do it all with the keyboard.</p></details>
+</div>
+</section>
+</main>
+<footer class="wrap">
+<a href="/">Dully Labs</a>
+<div class="links"><a href="/cullmaster/privacy/">Privacy</a><a href="/cullmaster/support/">Support</a><a href="https://dulangaj.com">Developer</a></div>
+</footer>
+<script>
+const stage = document.querySelector('.stage');
+const slice = stage.querySelector('.slice');
+slice.hidden = false;
+slice.addEventListener('click', () => {
+  const cut = stage.classList.toggle('cut');
+  slice.querySelector('span').textContent = cut ? 'Try again' : 'Slice duplicates';
+  const result = cut ? 'Four duplicates cut. One keeper remains.' : 'Five mountain photos ready to slice.';
+  stage.querySelector('[role=status]').textContent = result;
+  stage.querySelector('.art').setAttribute('aria-label', result);
+});
+
+const screenImage = document.querySelector('.screen');
+const steps = document.querySelectorAll('.step button');
+for (const button of steps) {
+  button.addEventListener('click', () => {
+    for (const step of steps) {
+      const current = step === button && step.getAttribute("aria-expanded") !== "true";
+      step.setAttribute('aria-expanded', current);
+      document.getElementById(step.getAttribute('aria-controls')).hidden = !current;
+    }
+    screenImage.src = 'assets/screens/' + button.dataset.screen + '.webp';
+    screenImage.alt = button.dataset.alt;
+  });
+}
+</script>
+</body>
+</html>
