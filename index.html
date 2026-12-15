@@ -683,7 +683,6 @@
     .pluck-caption svg { width: 48px; margin-top: -21px; }
 
     /* 6. Cull Master */
-    [data-theme="dark"] .cull-exhibit { background: #d8a99f; }
     .cull-bottom { display: none; }
     .cull-slash { opacity: 0; }
 
@@ -705,8 +704,8 @@
       }
       .cull-slash { animation: var(--strike, none) 220ms 160ms ease-out; }
       .cull-top, .cull-bottom { transition: transform 240ms ease-out var(--split-delay, 0ms); }
-      .cull-top { clip-path: url(#cull-top); transform: translateX(calc(-.85 * var(--fan, 0px))); }
-      .cull-bottom { display: inline; clip-path: url(#cull-bottom); transform: translateX(calc(.85 * var(--fan, 0px))); }
+      .cull-top { clip-path: url(#cull-top); transform: translate(calc(-.5 * var(--fan, 0px)), calc(-.5 * var(--fan, 0px))); }
+      .cull-bottom { display: inline; clip-path: url(#cull-bottom); transform: translate(calc(.5 * var(--fan, 0px)), calc(.5 * var(--fan, 0px))); }
       .cull-left { transform: translate(calc(-1 * var(--fan, 0px)), var(--fan, 0px)); }
       .cull-right { transform: translate(var(--fan, 0px), var(--fan, 0px)); }
       .cull-keeper { transform: translateY(calc(-1 * var(--fan, 0px))); }
