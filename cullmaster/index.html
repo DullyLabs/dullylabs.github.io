@@ -78,9 +78,11 @@ h1{font-size:clamp(70px,8.5vw,120px);letter-spacing:-.045em;line-height:.89;marg
 section{padding:100px 0}
 h2{font-size:clamp(44px,5vw,74px);line-height:1;letter-spacing:-.065em}
 .guide,.faq{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
-#how{height:340svh;padding:0}
+#how{height:280svh;padding:0}
 .guide{position:sticky;top:0;height:100svh;align-content:center}
-.steps{margin-top:38px}
+.steps{margin-top:38px;position:relative}
+.steps:before{content:"";position:absolute;left:-14px;top:0;width:3px;height:calc(var(--p,0)*100%);background:var(--red);border-radius:2px}
+.step button[aria-expanded=false]{opacity:.45}
 .description{display:grid;grid-template-rows:0fr;visibility:hidden}
 [aria-expanded=true]+.description{grid-template-rows:1fr;visibility:visible}
 .description p{overflow:hidden}
@@ -95,10 +97,12 @@ h2{font-size:clamp(44px,5vw,74px);line-height:1;letter-spacing:-.065em}
 details p{padding:0 0 22px}
 .screens{width:min(95%,460px,58svh);margin:auto;display:grid;overflow:hidden;border:10px solid #111;border-radius:26px;box-shadow:0 16px 26px #27110126}
 .screens img{grid-area:1/1;width:100%;aspect-ratio:900/1288;opacity:0}
-.screens .screen{opacity:1}
+.screens img{transform:translateY(28px)}
+.screens .screen{opacity:1;transform:none}
 @media(prefers-reduced-motion:no-preference){
  .description{transition:grid-template-rows .28s,visibility .28s}
- .screens img{transition:opacity .28s}
+ .screens img{transition:opacity .35s,transform .35s}
+ .step button{transition:opacity .28s}
 }
 .faq{border-top:1px solid var(--line);align-items:start;grid-template-columns:32% 1fr}
 summary{list-style:none;font-size:21px}
@@ -331,7 +335,9 @@ function stride() {
 }
 let active = -1;
 function syncSteps() {
-  const index = Math.floor(-how.getBoundingClientRect().top / stride());
+  const scrolled = -how.getBoundingClientRect().top / stride();
+  how.style.setProperty('--p', Math.max(0, Math.min(1, scrolled / steps.length)));
+  const index = Math.floor(scrolled);
   const next = Math.max(0, Math.min(steps.length - 1, index));
   if (next === active) return;
   active = next;
