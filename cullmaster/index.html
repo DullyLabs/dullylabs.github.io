@@ -4,20 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cull Master · Keep your best photos and free up space</title>
-<meta name="description" content="Cull Master finds near-duplicates and bursts, picks the best shot and lets you delete the rest in one tap. Coming soon for iPhone and iPad. All on your device.">
-<link rel="icon" type="image/png" href="assets/icon.png?v=1">
-<link rel="apple-touch-icon" href="assets/icon.png?v=1">
+<meta name="description" content="Cull Master groups near-duplicate photos, picks the best one and deletes the rest in one tap. Coming soon for iPhone and iPad. Everything runs on your device.">
+<link rel="icon" type="image/png" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <style>
   :root {
-    color-scheme: light;
-    --paper:#f9f6ed; --ink:#191817; --body:#393735; --muted:#54504b;
-    --hairline:#19181740; --red:#e22b1b; --sun:#ef3622; --cut:#e22b1b;
-    --width: min(88%, 1220px);
-  }
-  :root[data-theme="dark"] {
-    color-scheme:dark;
-    --paper:#191919; --ink:#faf7ee; --body:#e0dcd5; --muted:#c1bcb5;
-    --hairline:#faf7ee42; --red:#ff5140; --sun:#d52a19; --cut:#fa402d;
+    color-scheme:light dark;
+    --paper:light-dark(#f9f6ed,#191919); --ink:light-dark(#191817,#faf7ee);
+    --body:light-dark(#393735,#e0dcd5); --muted:light-dark(#54504b,#c1bcb5);
+    --hairline:light-dark(#19181740,#faf7ee42); --red:light-dark(#e22b1b,#ff5140);
+    --sun:light-dark(#ef3622,#d52a19);
+    --width:min(88%, 1220px);
   }
   * { box-sizing:border-box }
   body {
@@ -47,9 +44,6 @@
   .inline:hover, footer a:hover { color:var(--red) }
   .round { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--hairline); border-radius:50% }
   .round:hover { background:var(--ink); color:var(--paper) }
-  .day { display:none }
-  [data-theme=dark] .day { display:block }
-  [data-theme=dark] .night { display:none }
   main { overflow:clip }
   .hero {
     position:relative; display:grid; grid-template-columns:46% 54%; align-items:center;
@@ -85,7 +79,9 @@
     background:var(--paper); border:2px solid currentColor; border-radius:40px;
     font-size:18px; font-weight:700; letter-spacing:-.035em; box-shadow:3px 4px var(--ink);
   }
-  #slice:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:3px 4px var(--red) }
+  @media (hover:hover) {
+    #slice:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:3px 4px var(--red) }
+  }
   #slice:active { transform:translate(2px,3px); box-shadow:none }
   #slice .symbol { color:var(--red); width:23px; height:23px; stroke-width:2 }
   .hint { position:absolute; left:calc(100% + 16px); bottom:28%; width:110px; color:var(--ink); pointer-events:none }
@@ -126,7 +122,7 @@
   html:has(dialog[open]) { overflow:hidden }
   dialog { border:0; border-radius:18px; background:var(--paper); color:var(--ink); padding:16px; max-width:94vw; max-height:95dvh }
   dialog::backdrop { background:#080507cc }
-  dialog img { display:block; width:min(53vh, 80vw); max-height:72dvh; object-fit:contain; margin:12px auto }
+  dialog img { display:block; width:min(53vh, 80vw); height:auto; max-height:72dvh; object-fit:contain; margin:12px auto }
   .controls { display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:600 }
   .controls span { margin-left:6px }
   @media (max-width:980px) {
@@ -160,7 +156,7 @@
     .hint { width:clamp(66px,18vw,94px) }
     #how { padding:42px 0 32px }
     .steps { grid-template-columns:1fr; gap:26px }
-    .steps section { padding-left:70px; position:relative }
+    .steps > div { padding-left:70px; position:relative }
     .steps svg { width:52px; height:48px; position:absolute; left:0; top:0 }
     h3 { margin:0 0 6px }
     .steps p { font-size:15px }
@@ -183,13 +179,12 @@
 </head>
 <body>
 <header id="top">
-  <div class="brand"><img src="assets/icon.png" width="48" alt="">Cull Master</div>
+  <div class="brand"><img src="assets/icon-180.png" width="48" height="48" alt="">Cull Master</div>
   <nav aria-label="Main">
     <a class="inline" href="#how">How it works</a>
     <button class="inline" data-gallery aria-haspopup="dialog">Screenshots</button>
-    <button class="round" id="theme" aria-label="Switch to dark mode">
-      <svg class="symbol night" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></svg>
-      <svg class="symbol day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <button class="round" id="theme" aria-label="Dark mode">
+      <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></svg>
     </button>
   </nav>
 </header>
@@ -200,7 +195,6 @@
         <span class="sr">Keep the best. Cut the rest.</span>
         <svg class="headline" viewBox="0 0 795 336" aria-hidden="true">
           <defs>
-            <!-- Reusable block lettering for the two lines of the poster. -->
             <path id="K" d="M0 0H23V39L40 0H65L44 45L65 100H40L27 63L23 71V100H0Z"/>
             <path id="E" d="M0 0H56V20H23V39H51V59H23V80H56V100H0Z"/>
             <path id="P" fill-rule="evenodd" d="M0 0H35Q62 0 62 26V42Q62 66 36 66H24V100H0ZM24 19V47H31Q39 47 39 38V28Q39 19 31 19Z"/>
@@ -245,34 +239,32 @@
         Your photos never leave your device.
       </p>
     </div>
-    <figure class="demo" aria-label="Try a sample photo cleanup">
+    <div class="demo">
       <svg class="art" viewBox="0 0 720 562" role="img" aria-labelledby="scene">
-        <title id="scene">A katana poised to slice three duplicate glacier photos. The best shot is marked with a star.</title>
+        <title id="scene">Four near-identical glacier photos. One is marked Best, and a sword is ready to cut the other three.</title>
         <defs>
           <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
             <feTurbulence baseFrequency=".08" numOctaves="3" result="noise"/>
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
           </filter>
-          <image id="comparison" href="assets/02-comparison.png" width="1668" height="2388"/>
           <rect id="frame" width="360" height="276" rx="6" fill="#fffdf8" stroke="#261c101f"/>
           <g id="extras">
             <g transform="translate(261 204) rotate(15 180 138)">
               <use href="#frame"/>
-              <svg x="11" y="11" width="338" height="254" viewBox="1092 1123 526 394" preserveAspectRatio="xMidYMid slice"><use href="#comparison"/></svg>
+              <image href="assets/photo-4.webp" x="11" y="11" width="338" height="254" preserveAspectRatio="xMidYMid slice"/>
             </g>
             <g transform="translate(237 153) rotate(9 180 138)">
               <use href="#frame"/>
-              <svg x="11" y="11" width="338" height="254" viewBox="514 1123 526 394" preserveAspectRatio="xMidYMid slice"><use href="#comparison"/></svg>
+              <image href="assets/photo-3.webp" x="11" y="11" width="338" height="254" preserveAspectRatio="xMidYMid slice"/>
             </g>
             <g transform="translate(207 106) rotate(2 180 138)">
               <use href="#frame"/>
-              <svg x="11" y="11" width="338" height="254" viewBox="514 273 526 394" preserveAspectRatio="xMidYMid slice"><use href="#comparison"/></svg>
+              <image href="assets/photo-2.webp" x="11" y="11" width="338" height="254" preserveAspectRatio="xMidYMid slice"/>
             </g>
           </g>
           <clipPath id="above"><path d="M0 0H740V190Q541 361 0 520Z"/></clipPath>
           <clipPath id="below"><path d="M0 520Q541 361 740 190V580H0Z"/></clipPath>
         </defs>
-        <!-- Ink sun and dry brush marks behind the prints. -->
         <g mask="url(#press)">
           <g class="sun" filter="url(#rough)">
             <circle cx="386" cy="278" r="243"/>
@@ -302,7 +294,7 @@
         <g class="best">
           <g class="photo" transform="translate(155 68) rotate(-8 180 138)">
             <use href="#frame"/>
-            <svg x="11" y="11" width="338" height="254" viewBox="1092 273 526 394" preserveAspectRatio="xMidYMid slice"><use href="#comparison"/></svg>
+            <image href="assets/photo-best.webp" x="11" y="11" width="338" height="254" preserveAspectRatio="xMidYMid slice"/>
             <g transform="translate(24 24)">
               <rect width="99" height="38" rx="19" fill="#ffd124"/>
               <path fill="#121212" d="M23 7.8l3.3 7.2 8 1-5.9 5.4 1.6 7.9-7-4-7 4 1.6-7.9-5.9-5.4 8-1Z"/>
@@ -310,7 +302,6 @@
             </g>
           </g>
         </g>
-        <!-- The blade and wrap share the same tangent where they meet the guard. -->
         <defs>
           <linearGradient id="steel" x1="0" y1="0" x2=".88" y2=".3">
             <stop stop-color="#555965"/><stop offset=".12" stop-color="#eaeef2"/>
@@ -333,9 +324,9 @@
           </pattern>
         </defs>
         <g class="sword">
-          <path fill="var(--cut)" d="M49 482Q530 337 755 161L688 225L746 192Q541 381 119 504L183 467Z"/>
+          <path class="accent" d="M49 482Q530 337 755 161L688 225L746 192Q541 381 119 504L183 467Z"/>
           <path fill="#fff" d="M61 479Q514 342 735 183L690 221L745 189Q490 387 116 494Z"/>
-          <path fill="var(--cut)" d="M473 371Q604 312 701 245L643 291L683 270Q602 326 473 371M491 311L694 195L585 268Z"/>
+          <path class="accent" d="M473 371Q604 312 701 245L643 291L683 270Q602 326 473 371M491 311L694 195L585 268Z"/>
           <path fill="#171619" d="M200 422Q528 314 726 187Q670 286 211 465Z"/>
           <path fill="url(#steel)" d="M201 427Q513 325 719 195Q617 310 211 460Z"/>
           <path fill="#fff" d="M206 445Q558 318 715 199Q600 319 211 460Z"/>
@@ -360,56 +351,53 @@
           <path class="accent" d="M680 292l33-21-15 20zm-81 73 24-22-4 13zm-44 1 29-12-6 13zM128 428l43-25-18 19z"/>
         </g>
       </svg>
-      <figcaption>
-        <span role="status" id="result"></span>
-        <div class="action">
+      <span role="status" id="result"></span>
+      <div class="action">
           <button id="slice">
             <svg class="symbol first" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13 18 3l4-1-1 4-10 10M5 12l7 7M8 16l-5 5m-1-1 2 2"/></svg>
             <svg class="symbol replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6m-6 0a9 9 0 1 1 3 8"/></svg>
             <span>Slice 3 duplicates</span>
           </button>
           <svg class="hint" viewBox="0 0 120 70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Hand-lettered invitation and arrow. -->
             <g transform="translate(15 5) rotate(-9 45 16)">
               <path d="M4 9Q17 4 30 6M18 7Q12 22 12 29M22 27l4-13-1 9q5-11 10-10M39 14q-6 22 10 0Q41 48 32 36q-2-4 16-12M65 15l-4 12m6-20-.5 1M79 7q-14 31 1 17M70 15l16-3M97 3l-7 17m-2 6-.3.5"/>
             </g>
             <path d="M102 37Q76 68 6 51m13-8L4 51l12 12"/>
           </svg>
-        </div>
-      </figcaption>
-    </figure>
+      </div>
+    </div>
   </div>
   <section id="how" aria-labelledby="how-title">
     <svg class="slashes accent" viewBox="0 0 78 32" aria-hidden="true"><path d="M13 32 30 2l8-2-19 31zm13 0L44 2l8-2-20 31zm14 0L58 2l8-2-20 31z"/></svg>
     <h2 id="how-title" class="sr">How it works</h2>
     <div class="steps">
-      <section>
+      <div>
         <svg viewBox="0 0 72 62" aria-hidden="true">
           <path d="M15 45l-8-30 36-9 2 7" />
           <path d="M21 50l-4-33 37-4 1 7"/>
           <g transform="rotate(7 44 39)"><rect x="25" y="22" width="40" height="33" rx="3"/><path d="M26 48l11-12 9 9 5-6 13 12"/><circle cx="53" cy="31" r="3" stroke="var(--red)" fill="var(--red)"/></g>
         </svg>
-        <h3>Find similar shots</h3>
-        <p>Scan the last day, 7 days or 30 days for a quick tidy-up. Or pick a whole year. Cull Master groups bursts and similar photos together.</p>
-      </section>
-      <section>
+        <h3>Find look-alike photos</h3>
+        <p>Scan the last day, 7 days, 30 days or a whole year. Cull Master groups the photos that look almost the same.</p>
+      </div>
+      <div>
         <svg viewBox="0 0 72 62" aria-hidden="true">
           <path d="M10 21V9h13m26 0h13v12m0 20v12H49m-26 0H10V41"/>
           <path fill="var(--red)" stroke="var(--red)" d="M36 14l5.6 11.4L54 27l-9 9 2 12-11-6-11 6 2-12-9-9 12.4-1.6Z"/>
         </svg>
-        <h3>Keep your favorite</h3>
-        <p>Each shot gets a score for sharpness, open eyes, face quality, aesthetics and resolution. Keep the top pick or choose your own.</p>
-      </section>
-      <section>
+        <h3>Keep the best one</h3>
+        <p>Each photo gets a score for sharpness, open eyes, face quality, overall look and resolution. Keep the one marked Best, or pick your own.</p>
+      </div>
+      <div>
         <svg viewBox="0 0 72 62" aria-hidden="true">
           <path d="M17 23l4 31a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3l4-31Zm13 9 1 15m13-15-1 15M9 18l46-10m-32 6-1-6 16-4 2 7"/>
           <path d="M58 36l5-8 2 8 6 2-6 3-3 8-2-8-7-2Z" stroke="var(--red)" fill="var(--red)"/>
         </svg>
         <h3>Free up storage</h3>
-        <p>Back from a trip or a wedding shoot? See how much space you’ll save, then delete the extras in one tap.</p>
-      </section>
+        <p>See how much space you'll save, then delete the extras in one tap.</p>
+      </div>
     </div>
-    <button class="inline" data-gallery aria-haspopup="dialog">See the app in action
+    <button class="inline" data-gallery aria-haspopup="dialog">See screenshots
       <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
     </button>
   </section>
@@ -421,7 +409,7 @@
       <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
     </button>
   </div>
-  <img alt="" width="1668" height="2388" style="height:auto">
+  <img alt="" width="1668" height="2388">
   <div class="controls">
     <button class="round" id="prev" aria-label="Previous screenshot">←</button>
     <small aria-live="polite"></small>
@@ -432,33 +420,34 @@
   const $ = selector => document.querySelector(selector);
   const system = matchMedia('(prefers-color-scheme: dark)');
   function setTheme(dark) {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    $('#theme').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    $('#theme').setAttribute('aria-pressed', dark);
   }
   setTheme(system.matches);
   system.onchange = event => setTheme(event.matches);
-  $('#theme').onclick = () => setTheme(document.documentElement.dataset.theme !== 'dark');
+  $('#theme').onclick = () => setTheme($('#theme').getAttribute('aria-pressed') !== 'true');
 
+  const scene = $('#scene').textContent;
   $('#slice').onclick = () => {
     const cut = $('.demo').classList.toggle('cut');
-    $('#slice span').textContent = cut ? 'Try again' : 'Slice 3 duplicates';
-    $('#result').textContent = cut ? '1 kept · 1.7 MB saved' : '';
-    $('#scene').textContent = cut ? 'The best glacier shot remains.' : 'Four glacier photos with the best one marked.';
+    $('#slice span').textContent = cut ? 'Put them back' : 'Slice 3 duplicates';
+    $('#result').textContent = cut ? 'Kept 1 · Deleted 3' : '';
+    $('#scene').textContent = cut ? 'Only the photo marked Best is left.' : scene;
   };
 
   const gallery = $('dialog');
   const slides = [
     ['01-groups', 'Find similar photos', 'Similar shots from the last 30 days grouped by scene.'],
-    ['02-comparison', 'Compare four shots', 'Four glacier photos with scores and one marked Best. Deleting the other three saves 1.7 MB.'],
+    ['02-comparison', 'Compare the group', 'Four glacier photos with scores and one marked Best. Deleting the other three saves 1.7 MB.'],
     ['03-override', 'Choose what to keep', 'Two photos selected to keep, including the suggested best shot.'],
-    ['04-delete-confirmation', 'Confirm deletion', 'Photos asks for permission to delete the two remaining duplicates.']
+    ['04-delete-confirmation', 'Confirm deletion', 'iOS asks for permission before Cull Master deletes two photos.']
   ];
   let current = 0;
   function show(index) {
     current = (index + slides.length) % slides.length;
     const [file, label, description] = slides[current];
     $('#caption').textContent = label;
-    $('dialog img').src = 'assets/' + file + '.png';
+    $('dialog img').src = 'assets/' + file + '.webp';
     $('dialog img').alt = description;
     $('dialog small').textContent = (current + 1) + ' of ' + slides.length;
   }
