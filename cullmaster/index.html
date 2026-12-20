@@ -5,11 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cull Master · Keep your best photos and free up space</title>
 <meta name="description" content="Cull Master groups near-duplicate photos, picks the best one and deletes the rest in one tap. Coming soon for iPhone and iPad. Everything runs on your device.">
-<link rel="icon" type="image/png" href="assets/icon-180.png">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#f9f6ed">
+<script src="/assets/theme.js"></script>
+<link rel="canonical" href="https://dullylabs.com/cullmaster/">
+<link rel="icon" href="/cullmaster/assets/app-icon.png?v=2">
+<link rel="apple-touch-icon" href="/cullmaster/assets/app-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dully Labs">
+<meta property="og:title" content="Cull Master · Keep the best. Cut the rest.">
+<meta property="og:description" content="Find near-duplicate photos, keep the best shot and free up storage. Everything runs on your device.">
+<meta property="og:url" content="https://dullylabs.com/cullmaster/">
+<meta property="og:image" content="https://dullylabs.com/cullmaster/assets/og.jpg?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Keep the best. Cut the rest. beside four glacier photos, one marked Best, and a sword.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cull Master · Keep the best. Cut the rest.">
+<meta name="twitter:description" content="Find near-duplicate photos, keep the best shot and free up storage. Everything runs on your device.">
+<meta name="twitter:image" content="https://dullylabs.com/cullmaster/assets/og.jpg?v=3">
+<meta name="twitter:image:alt" content="Keep the best. Cut the rest. beside four glacier photos, one marked Best, and a sword.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Cull Master","url":"https://dullylabs.com/cullmaster/","operatingSystem":"iOS 27, iPadOS 27 or later","applicationCategory":"PhotographyApplication","publisher":{"@type":"Organization","@id":"https://dullylabs.com/#organization","name":"Dully Labs","url":"https://dullylabs.com/"}}</script>
 <style>
+  :root[data-theme="light"] { color-scheme:light }
+  :root[data-theme="dark"] { color-scheme:dark }
   :root {
-    color-scheme:light dark;
     --paper:light-dark(#f9f6ed,#191919); --ink:light-dark(#191817,#faf7ee);
     --body:light-dark(#393735,#e0dcd5); --muted:light-dark(#54504b,#c1bcb5);
     --hairline:light-dark(#19181740,#faf7ee42); --red:light-dark(#e22b1b,#ff5140);
@@ -118,7 +138,9 @@
   h3 { font-size:clamp(23px,2.1vw,32px); letter-spacing:-.05em; margin:18px 0 10px }
   .steps p { font-size:clamp(16px,1.25vw,19px); color:var(--body); line-height:1.55; letter-spacing:-.012em; margin:0 }
   #how button { margin:32px auto 0; font-size:17px; font-weight:600; text-decoration:underline; text-underline-offset:5px }
-  footer { font-size:14px; color:var(--muted); padding:24px 0 32px; border-top:1px solid var(--hairline) }
+  footer { font-size:14px; color:var(--muted); padding:16px 0 24px; border-top:1px solid var(--hairline); flex-wrap:wrap; gap:0 20px }
+  footer .links { display:flex; flex-wrap:wrap; gap:0 20px }
+  footer a { min-height:44px; display:inline-flex; align-items:center }
   html:has(dialog[open]) { overflow:hidden }
   dialog { border:0; border-radius:18px; background:var(--paper); color:var(--ink); padding:16px; max-width:94vw; max-height:95dvh }
   dialog::backdrop { background:#080507cc }
@@ -179,11 +201,11 @@
 </head>
 <body>
 <header id="top">
-  <div class="brand"><img src="assets/icon-180.png" width="48" height="48" alt="">Cull Master</div>
+  <a class="brand" href="/cullmaster/"><img src="assets/app-icon.png" width="48" height="48" alt="">Cull Master</a>
   <nav aria-label="Main">
     <a class="inline" href="#how">How it works</a>
     <button class="inline" data-gallery aria-haspopup="dialog">Screenshots</button>
-    <button class="round" id="theme" aria-label="Dark mode">
+    <button class="round theme-toggle" id="theme" aria-label="Use dark appearance" hidden>
       <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></svg>
     </button>
   </nav>
@@ -402,7 +424,10 @@
     </button>
   </section>
 </main>
-<footer><span>© Dully Labs</span><a href="#top">Back to top ↑</a></footer>
+<footer>
+  <div class="links"><a href="/">Dully Labs</a><a href="/cullmaster/privacy/">Privacy</a><a href="/cullmaster/support/">Support</a><a href="https://dulangaj.com">Developer</a></div>
+  <a href="#top">Back to top ↑</a>
+</footer>
 <dialog aria-labelledby="caption" closedby="any">
   <div class="controls"><span id="caption"></span>
     <button class="round" id="close" aria-label="Close screenshots">
@@ -418,15 +443,6 @@
 </dialog>
 <script>
   const $ = selector => document.querySelector(selector);
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  function setTheme(dark) {
-    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-    $('#theme').setAttribute('aria-pressed', dark);
-  }
-  setTheme(system.matches);
-  system.onchange = event => setTheme(event.matches);
-  $('#theme').onclick = () => setTheme($('#theme').getAttribute('aria-pressed') !== 'true');
-
   const scene = $('#scene').textContent;
   $('#slice').onclick = () => {
     const cut = $('.demo').classList.toggle('cut');
@@ -437,10 +453,10 @@
 
   const gallery = $('dialog');
   const slides = [
-    ['01-groups', 'Find similar photos', 'Similar shots from the last 30 days grouped by scene.'],
-    ['02-comparison', 'Compare the group', 'Four glacier photos with scores and one marked Best. Deleting the other three saves 1.7 MB.'],
-    ['03-override', 'Choose what to keep', 'Two photos selected to keep, including the suggested best shot.'],
-    ['04-delete-confirmation', 'Confirm deletion', 'iOS asks for permission before Cull Master deletes two photos.']
+    ['01-groups', 'Find similar photos', 'Similar shots in a Holiday album grouped by scene, each marked Best.'],
+    ['02-comparison', 'Compare the group', 'Four iceberg photos with their sizes and one marked Best. Deleting the other three saves 3.9 MB.'],
+    ['03-override', 'Choose what to keep', 'Two photos ticked to keep, including the one marked Best.'],
+    ['04-delete-confirmation', 'Confirm deletion', 'iPadOS asks for permission before Cull Master deletes three photos.']
   ];
   let current = 0;
   function show(index) {
