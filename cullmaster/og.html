@@ -3,82 +3,29 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <!-- Source for assets/og.jpg. Rebuild: serve the repo root on :8804, then headless Chrome --window-size=1200,630 --screenshot of /cullmaster/og.html; bump og.jpg ?v= in index.html. -->
-<meta name="viewport" content="width=1200">
-<title>Cull Master — Keep the best. Cut the rest.</title>
+<title>Cull Master share card</title>
 <style>
-  body { margin:0; width:1200px; height:630px; overflow:hidden; background:#f9f6ed;
-    color:#191817; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700 }
-  svg { display:block; fill:currentColor }
-  .title { font-size:92px; letter-spacing:-6px; font-weight:900; stroke:currentColor; stroke-width:2.4; paint-order:stroke }
-  .red { color:#e22b1b }
-  .print { fill:#fffefa; stroke:#191817; stroke-opacity:.1 }
+  body{margin:0;width:1200px;height:630px;overflow:hidden;background:#f9f6ed;color:#191817;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center}
+  .brand{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:34px;font:700 34px/1 "Helvetica Neue";letter-spacing:-1px}
+  .brand img{width:52px;height:52px;border-radius:12px}
+  h1{margin:22px 0 0;font-size:84px;line-height:.98;font-weight:900;letter-spacing:-4.5px}
+  h1 span{color:#e22b1b}
+  p{margin:16px 0 0;font-size:34px;font-weight:500;letter-spacing:-.6px;color:#4a4642}
+  .fan{position:relative;height:300px;margin-top:30px}
+  .shot{position:absolute;left:50%;top:0;width:300px;height:226px;padding:9px;background:#fffefa;border-radius:6px;box-shadow:0 8px 22px rgba(36,23,14,.25)}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+  .reject img{opacity:.55;filter:saturate(.3)}
+  .l{transform:translateX(-500px) rotate(-8deg);top:44px}
+  .r{transform:translateX(182px) rotate(8deg);top:44px}
+  .best{transform:translateX(-159px) scale(1.12);z-index:1;top:22px;outline:6px solid #ffda49;outline-offset:-2px}
+  .tag{position:absolute;left:18px;top:18px;padding:8px 18px 8px 14px;background:#ffda49;border-radius:30px;font:800 32px/1 "Helvetica Neue";letter-spacing:-1px}
+  .reject::after{content:"";position:absolute;left:50%;top:50%;width:330px;height:10px;background:#e22b1b;transform:translate(-50%,-50%) rotate(-36deg);border-radius:5px}
 </style>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="heading art">
-  <title id="heading">Cull Master. Keep the best. Cut the rest.</title>
-  <desc id="art">A katana cuts across a fan of glacier photos against a rising red sun. The sharpest print is marked Best.</desc>
-  <defs>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#24170e" flood-opacity=".25"/>
-    </filter>
-    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence baseFrequency=".084" numOctaves="3" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <rect id="frame" class="print" width="320" height="244" rx="6"/>
-    <pattern id="wrap" width="26" height="32" patternUnits="userSpaceOnUse">
-      <path fill="#f9f6ed" d="M4 16 13 9 22 16 13 23Z"/>
-      <path stroke="#45413f" stroke-width="3" d="M0 0 26 32M0 32 26 0"/>
-    </pattern>
-    <linearGradient id="steel" x2="0" y2="1">
-      <stop stop-color="#848589"/><stop offset=".55" stop-color="#d7d9db"/><stop offset=".56" stop-color="white"/>
-    </linearGradient>
-  </defs>
-  <text x="60" y="66" font-size="32" letter-spacing="-1.6" stroke="currentColor" stroke-width=".7">Cull Master</text>
-  <g class="title" text-anchor="middle">
-    <text x="600" y="172">Keep the best.</text>
-    <text x="600" y="262" class="red">Cut the rest.</text>
-  </g>
-
-  <!-- Brush rim and spatters -->
-  <g fill="#e22b1b">
-    <g filter="url(#ink)">
-      <circle cx="600" cy="612" r="318"/>
-      <path fill="none" stroke="#e22b1b" stroke-width="5" d="M273 635A327 327 0 0 1 679 296M748 310Q918 392 940 585"/>
-    </g>
-    <path d="M836 446 1046 362 868 451Z"/>
-  </g>
-
-  <!-- Three exposures, best on top -->
-  <g transform="translate(290 412) rotate(-16 160 122)" filter="url(#shadow)">
-    <use href="#frame"/>
-    <image href="/cullmaster/assets/photo-4.webp" x="10" y="10" width="300" height="224" preserveAspectRatio="xMidYMid slice"/>
-  </g>
-  <g transform="translate(590 398) rotate(15 160 122)" filter="url(#shadow)">
-    <use href="#frame"/>
-    <image href="/cullmaster/assets/photo-3.webp" x="10" y="10" width="300" height="224" preserveAspectRatio="xMidYMid slice"/>
-  </g>
-  <g transform="translate(426 318) rotate(-5 160 122) scale(1.09)" filter="url(#shadow)">
-    <use href="#frame"/>
-    <image href="/cullmaster/assets/photo-best.webp" x="10" y="10" width="300" height="224" preserveAspectRatio="xMidYMid slice"/>
-    <rect x="18" y="18" width="150" height="54" rx="27" fill="#ffda49"/>
-    <path transform="translate(-4 2) scale(1.35) translate(-14 -14)" d="M44 29 48 37 57 38 50 45 52 54 44 49 36 54 38 45 31 38 40 37Z"/>
-    <text x="70" y="58" font-size="36" letter-spacing="-1.5">Best</text>
-  </g>
-
-  <!-- Blade, wrapped hilt and cutting stroke -->
-  <g transform="translate(470 572) rotate(-6) scale(.8)">
-    <path fill="#f9f6ed" d="M-76 33Q399 43 711 -96Q435 55 -76 33"/>
-    <path fill="#e22b1b" d="M-33 25Q385 36 707 -103Q422 45 -33 25"/>
-    <g stroke="#191817" stroke-width="4" stroke-linejoin="round">
-      <path fill="url(#steel)" d="M0 -17Q408 -6 665 -94Q462 10 0 17Z"/>
-      <path fill="white" stroke-width="1.5" d="M0 4Q419 4 642 -84Q432 14 0 16Z"/>
-      <rect x="-196" y="-16" width="196" height="32" rx="6" fill="#191817"/>
-      <rect x="-195" y="-16" width="14" height="32" rx="3" fill="#d6a04d"/>
-      <rect x="-181" y="-16" width="170" height="32" fill="url(#wrap)"/>
-      <path fill="#d6a04d" d="M-19 -17H28V17H-19Z"/>
-      <ellipse rx="14" ry="47" fill="#191817"/>
-      <ellipse cx="4" rx="10" ry="43" stroke="#d6a04d" stroke-width="2"/>
-    </g>
-  </g>
-</svg>
-</html>
+<div class="brand"><img src="/cullmaster/assets/app-icon.png" alt="">Cull Master</div>
+<h1>Keep the best.<br><span>Cut the rest.</span></h1>
+<p>Finds your similar photos and picks the best one.</p>
+<div class="fan">
+  <div class="shot reject l"><img src="/cullmaster/assets/photo-4.webp" alt=""></div>
+  <div class="shot reject r"><img src="/cullmaster/assets/photo-3.webp" alt=""></div>
+  <div class="shot best"><img src="/cullmaster/assets/photo-best.webp" alt=""><span class="tag">★ Best</span></div>
+</div>
