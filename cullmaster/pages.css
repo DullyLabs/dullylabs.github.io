@@ -18,6 +18,11 @@ nav.top .r{display:flex;gap:8px}
 nav.top .r a{min-height:44px;display:flex;align-items:center;padding:0 18px;border:1px solid var(--hairline);border-radius:22px;font-size:15px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
 nav.top .r a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .mark{white-space:nowrap}
+.theme-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--hairline);border-radius:50%;background:none;color:inherit;cursor:pointer}
+.theme-toggle[hidden]{display:none}
+.symbol{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-sun,:root[data-theme="dark"] .icon-moon{display:none}
+:root[data-theme="dark"] .icon-sun{display:block}
 @media (max-width:420px){.mark{font-size:20px}.mark img{width:34px;height:34px}nav.top .r a{padding:0 14px;font-size:14px}}
 
 main{padding:clamp(48px,7vw,88px) 0 clamp(56px,8vw,96px)}
