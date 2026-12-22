@@ -112,9 +112,6 @@ h2{font-size:36px;line-height:40px}
 /* hero */
 .hero{display:grid;gap:48px;align-items:center;max-width:1152px;margin:0 auto;padding:128px 16px 64px}
 @media(min-width:1000px){.hero{grid-template-columns:1fr 1fr;gap:64px;padding:160px 32px 96px}}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:1px solid var(--line);border-radius:9999px;background:var(--card);
-  font-size:14px;line-height:20px;font-weight:500;color:var(--sub)}
-.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e}
 h1{margin-top:24px;max-width:680px;font-size:48px;line-height:48px;letter-spacing:-.035em;
   background:linear-gradient(90deg,var(--h-from),var(--h-to));-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(min-width:900px){h1{font-size:72px;line-height:72px}}
@@ -151,7 +148,6 @@ h1{margin-top:24px;max-width:680px;font-size:48px;line-height:48px;letter-spacin
 .mini:active{transform:scale(.98)}
 .mini:disabled{opacity:.4;cursor:default;background:transparent;transform:none}
 .mini.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.tip{margin-top:16px;font-size:14px;line-height:20px;color:var(--sub)}
 
 /* bento */
 .bento{display:grid;gap:16px;margin-top:48px}
@@ -176,22 +172,6 @@ h1{margin-top:24px;max-width:680px;font-size:48px;line-height:48px;letter-spacin
 kbd{display:grid;place-items:center;min-width:48px;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);
   font-size:20px;line-height:28px;box-shadow:0 2px 0 var(--line)}
 .copied{position:absolute;bottom:16px;padding:4px 12px;border-radius:9999px;background:var(--ink);color:var(--paper);font-size:14px;line-height:20px;font-weight:500;opacity:0}
-
-/* tagline reveal */
-.tagline{max-width:680px;margin:0 auto;text-align:center;font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.03em}
-@media(min-width:900px){.tagline{font-size:60px;line-height:60px}}
-.mo .tagline .w{color:color-mix(in srgb,var(--ink) 30%,transparent);transition:color .6s var(--e)}
-.mo .tagline .w.lit{color:var(--ink)}
-
-/* steps */
-.steps{display:grid;gap:16px;margin:48px 0 0;padding:0;list-style:none;counter-reset:s}
-@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:24px}}
-.steps li{padding:24px;counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;margin-bottom:16px;border-radius:12px;background:var(--well);
-  font:500 16px/24px "Geist Mono",monospace}
-.steps h3{font-size:20px;line-height:28px}
-.steps p{margin-top:8px;color:var(--sub)}
-.steps kbd{display:inline;min-width:0;height:auto;padding:2px 4px;border-radius:4px;font-size:14px;box-shadow:none}
 
 /* clean up demo */
 .lab{display:grid;gap:24px;margin-top:48px;align-items:start}
@@ -247,14 +227,13 @@ textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--accent)}
 .end img{width:96px;margin:0 auto 32px;border-radius:24px;box-shadow:0 16px 40px var(--shade)}
 .end .lead{margin-inline:auto}
 .end .cta{justify-content:center}
-.lead a,footer .about a{text-decoration:underline;text-underline-offset:4px}
+.lead a{text-decoration:underline;text-underline-offset:4px}
 
 footer{padding:0 16px 64px;text-align:center;color:var(--sub);font-size:14px;line-height:20px}
 footer .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-bottom:12px}
 footer a{transition:color .3s var(--e)}
 footer a:hover{color:var(--ink)}
 footer small{display:block;margin-top:8px;font-size:12px;line-height:16px}
-footer .about{max-width:46ch;margin:0 auto 24px}
 
 /* scroll reveals (landing-page-design B7) */
 .rv{transition:opacity .7s var(--e),transform .7s var(--e)}
@@ -294,9 +273,8 @@ footer .about{max-width:46ch;margin:0 auto 24px}
 <main id="main">
 <header class="hero" data-mo>
   <div>
-    <p class="chip rv">Runs on your Mac with no network access</p>
     <h1 class="rv">Pull the text out<br />of any picture</h1>
-    <p class="lead rv">Paste a screenshot or drop an image on the window. PluckIt reads it with Apple's Vision framework, puts editable text beside a zoomable preview, and fixes what OCR breaks.</p>
+    <p class="lead rv">Paste a screenshot or drop an image. PluckIt puts editable text beside a zoomable preview and fixes what OCR breaks.</p>
     <div class="cta rv">
       <a class="btn" href="https://github.com/dulangaj/PluckIt">Get the source code <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
       <small>macOS 26 or later · No account · Nothing uploaded</small>
@@ -325,11 +303,10 @@ footer .about{max-width:46ch;margin:0 auto 24px}
         <button class="mini" id="again" type="button" data-k="pop" disabled>Put it back</button>
       </div>
     </div>
-    <p class="tip" data-k="up">Click a yellow line to lift it off the page.</p>
   </div>
 </header>
 
-<section>
+<section id="how">
   <div class="in">
     <h2 class="rv">Picture in. Clean text out.</h2>
     <div class="bento" data-mo>
@@ -340,7 +317,7 @@ footer .about{max-width:46ch;margin:0 auto 24px}
           <span class="conf mono"><span>96</span>% confidence</span>
         </div>
         <h3 data-k="up">Read on your Mac</h3>
-        <p data-k="up">Apple's Vision framework reads the picture on your Mac. Nothing goes to a server.</p>
+        <p data-k="up">Apple's Vision framework does the work. Nothing goes to a server.</p>
       </article>
       <article class="card" data-k="card" data-story="join">
         <div class="vis join" aria-hidden="true">
@@ -352,7 +329,7 @@ broken across the page.</div>
           <b>Join Lines</b>
         </div>
         <h3 data-k="up">Paragraphs come back whole</h3>
-        <p data-k="up">OCR returns each fragment on its own line. Seven Clean Up fixes join them back, and you can undo every one.</p>
+        <p data-k="up">Seven Clean Up fixes repair broken lines, and you can undo every one.</p>
       </article>
       <article class="card" data-k="card" data-story="copy">
         <div class="vis keys" aria-hidden="true">
@@ -360,27 +337,9 @@ broken across the page.</div>
           <span class="copied">Copied</span>
         </div>
         <h3 data-k="up">One keystroke to copy</h3>
-        <p data-k="up">⇧⌘C puts the result on the clipboard. The button says Copied so you know it landed.</p>
+        <p data-k="up">⇧⌘C puts the result on the clipboard.</p>
       </article>
     </div>
-  </div>
-</section>
-
-<section aria-label="Tagline">
-  <p class="tagline" id="tagline">Text on a screen<br />is still text.<br />It just needs plucking.</p>
-</section>
-
-<section id="how">
-  <div class="in">
-    <div class="rv">
-      <h2>Three steps from<br />picture to clipboard</h2>
-      <p class="lead">Recognition runs on your Mac through the Vision framework, so PluckIt never uploads your images.</p>
-    </div>
-    <ol class="steps">
-      <li class="card rv"><h3>Paste or drop</h3><p>Copy a screenshot and paste it in, or drag any image file onto the window.</p></li>
-      <li class="card rv"><h3>Read and clean up</h3><p>The image sits on the left, zoomable. Editable text lands on the right with a confidence score.</p></li>
-      <li class="card rv"><h3>Copy</h3><p><kbd>⇧⌘C</kbd> puts the result on the clipboard.</p></li>
-    </ol>
   </div>
 </section>
 
@@ -388,7 +347,7 @@ broken across the page.</div>
   <div class="in">
     <div class="rv">
       <h2>OCR breaks paragraphs.<br />Clean Up puts them back.</h2>
-      <p class="lead">Vision returns each recognized fragment on its own line. Pick a fix from the menu and it runs on the text below with the same rules as the app. The original is one click away.</p>
+      <p class="lead">Pick a fix from the menu and it runs on the text below with the same rules as the app.</p>
     </div>
     <div class="lab" data-mo>
       <div class="card pane" data-k="card">
@@ -412,7 +371,7 @@ broken across the page.</div>
     <div class="card priv rv">
       <h2>It can't phone home.<br />It has no phone.</h2>
       <p class="lead">PluckIt ships without the network entitlement, so the App Sandbox will not let it open a connection. It runs with hardened runtime and read only access to the files you pick.</p>
-      <div class="nos"><span>No network entitlement</span><span>No account</span><span>No analytics</span><span>No telemetry</span><span>No SDKs</span><span>No uploads</span></div>
+      <div class="nos"><span>No account</span><span>No analytics</span><span>No telemetry</span><span>No SDKs</span></div>
     </div>
   </div>
 </section>
@@ -421,7 +380,7 @@ broken across the page.</div>
   <div class="in">
     <div class="rv">
       <h2>One script.<br />Straight to Applications.</h2>
-      <p class="lead">You don't need a Developer ID. macOS only blocks apps downloaded from the internet, so an app you build on your own Mac opens normally and never expires.</p>
+      <p class="lead">You don't need a Developer ID. An app you build on your own Mac opens normally and never expires.</p>
     </div>
     <div class="term rv">
       <div class="termbar"><i></i><i></i><i></i><span class="mono">zsh · PluckIt</span></div>
@@ -446,14 +405,8 @@ $ scripts/update-app-icon.sh <span class="s">icon.png</span></pre>
   <div class="in">
     <h2 class="rv">Questions</h2>
     <div class="faq rv">
-      <details><summary>Does PluckIt upload my images?</summary><p>No. It has no network entitlement, so the sandbox blocks every connection. Recognition runs on your Mac.</p></details>
-      <details><summary>Which Macs does it run on?</summary><p>Any Mac on macOS 26 or later. It needs Vision's document recognition.</p></details>
-      <details><summary>How do I install it?</summary><p>Clone the source from GitHub and run <code>scripts/build.sh --install</code>. It compiles the app, signs it ad hoc and copies it to Applications.</p></details>
-      <details><summary>Do I need a paid developer account?</summary><p>No. macOS only blocks apps that arrive from the internet. An app you build on your own Mac opens normally.</p></details>
       <details><summary>Will it stop working after seven days?</summary><p>No. That limit applies to free provisioning profiles on iOS devices, not to Mac apps signed ad hoc.</p></details>
       <details><summary>What format is the text in?</summary><p>Headings, paragraphs, lists, tables, barcodes and QR codes come back as Markdown. The Output picker switches between Markdown, plain text and Automatic, which uses Markdown only when the page has structure.</p></details>
-      <details><summary>What does Clean Up fix?</summary><p>Join Lines, Join Hyphenated Line Breaks, Remove Newlines, Remove Spaces, Collapse Spaces, Trim Line Whitespace and Remove Empty Lines. You can undo each one, and Restore Original Text brings back the untouched extraction.</p></details>
-      <details><summary>Why does macOS ask for permissions again after a rebuild?</summary><p>Each rebuild makes a new signature, so macOS treats it as a new app.</p></details>
     </div>
   </div>
 </section>
@@ -462,19 +415,16 @@ $ scripts/update-app-icon.sh <span class="s">icon.png</span></pre>
   <div class="in rv">
     <img src="/pluckit/assets/app-icon.png" alt="" width="96" height="96" />
     <h2>Stop retyping<br />what's already written</h2>
-    <p class="lead">A small Mac app that does one thing. Clone it, build it, keep it.</p>
     <div class="cta">
       <a class="btn" href="https://github.com/dulangaj/PluckIt">Get the source code <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
-      <small>macOS 26 or later · No account · Nothing uploaded</small>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <p class="about">PluckIt is a Mac app that pulls text out of screenshots and photos, without anything leaving your Mac. <a href="https://github.com/dulangaj/PluckIt">Source on GitHub</a></p>
   <div class="fl"><a href="/">Dully Labs</a><a href="https://dulangaj.com">Developer</a></div>
-  Made by Dulanga Jayawardena in Hong Kong.
+  Made in Hong Kong.
   <small>© <span data-year></span> Dulanga Jayawardena</small>
 </footer>
 
@@ -547,10 +497,6 @@ ta.addEventListener("input", () => session.edit(ta.value));
 undoBtn.addEventListener("click", () => session.undo());
 restoreBtn.addEventListener("click", () => session.restore());
 
-/* tagline words, wrapped so each can light up on its own */
-const tagline = $("#tagline");
-tagline.innerHTML = tagline.innerHTML.replace(/[^\s<>]+(?![^<]*>)/g, '<span class="w">$&</span>');
-
 if (motion) {
   const once = (els, fn, opts) => {
     const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { io.unobserve(e.target); fn(e.target, i); }), opts);
@@ -559,9 +505,6 @@ if (motion) {
 
   /* scroll reveals: rise 32px and fade, once */
   once($$(".rv"), (el, i) => { el.style.transitionDelay = `${i * 70}ms`; el.classList.add("on"); }, { threshold: .12 });
-
-  /* tagline: words light up in reading order as they cross 65% of the viewport */
-  once($$(".w", tagline), (el, i) => { el.style.transitionDelay = `${i * 60}ms`; el.classList.add("lit"); }, { rootMargin: "0px 0px -35% 0px", threshold: 1 });
 
   /* section intros: contents rise from blur in reading order once 30% is visible */
   once($$("[data-mo]"), sec => {

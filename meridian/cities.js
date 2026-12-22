@@ -1,10 +1,9 @@
-// Everything the page says about a city. Add a city here and the bands, globe pins, headlines and damage report pick it up.
-// band: true adds a row under "Reports from the ground"; it then needs `sleep` ([from, to) local hours, may wrap past midnight),
-// 24 `jokes` (one per local hour, 0-23) and an `asleep` headline. Pins only need name, code, lat and lon.
+// Everything the page says about a city. Add a city here and the bands, globe pins and report pick it up.
+// band: true adds a row beside the globe; it then needs `sleep` ([from, to) local hours, may wrap past midnight),
+// and 24 `jokes` (one per local hour, 0-23). Pins only need name, code, lat and lon.
 export const CITIES = [
   {
     name: 'Sydney', code: 'SYD', zone: 'Australia/Sydney', lat: -33.9, lon: 151.2, band: true, sleep: [23, 5],
-    asleep: 'Sydney is asleep. Knocked off early again.',
     jokes: [
       'Kebab on Oxford Street. Earned it.', 'Remembering when 1:30 meant locked out.', 'Uber surge pricing. Walking it is.', 'Taxi rank queue. Character building.',
       'Bin chicken eating your leftover kebab.', 'Bondi to Bronte before the boss.', 'Ocean swim done. Smug all day.', 'Flat white, judged harshly. It’s fine.',
@@ -16,7 +15,6 @@ export const CITIES = [
   },
   {
     name: 'Hong Kong', code: 'HKG', zone: 'Asia/Hong_Kong', lat: 22.3, lon: 114.2, band: true, sleep: [1, 6],
-    asleep: 'Hong Kong is asleep. First time since 2015.',
     jokes: [
       'Last red minibus home. Driver testing physics.', 'Taxi refuses: wrong side of the harbour.', 'Lan Kwai Fong, still in your work shirt.', 'Club 7-Eleven. Cheapest bar in LKF.',
       'Still in LKF. Meeting at nine.', 'Tai chi aunties out-stretching you.', 'Dragon’s Back before work. Already sweating.', 'MTR door chime. You squeeze in anyway.',
@@ -28,7 +26,6 @@ export const CITIES = [
   },
   {
     name: 'London', code: 'LON', zone: 'Europe/London', lat: 51.5, lon: -0.12, band: true, sleep: [1, 6],
-    asleep: 'London is asleep. Somewhere, a kettle is still warm.',
     jokes: [
       'Night bus, top deck, front seat. Victory.', 'Chicken shop. Third one tonight.', 'Fox screaming. Nobody’s being murdered. Probably.', 'Only the foxes are still out.',
       'Even the Night Tube’s gone home.', 'Bin lorries doing the dawn chorus.', 'First Tube. Already no seats.', 'Northern line, inside a stranger’s armpit.',
@@ -40,7 +37,6 @@ export const CITIES = [
   },
   {
     name: 'New York', code: 'NYC', zone: 'America/New_York', lat: 40.7, lon: -74, band: true, sleep: [4, 6],
-    asleep: 'New York is asleep. “Just circling back” is now a threat.',
     jokes: [
       'Bodega cat judging your sandwich order.', 'Folded slice, eaten mid-stride.', 'Bar’s still open. Of course it is.', 'Last call is 4am. Pacing yourself.',
       'Last call. Bacon egg and cheese next.', 'Bars close. Bodegas don’t.', 'Running for a train that’s delayed.', '“Being held by the train dispatcher.”',
@@ -60,10 +56,9 @@ export const COPY = {
   allAwake: 'All awake. Nobody volunteered.',
   allAwakeNote: 'Quick, before someone yawns.',
   sorry: name => `Sorry, ${name}.`,
-  asleepNote: others => others ? `${others} too. Text, don’t call.` : 'Text, don’t call.',
-  headline: 'Four time zones. Zero good times.'
+  asleepNote: others => others ? `${others} too. Text, don’t call.` : 'Text, don’t call.'
 };
 
 for (const city of CITIES.filter(c => c.band)) {
-  if (city.jokes?.length !== 24 || !city.asleep || city.sleep?.length !== 2) console.error(`${city.name} needs 24 jokes, an asleep line and a sleep window`);
+  if (city.jokes?.length !== 24 || city.sleep?.length !== 2) console.error(`${city.name} needs 24 jokes and a sleep window`);
 }

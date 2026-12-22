@@ -14,20 +14,6 @@
 }
 
 /* ── page head ── */
-.section-number {
-  display: inline-block;
-  margin: 0 0 20px;
-  padding: 7px 16px;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  transform: rotate(-1.5deg);
-}
-
 .legal-header h1,
 .support-hero h1 {
   margin: 0;
@@ -36,7 +22,7 @@
 }
 
 .legal-intro,
-.support-hero > p:not(.section-number) {
+.support-hero > p {
   margin: 20px 0 0;
   max-width: 56ch;
   font-size: clamp(16px, 1.85vw, 19.5px);

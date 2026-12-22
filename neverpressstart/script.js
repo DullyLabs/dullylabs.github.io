@@ -56,7 +56,7 @@ function restart(status) {
   away = false; paused = false; seconds = 20;
   $('away').firstChild.textContent = 'Pretend to step away';
   $('demo-status').textContent = status;
-  $('demo-detail').textContent = '20-second website demo. The Mac app gives you 20 minutes.';
+  $('demo-detail').textContent = '20-second demo. The Mac app gives you 20 minutes.';
   lastTick = Date.now(); render();
 }
 $('away').addEventListener('click', () => {

@@ -97,13 +97,12 @@
         <h2 id="problem">An ad-hoc-signed app with no paid developer account</h2>
         <p>The app is a small menu-bar utility for macOS 14 and later. It's an AppKit app built as a SwiftPM executable. A Makefile assembles the <code>.app</code> bundle and signs it ad hoc:</p>
         <pre><code>codesign --force --deep --sign - MyApp.app</code></pre>
-        <p>It isn't sandboxed, it isn't on the App Store, and there's no paid developer account behind it. We wanted a "Launch at login" setting, on by default.</p>
+        <p>It isn't sandboxed or on the App Store. We wanted a "Launch at login" setting, on by default.</p>
 
         <h2 id="prior-art">Why ad-hoc signing looked risky</h2>
         <p>Apple's answer for macOS 13 and later is <a href="https://developer.apple.com/documentation/servicemanagement/smappservice">SMAppService</a>, which replaces hand-installed plists in <code>~/Library/LaunchAgents</code> (<a href="https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos">migration guide</a>).</p>
-        <p>The catch is identity. macOS recognises an app across updates by its designated requirement, and ad-hoc code doesn't have a stable one (<a href="https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements">TN3127</a>). Apple DTS says it plainly: macOS "is unable to tell that version N+1 of your app is the 'same code' as version N" (<a href="https://developer.apple.com/forums/thread/795739">forum thread</a>). In a thread about apps losing background permission on restart, DTS added that with ad-hoc signing "you will see problems like this" (<a href="https://developer.apple.com/forums/thread/799910">forum thread</a>).</p>
+        <p>macOS recognises an app across updates by its designated requirement, and ad-hoc code doesn't have a stable one (<a href="https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements">TN3127</a>). Apple DTS says macOS "is unable to tell that version N+1 of your app is the 'same code' as version N" (<a href="https://developer.apple.com/forums/thread/795739">forum thread</a>). In a thread about apps losing background permission on restart, DTS added that with ad-hoc signing "you will see problems like this" (<a href="https://developer.apple.com/forums/thread/799910">forum thread</a>).</p>
         <p>There are also reports of more than 100 duplicate login items piling up after repeated rebuilds (<a href="https://github.com/sindresorhus/LaunchAtLogin-Legacy/issues/100">LaunchAtLogin-Legacy #100</a>). A self-signed identity gives you a stable signature without paying Apple, which is enough where only stability matters (<a href="https://developer.apple.com/library/archive/technotes/tn2206/_index.html">TN2206</a>).</p>
-        <p>Our desk research predicted that SMAppService with ad-hoc signing would duplicate the login item on every rebuild. It didn't.</p>
 
         <h2 id="method">How we tested</h2>
         <p>We wrote a probe app, LoginProbe (bundle ID <code>dev.dulangaj.LoginProbe</code>, <code>LSUIElement</code>), that does nothing but append a line to <code>~/loginprobe.log</code> each time it launches: timestamp, build tag, bundle path and XPC service name. It also has command-line modes for each mechanism.</p>
@@ -119,9 +118,9 @@
   &lt;key&gt;RunAtLoad&lt;/key&gt;&lt;true/&gt;
   &lt;key&gt;AssociatedBundleIdentifiers&lt;/key&gt;&lt;string&gt;dev.dulangaj.LoginProbe&lt;/string&gt;
 &lt;/dict&gt;</code></pre>
-        <p>We built two versions, v1 and v2, that differ only in the build tag string. That gives them different CDHashes, the same thing a real rebuild does.</p>
+        <p>We built two versions, v1 and v2, that differ only in the build tag string. That gives them different CDHashes, as a real rebuild does.</p>
         <p>Each scenario ran in a fresh, disposable <a href="https://tart.run">Tart</a> VM cloned from Cirrus Labs' <code>macos-tahoe-base</code> image, which runs macOS 26.6.2. The VM logged in to the admin user automatically. Every "login" was a real reboot with <code>sudo shutdown -r now</code>. After each step we dumped Background Task Management state with <code>sudo sfltool dumpbtm</code>, read the probe's log, and took screenshots over SSH with <code>screencapture</code>.</p>
-        <p>We ran three scenarios.</p>
+        <p>The scenarios:</p>
         <ul>
           <li><strong>A.</strong> LaunchAgent plist, ad-hoc signed.</li>
           <li><strong>B1.</strong> <code>SMAppService.mainApp</code>, ad-hoc signed.</li>
@@ -148,18 +147,18 @@
             </tbody>
           </table>
         </div>
-        <p>For B2 we made the identity with <code>openssl</code>, then <code>security import</code>, <code>security set-key-partition-list</code> and <code>security add-trusted-cert -p codeSign</code>. That is four commands of setup, and in this test it made no difference we could observe.</p>
+        <p>For B2 we made the identity with <code>openssl</code>, then <code>security import</code>, <code>security set-key-partition-list</code> and <code>security add-trusted-cert -p codeSign</code>.</p>
 
         <figure>
           <img src="smappservice-login-items.jpg" width="630" height="440" alt="System Settings, Login Items and Extensions. Under Open at Login, LoginProbe is listed with Kind Application. A notification reads: Login Item Added. LoginProbe will open automatically when you log in. You can manage this in Login Items and Extensions." />
-          <figcaption>B1: ad-hoc-signed app registered with <code>SMAppService.mainApp</code>. It appears under Open at Login like any other app. The Cirrus Labs and launchctl entries come from the VM base image.</figcaption>
+          <figcaption>B1: ad-hoc-signed app registered with <code>SMAppService.mainApp</code>. The Cirrus Labs and launchctl entries come from the VM base image.</figcaption>
         </figure>
         <figure>
           <img src="launchagent-login-items.jpg" width="630" height="490" alt="System Settings, Login Items and Extensions. Open at Login is empty. Under App Background Activity, LoginProbe is listed as Item from unidentified developer, with its toggle on. A notification reads: App Background Activity. LoginProbe can run in the background. You can manage background activity in Login Items and Extensions." />
           <figcaption>A: the same app launched by a LaunchAgent plist. It lands under App Background Activity as "Item from unidentified developer".</figcaption>
         </figure>
 
-        <p>The LaunchAgent failure is the one to worry about. After the move, the plist still pointed at <code>/Applications</code>, launchd gave up with <code>EX_CONFIG</code>, and every status API still said enabled. An app that trusts that status will show a ticked toggle that does nothing. SMAppService tracks the bundle itself, so the app still launched after the move and BTM updated its URL.</p>
+        <p>After the move, the plist still pointed at <code>/Applications</code>, launchd gave up with <code>EX_CONFIG</code>, and every status API still said enabled. An app that trusts that status will show a ticked toggle that does nothing. SMAppService tracks the bundle itself, so the app still launched after the move and BTM updated its URL.</p>
 
         <h2 id="shipped">What we shipped</h2>
         <p>Our menu-bar app, Never Press Start, now uses <code>SMAppService.mainApp</code> with its existing ad-hoc signature. The rules:</p>
@@ -217,10 +216,8 @@ func windowDidBecomeKey(_ notification: Notification) {
         <ul>
           <li>We tested one macOS version, 26.6.2. Older releases may behave differently.</li>
           <li>The VMs had Gatekeeper disabled globally, and we copied the apps in over SSH, so they carried no quarantine attribute. We didn't test the first-launch Gatekeeper prompt or "unidentified developer" blocking that a downloaded app would hit.</li>
-          <li>The DTS warning may still apply on other macOS versions or to BTM consent over many restarts. DTS was replying to a developer whose app lost background permission on every restart. We rebooted a handful of times, not hundreds.</li>
+          <li>The DTS warning may still apply on other macOS versions or to BTM consent over many restarts. We rebooted a handful of times, not hundreds.</li>
           <li>We didn't test Apple Development or Developer ID certificates.</li>
-          <li>For B1 we couldn't tell whether the "Login Item Added" notification appeared again after the rebuild.</li>
-          <li>This is about apps you build and run yourself. To give an app to other people, sign it with Developer ID and notarize it.</li>
         </ul>
 
         <h2 id="reproduce">Reproduce the test</h2>

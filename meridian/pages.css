@@ -24,7 +24,6 @@ nav.top .r a[aria-current="page"]{background:var(--ink);color:var(--bg)}
 :root[data-theme="dark"] .theme-toggle .sun{display:block}
 
 main{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(16px,3vw,32px) clamp(56px,8vw,96px)}
-.eyebrow{margin:0 0 16px;color:var(--signal)}
 h1{margin:0;font-size:clamp(40px,7vw,72px);line-height:1;font-weight:850;font-family:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",sans-serif;letter-spacing:-.03em}
 .lead{margin:20px 0 0;max-width:52ch;font-size:clamp(18px,2vw,20px);color:var(--muted)}
 .updated{margin:16px 0 0;color:var(--muted)}

@@ -29,7 +29,7 @@ html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 p,h1,h2,figure,ol{margin:0}
 p,figcaption{text-wrap:pretty}
-h1,h2,.gossip,#headline{text-wrap:balance}
+h1,h2,.gossip{text-wrap:balance}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -49,7 +49,6 @@ button{cursor:pointer}
 
 .hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 24px;padding:32px 0 8px}
 .hero>div{grid-column:1/-1}
-.edition{color:var(--signal-text);margin-bottom:12px}
 h1{font:850 clamp(54px,8.6vw,124px)/.9 var(--cond);letter-spacing:-.03em}
 h1 em{color:var(--signal);font-style:normal}
 /* One line from tablet up: CSS guesses the size for the condensed face, then the script measures and fits whatever font loaded. */
@@ -85,7 +84,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 #now{background:var(--ink);color:var(--bg);border:0;border-radius:30px;min-height:36px;padding:0 16px;font:600 13px/1 var(--sans)}
 
 .dispatch{display:grid;gap:12px}
-.dispatch>.caps{color:var(--muted);padding:4px 4px 0}
 #bands{list-style:none;padding:0;display:grid;gap:10px}
 .band{padding:12px 16px;border-radius:16px;background:var(--day);color:var(--day-ink);border:1px solid var(--rule);transition:background .6s,color .6s}
 /* The app's sky ramp: high sun, then the two steps either side of sunrise and sunset. */
@@ -98,12 +96,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .band-time i{font-style:normal;font-weight:400}
 .gossip{line-height:1.35;font-size:15px}
 .verdict{padding:16px 18px}
-.verdict .caps{display:block;color:var(--signal-text)}
 .verdict h2{font:800 30px/1.15 var(--cond);letter-spacing:-.02em;margin:4px 0}
 .verdict p{font-size:14px;color:var(--muted)}
-.news{display:flex;align-items:baseline;gap:24px;padding:20px 0;border-block:1px solid var(--rule)}
-.news .caps{color:var(--signal-text);flex-shrink:0}
-#headline{font:400 20px/1.4 var(--sans)}
 
 /* Product: a giant clipped word behind the bare widget, which tilts toward the pointer. */
 .product{padding:96px 0 0}
@@ -115,7 +109,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .product-copy{position:relative}
 .product h2{font:800 clamp(40px,5vw,64px)/1 var(--cond);letter-spacing:-.02em;margin-bottom:24px}
 .product-copy>p{max-width:52ch;color:var(--muted)}
-.product-joke{margin-top:16px;font-style:italic}
 .cta{display:inline-block;margin-top:24px;padding:8px 16px;border:1px solid var(--signal-text);border-radius:30px;color:var(--signal-text)}
 .facts{margin-top:16px}
 .facts span{white-space:nowrap}
@@ -147,7 +140,6 @@ footer{border-top:1px solid var(--rule);padding-block:24px;display:flex;flex-wra
   .dock{position:relative;left:auto;right:auto;margin-top:12px}
   #you{flex-basis:100%;order:-1}
   .band-time{font-size:44px}
-  .news{flex-direction:column;gap:4px}
   .product{padding-top:64px}
   .product-grid{grid-template-columns:1fr}
   .giant{margin-top:48px}
@@ -164,7 +156,7 @@ footer{border-top:1px solid var(--rule);padding-block:24px;display:flex;flex-wra
 <main>
 <section aria-labelledby="title">
 <div class="hero">
-<div><p class="edition caps">One planet. Terrible availability.</p><h1 id="title">It’s always 3am <br><em>somewhere.</em></h1></div>
+<div><h1 id="title">It’s always 3am <br><em>somewhere.</em></h1></div>
 <p class="intro">Spin the Earth.<br>See who you’re about to wake.</p>
 </div>
 <div class="stage" id="clock">
@@ -174,7 +166,7 @@ footer{border-top:1px solid var(--rule);padding-block:24px;display:flex;flex-wra
 <div id="pins" aria-hidden="true"></div>
 <span class="sun-label caps" aria-hidden="true">The sun<br>declined<br>your invite</span><span class="night-label caps" aria-hidden="true">Do not<br>disturb</span>
 </div>
-<div class="instrument glass caps"><span>Planetary meeting scheduler</span><span id="mode">● Live</span></div>
+<div class="instrument glass caps"><span id="mode">● Live</span></div>
 <div class="dock glass">
 <div class="control-top"><label for="shift"><span class="grab">↔ Grab Earth. </span>Rotate responsibly.</label><output id="shift-label" for="shift" aria-live="off">Now</output></div>
 <input type="range" id="shift" min="-720" max="720" step="15" value="0" aria-describedby="you">
@@ -182,22 +174,20 @@ footer{border-top:1px solid var(--rule);padding-block:24px;display:flex;flex-wra
 </div>
 </div>
 <div class="dispatch">
-<span class="caps">Reports from the ground</span>
 <ol id="bands"></ol>
-<div class="verdict glass"><span class="caps">Meeting damage report</span><h2 id="report"></h2><p id="damage"></p></div>
+<div class="verdict glass"><h2 id="report"></h2><p id="damage"></p></div>
 </div>
 </div>
-<div class="news"><span class="caps">Breaking /</span><p id="headline">It is already tomorrow somewhere.</p></div>
 </section>
 <section class="product" aria-labelledby="product-title">
 <div class="product-grid">
-<div class="product-copy rise"><h2 id="product-title">Keep your friends.<br>Know their hours.</h2><p>A world clock for iPhone and iPad, with Home and Lock&nbsp;Screen widgets.</p><p class="product-joke">“Are you up?” is not a time zone converter.</p><p><span class="cta caps">Coming soon to the App Store</span></p><p class="caps facts"><span>No account</span> · <span>No ads</span> · <span>No data collected</span></p></div>
-<figure class="tilt rise"><div class="tilt-card"><img src="/meridian/assets/screens/hours-widget.webp" width="1002" height="474" loading="lazy" alt="Meridian's Hours widget shows Hong Kong, Sri Lanka, London and New York, each with its next twelve hours shaded from night to daylight."></div><figcaption>Shows who’s in daylight.<br>Not who’s in a good mood.</figcaption></figure>
+<div class="product-copy rise"><h2 id="product-title">Keep your friends.<br>Know their hours.</h2><p>A world clock for iPhone and iPad, with Home and Lock&nbsp;Screen widgets.</p><p><span class="cta caps">Coming soon to the App Store</span></p><p class="caps facts"><span>No account</span> · <span>No ads</span> · <span>No data collected</span></p></div>
+<figure class="tilt rise"><div class="tilt-card"><img src="/meridian/assets/screens/hours-widget.webp" width="1002" height="474" loading="lazy" alt="Meridian's Hours widget shows Hong Kong, Sri Lanka, London and New York, each with its next twelve hours shaded from night to daylight."></div><figcaption>Shows who’s in daylight.</figcaption></figure>
 </div>
 <svg class="giant" viewBox="0 0 1000 190" aria-hidden="true"><text x="500" y="178" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs">MERIDIAN</text></svg>
 </section>
 </main>
-<footer><span class="links"><a href="/">Dully Labs</a><a href="/meridian/privacy/">Privacy</a><a href="/meridian/support/">Support</a><a href="https://dulangaj.com">Developer</a></span><span class="credit"><span>©︎ <span data-year></span> Dulanga Jayawardena</span><span>It’s already tomorrow somewhere.</span></span></footer>
+<footer><span class="links"><a href="/">Dully Labs</a><a href="/meridian/privacy/">Privacy</a><a href="/meridian/support/">Support</a><a href="https://dulangaj.com">Developer</a></span><span class="credit"><span>©︎ <span data-year></span> Dulanga Jayawardena</span></span></footer>
 </div>
 <noscript><p class="no-script">Enable JavaScript to spin the planet and see live city times.</p></noscript>
 
@@ -257,7 +247,6 @@ function render() {
   const sleeping = bands.filter(city => asleep(city, city.time.h));
   $('report').textContent = sleeping.length ? COPY.sorry(sleeping[0].name) : COPY.allAwake;
   $('damage').textContent = sleeping.length ? COPY.asleepNote(list.format(sleeping.slice(1).map(c => c.name))) : COPY.allAwakeNote;
-  $('headline').textContent = sleeping.length ? sleeping[0].asleep : COPY.headline;
   $('you').textContent = `You, ${HOME_NAME}: ${pad(you.h)}:${pad(you.m)} ${shown ? dayWord(you.day - wall(HOME, new Date()).day) : ''}`.trim();
   $('shift-label').textContent = offsetLabel(shown);
   if (!fromSlider) $('shift').value = shown;
