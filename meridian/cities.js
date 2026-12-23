@@ -53,8 +53,8 @@ export const CITIES = [
 
 // Lines that aren't about one city.
 export const COPY = {
-  allAwake: 'Everyone is awake.',
-  allAwakeNote: 'Good time to call.',
+  allAwake: 'Somehow, everyone is awake.',
+  allAwakeNote: 'Good time to call. It won’t last.',
   sorry: name => `${name} is asleep.`,
   asleepNote: others => others ? `Also asleep: ${others}. Try another hour.` : 'Try another hour.'
 };
