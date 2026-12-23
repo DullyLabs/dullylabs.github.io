@@ -53,10 +53,10 @@ export const CITIES = [
 
 // Lines that aren't about one city.
 export const COPY = {
-  allAwake: 'All awake. Nobody volunteered.',
-  allAwakeNote: 'Quick, before someone yawns.',
-  sorry: name => `Sorry, ${name}.`,
-  asleepNote: others => others ? `${others} too. Text, don’t call.` : 'Text, don’t call.'
+  allAwake: 'Somehow, everyone is awake.',
+  allAwakeNote: 'Good time to call. It won’t last.',
+  sorry: name => `${name} is asleep.`,
+  asleepNote: others => others ? `Also asleep: ${others}. Try another hour.` : 'Try another hour.'
 };
 
 for (const city of CITIES.filter(c => c.band)) {
