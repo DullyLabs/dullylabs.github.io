@@ -28,8 +28,6 @@ nav.top .r a[aria-current="page"]{background:var(--ink);color:var(--bg)}
 @media (max-width:760px){nav.top .r a{display:none}}
 
 main{max-width:820px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(16px,3vw,32px) clamp(56px,8vw,96px)}
-.eyebrow{margin:0 0 16px;font:700 11px var(--mono);letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
-.eyebrow:before{content:"";width:7px;height:7px;background:var(--tally)}
 h1{margin:0;font-size:clamp(36px,6vw,60px);line-height:1.02;letter-spacing:-.03em}
 .lead{margin:20px 0 0;max-width:52ch;font-size:clamp(17px,1.9vw,19px);color:var(--muted)}
 .updated{margin:16px 0 0;font:500 12px var(--mono);color:var(--muted)}

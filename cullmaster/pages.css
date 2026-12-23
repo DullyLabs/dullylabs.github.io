@@ -26,7 +26,6 @@ nav.top .r a[aria-current="page"]{background:var(--ink);color:var(--paper);borde
 @media (max-width:420px){.mark{font-size:20px}.mark img{width:34px;height:34px}nav.top .r a{padding:0 14px;font-size:14px}}
 
 main{padding:clamp(48px,7vw,88px) 0 clamp(56px,8vw,96px)}
-.eyebrow{margin:0 0 14px;color:var(--red);font-size:15px;font-weight:700;letter-spacing:-.01em}
 h1{margin:0;font-size:clamp(42px,7vw,76px);line-height:.98;font-weight:800;letter-spacing:-.06em}
 .lead{margin:20px 0 0;max-width:34em;font-size:clamp(18px,1.8vw,21px);line-height:1.47;letter-spacing:-.02em;color:var(--body)}
 .updated{margin:14px 0 0;font-size:15px;color:var(--muted)}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <link rel="canonical" href="https://dullylabs.com/" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dully Labs · Tools you truly own, on your own device</title>
+  <title>Dully Labs · Tools you truly own</title>
   <meta name="description" content="Dully Labs is an app studio in Hong Kong making iPhone, Apple Watch, iPad and Mac apps you truly own. They run on your device, not a server." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dullylabs.com/" />
@@ -264,24 +264,16 @@
     .pluck-exhibit { background: #ede7bb; }
     .cull-exhibit { background: #f2ccc2; }
 
-    .exhibit-topline,
-    .exhibit-bottomline {
+    .exhibit-topline {
       position: absolute;
+      top: 26px;
       left: 23px;
       right: 23px;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       z-index: 2;
       color: #252720;
-    }
-
-    .exhibit-topline {
-      top: 26px;
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 1px;
-      text-transform: uppercase;
     }
 
     .exhibit-corner {
@@ -291,21 +283,6 @@
       width: 20px;
       height: 20px;
       transition: transform 0.25s ease;
-    }
-
-    .exhibit-bottomline {
-      bottom: 25px;
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 0.3px;
-    }
-
-    .tiny-spark {
-      display: block;
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      color: #252720;
     }
 
     /* Exhibit Scenes */
@@ -967,14 +944,6 @@
       .cull-exhibit { background: #d8a99f; }
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .tiny-spark { transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
-      .project-link:is(:focus-visible, .is-active) .tiny-spark { transform: rotate(90deg); }
-      @media (hover: hover) {
-        .project-link:hover .tiny-spark { transform: rotate(90deg); }
-      }
-    }
-
     /* Responsive */
     @media (min-width: 1000px) {
       .apps-section { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -1022,15 +991,13 @@
         height: 430px;
       }
 
-      .exhibit-topline,
-      .exhibit-bottomline {
+      .exhibit-topline {
         left: 18px;
         right: 18px;
         font-size: 10px;
       }
 
       .exhibit-topline { top: 18px; }
-      .exhibit-bottomline { bottom: 18px; }
 
       .gmb-art,
       .pulse-art {
@@ -1157,7 +1124,6 @@
         <a class="project-link project-cull" href="/cullmaster/">
           <div class="exhibit cull-exhibit" aria-hidden="true">
             <div class="exhibit-topline">
-              <span>Cull Master</span>
               <span class="exhibit-corner">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
               </span>
@@ -1224,10 +1190,6 @@
               </g>
               <path d="M320 43l12-27-6 28zm10 5 26-20-21 25zm9 11 23-4-21 9z"/>
             </svg>
-            <div class="exhibit-bottomline">
-              <span>Even ninjas blink.</span>
-              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
-            </div>
           </div>
           <div class="project-body">
             <div class="project-identity">
@@ -1248,7 +1210,6 @@
         <a class="project-link project-gmb" href="/minibus-commuter/">
           <div class="exhibit gmb-exhibit" aria-hidden="true">
             <div class="exhibit-topline">
-              <span>Minibus Commuter</span>
               <span class="exhibit-corner">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
               </span>
@@ -1272,10 +1233,6 @@
               </svg>
               <div class="gmb-sticker">Next one<br /><em>in 3 min.</em><svg viewBox="0 0 80 12"><path d="M2 8Q35 1 78 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
             </div>
-            <div class="exhibit-bottomline">
-              <span>Kennedy Town → Causeway Bay.</span>
-              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
-            </div>
           </div>
           <div class="project-body">
             <div class="project-identity">
@@ -1294,7 +1251,7 @@
               <span class="platform">iPhone, Apple Watch</span>
             </div>
             <p class="project-hook">When's the next minibus?</p>
-            <p class="project-description">Get live arrival times for the minibuses you use. Save the stops you care about and see when your next bus is coming. Works with Siri, on iPhone and Apple Watch. Free, with no ads and no tracking.</p>
+            <p class="project-description">Save your stops and get live arrival times. Works with Siri. Free, with no ads and no tracking.</p>
           </div>
         </a>
 
@@ -1302,7 +1259,6 @@
         <a class="project-link project-neverpressstart" href="/neverpressstart/">
           <div class="exhibit neverpressstart-exhibit" aria-hidden="true">
             <div class="exhibit-topline">
-              <span>Never Press Start</span>
               <span class="exhibit-corner">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
               </span>
@@ -1312,10 +1268,6 @@
               <div class="neverpressstart-button">START</div>
               <div class="neverpressstart-dome"></div>
               <div class="neverpressstart-label">THE UNPRESSED BUTTON<span>Still in mint condition.</span></div>
-            </div>
-            <div class="exhibit-bottomline">
-              <span>The button you never press.</span>
-              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
             </div>
           </div>
           <div class="project-body">
@@ -1329,7 +1281,7 @@
               <span class="platform">Mac</span>
             </div>
             <p class="project-hook">A pomodoro timer that starts itself.</p>
-            <p class="project-description">Nothing to press. Begin working and the timer starts. Step away, and the time away from your Mac counts as a break. When a session ends, it fills the screen.</p>
+            <p class="project-description">Begin working and the timer starts. Step away and that counts as a break. When a session ends, it fills the screen.</p>
           </div>
         </a>
 
@@ -1337,7 +1289,6 @@
         <a class="project-link project-meridian" href="/meridian/">
           <div class="exhibit meridian-exhibit" aria-hidden="true">
             <div class="exhibit-topline">
-              <span>Meridian</span>
               <span class="exhibit-corner">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
               </span>
@@ -1367,10 +1318,6 @@
                 <g class="mg-note" transform="translate(30 44) rotate(-6)"><text>Let them</text><text y="15">sleep.</text><path d="M1 22q24 5 46-1"/></g>
               </svg>
             </div>
-            <div class="exhibit-bottomline">
-              <span>London's up. San Francisco isn't.</span>
-              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
-            </div>
           </div>
           <div class="project-body">
             <div class="project-identity">
@@ -1383,7 +1330,7 @@
               <span class="platform">iPhone, iPad</span>
             </div>
             <p class="project-hook">A world clock for people who care about other people's time.</p>
-            <p class="project-description">A world clock for iPhone and iPad. See the current time in every city you add, all in one view. Slide through the day to see what time it will be for each person.</p>
+            <p class="project-description">See all your cities in one view. Slide through the day to see what time it will be for each person.</p>
           </div>
         </a>
 
@@ -1391,7 +1338,6 @@
         <a class="project-link project-pulse" href="/weeklypulse/">
           <div class="exhibit pulse-exhibit" aria-hidden="true">
             <div class="exhibit-topline">
-              <span>Weekly Pulse</span>
               <span class="exhibit-corner">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
               </span>
@@ -1405,13 +1351,9 @@
                   <g class="chart-shape"><path d="m135 47 67 63-67 55-48-55Z" fill="#9c8ddc" fill-opacity=".23" stroke="#8270bf" stroke-width="2"/><circle cx="135" cy="47" r="5" fill="#4e8bf5"/><circle cx="202" cy="110" r="5" fill="#22b889"/><circle cx="135" cy="165" r="5" fill="#ef7879"/><circle cx="87" cy="110" r="5" fill="#9b59b6"/></g>
                   <g font-size="10" font-family="system-ui, sans-serif" fill="#646071" text-anchor="middle"><text x="135" y="18">WORK</text><text x="245" y="114">PLAY</text><text x="135" y="211">LOVE</text><text x="23" y="114">HEALTH</text></g>
                 </svg>
-                <div class="slip-footer"><span class="four-dots"><i></i><i></i><i></i><i></i></span><span>A moment to check in.</span></div>
+                <div class="slip-footer"><span class="four-dots"><i></i><i></i><i></i><i></i></span></div>
               </div>
               <div class="pulse-sticker">Life has<br /><em>more than<br />one axis.</em><svg viewBox="0 0 80 12"><path d="M2 8Q35 1 78 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
-            </div>
-            <div class="exhibit-bottomline">
-              <span>Work. Play. Love. Health.</span>
-              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
             </div>
           </div>
           <div class="project-body">
@@ -1425,7 +1367,7 @@
               <span class="platform">iPhone, iPad</span>
             </div>
             <p class="project-hook">A private weekly check-in.</p>
-            <p class="project-description">A private weekly check-in for iPhone and iPad. Rate four parts of your life each week: work, play, love and health. See how each one changes over the weeks.</p>
+            <p class="project-description">Rate work, play, love and health, and see how each one changes over the weeks.</p>
           </div>
         </a>
 
@@ -1433,7 +1375,6 @@
         <a class="project-link project-pluck" href="/pluckit/">
           <div class="exhibit pluck-exhibit" aria-hidden="true">
             <div class="exhibit-topline">
-              <span>PluckIt</span>
               <span class="exhibit-corner">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
               </span>
@@ -1447,10 +1388,6 @@
               <div class="lifted-text">Keep the good bits.<svg class="pluck-cursor" viewBox="0 0 32 36"><path d="m3 2 24 19-12 1-6 10Z" fill="#22221e" stroke="#fffef8" stroke-width="2"/></svg></div>
               <div class="pluck-caption"><svg viewBox="0 0 62 33"><path d="M3 5c5 25 26 30 50 12m-13 0 14-1-4 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Picture in. Text out.</span></div>
             </div>
-            <div class="exhibit-bottomline">
-              <span>Nothing leaves your Mac.</span>
-              <svg class="tiny-spark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="butt"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></svg>
-            </div>
           </div>
           <div class="project-body">
             <div class="project-identity">
@@ -1463,7 +1400,7 @@
               <span class="platform">Mac</span>
             </div>
             <p class="project-hook">Pull text out of any picture.</p>
-            <p class="project-description">Pull text out of screenshots and photos on your Mac. Capture anything on screen and PluckIt turns it into text you can edit.</p>
+            <p class="project-description">Capture anything on screen and PluckIt turns it into text you can edit.</p>
           </div>
         </a>
       </section>
