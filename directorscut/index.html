@@ -157,8 +157,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;str
 @media (orientation:landscape) and (max-height:500px){.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);height:100vh;height:100dvh;min-height:0;padding:4px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:6px 16px}
 .top{grid-column:1/-1;margin:0;padding:0}.hero h1{grid-area:2/1;font-size:20px}.sw{grid-area:3/1;height:auto;align-items:center}
 .rig{grid-area:2/2/4/3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
-.ph{margin:0}.body{--r:24px;--p:6px;width:auto;height:min(24dvh,100px);aspect-ratio:2}.di{height:30px;margin-top:-15px}.tri{display:none}.deck{margin:0}.paper{inset:auto 0 6px;margin:0 auto}}
-@media (orientation:landscape) and (max-height:280px),(orientation:landscape) and (max-height:500px) and (max-width:666px){.hero{display:flex;flex-direction:column;height:auto}.hero h1{margin:0}.sw{flex:none;height:min(100dvh - 8px,(100vw - 32px)*9/16)}.body{height:min(100px,30vw)}.deck{flex-wrap:wrap;justify-content:center;gap:12px;padding-inline:8px}.ab{gap:10px}.paper{inset:0 0 auto}}
+.ph{margin:0}.body{--r:24px;--p:6px;width:auto;height:min(24dvh,100px);aspect-ratio:2}.di{height:30px;margin-top:-15px}.tri{display:none}.deck{margin:0}.tip{top:42px}.paper{inset:auto auto 6px 0;margin:0;width:min(440px,100vw - 32px)}}
+@media (orientation:landscape) and (max-height:280px),(orientation:landscape) and (max-height:500px) and (max-width:666px){.hero{display:flex;flex-direction:column;height:auto}.hero h1{margin:0}.sw{flex:none;height:min(100dvh - 8px,(100vw - 32px)*9/16)}.body{height:min(100px,30vw)}.deck{flex-wrap:wrap;justify-content:center;gap:12px;padding-inline:8px}.ab{gap:10px}.paper{inset:0 0 auto;margin:0 auto;width:min(94%,640px)}}
 @media (hover:none) and (pointer:coarse){.tg kbd{display:none}}
 main{max-width:960px;margin:0 auto;padding:96px 24px 72px}
 main h2{font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0 0 20px}
