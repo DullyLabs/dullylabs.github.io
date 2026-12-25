@@ -48,7 +48,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--disp);-web
 button{font:inherit;color:inherit;cursor:pointer}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero{height:100vh;height:100dvh;min-height:640px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:18px 32px 20px;max-width:2400px;margin:0 auto;gap:12px}
+.hero{height:100vh;height:100dvh;min-height:640px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:18px 32px 20px;max-width:2400px;margin:0 auto;gap:12px;overflow-x:clip}
 .top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .wm{font-weight:700;font-size:20px;letter-spacing:-.01em;color:inherit;text-decoration:none}
 .top>div,.top nav{display:flex;gap:8px;align-items:center}
@@ -69,7 +69,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .sb{position:relative}
 #stage0{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 #stage{position:relative;display:block;width:100%;height:100%;outline-offset:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent);opacity:0;transition:opacity .1s}
-#stage.ready{opacity:1;touch-action:none;cursor:grab}
+#stage.ready{opacity:1;touch-action:pan-y pinch-zoom;cursor:grab}
 #stage.ready:active{cursor:grabbing}
 .aside{position:absolute;z-index:2;pointer-events:none;transform:translate(-50%,-100%);background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:10px;font:600 clamp(11px,1vw,14px)/1.2 system-ui;white-space:nowrap;box-shadow:0 2px 10px #0004;opacity:0;transition:opacity .35s}
 .aside:after{content:"";position:absolute;left:50%;bottom:-4px;width:9px;height:9px;background:inherit;transform:translateX(-50%) rotate(45deg)}
@@ -1320,11 +1320,12 @@ async function upgrade3D(){
  stage.onpointermove=e=>{
   if(e.pointerId!==drag?.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,dt=Math.max(12,e.timeStamp-drag.t);
-  if(!drag.moved&&Math.hypot(dx,dy)<6)return;
+  if(!drag.moved&&(Math.hypot(dx,dy)<6||e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx)))return;
   yaw=wrap(yaw-dx*.006);pitch=cl(pitch+dy*.004,-.1,.52);
   vx=cl(-6*dx/dt,-1,1);vy=cl(4*dy/dt,-.55,.55);
   drag={id:drag.id,x:e.clientX,y:e.clientY,t:e.timeStamp,moved:true};
  };
+ stage.onpointercancel=()=>{vx=vy=0};
  stage.onpointerup=e=>{if(e.pointerId===drag?.id&&!drag.moved)yaw=pitch=0};
  stage.onlostpointercapture=e=>{
   if(e.pointerId!==drag?.id)return;
