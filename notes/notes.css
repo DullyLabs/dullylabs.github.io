@@ -45,3 +45,23 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; line-height:
   .notes-main h2 { font-size: 24px; }
   .notes-main p, .notes-main ul, .notes-main ol { font-size: 16px; }
 }
+/* Charts: static SVG lines with HTML labels, so text stays readable on phones. */
+:root { --s1: #257de0; --s2: #f47230; --s3: #00b894; }
+:root[data-theme="dark"] { --s1: #338ced; --s2: #e76624; --s3: #00a888; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --s1: #338ced; --s2: #e76624; --s3: #00a888; } }
+.chart { position: relative; margin: 24px 0 28px; }
+.notes-main .panel-title { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 18px 0 10px; font-size: 13px; line-height: 1.4; }
+.key, .tip span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.key i, .tip i { width: 12px; height: 3px; border-radius: 2px; }
+.plot { position: relative; margin-right: 38px; cursor: crosshair; touch-action: pan-y; }
+.plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.plot path { fill: none; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.plot .grid { stroke: var(--rule); stroke-width: 1; }
+.plot .s1, .plot .s4 { stroke: var(--s1); } .plot .s2 { stroke: var(--s2); } .plot .s3 { stroke: var(--s3); } .plot .s5 { stroke: var(--muted); }
+.k1, .k4 { background: var(--s1); } .k2 { background: var(--s2); } .k3 { background: var(--s3); } .k5 { background: var(--muted); }
+.tick { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); color: var(--muted); font-size: 12px; line-height: 1; }
+.x-axis { position: relative; height: 18px; margin: 8px 38px 0 0; color: var(--muted); font-size: 12px; }
+.x-axis span { position: absolute; white-space: nowrap; }
+.cursor { position: absolute; inset: 0 auto 0 0; width: 1px; background: var(--muted); pointer-events: none; }
+.tip { position: absolute; z-index: 1; display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); font-size: 12px; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.tip[hidden], .cursor[hidden] { display: none; }
