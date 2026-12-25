@@ -200,7 +200,7 @@ main h2{font-weight:700;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-s
 <div class="sw" id="sw"><div class="sb" id="sb"><canvas id="stage0" aria-hidden="true"></canvas><canvas id="stage" tabindex="0" role="application" aria-label="Stage. Drag to walk round the theatre, tap to reset the view. Arrow keys or W A S D to walk, Space to jump, C to crouch, Enter to start the show."></canvas><canvas id="tracking" aria-hidden="true"></canvas>
 <button class="go" id="go" aria-keyshortcuts="Enter" hidden>Start the show</button>
 <div class="hud" id="hud" aria-hidden="true" hidden><b id="hT"></b><i class="combo" id="hC"></i><span><b id="hL"></b><small>LAUGHS</small></span></div>
-<p class="tip" id="tip" hidden>You’re the speaker. Watch the phone follow you.</p>
+<p class="tip" id="tip" hidden>Get laughs. Bump into everything.</p>
 <button class="snd" id="snd" aria-label="Sound" aria-keyshortcuts="M" title="Sound (M)" hidden><svg class="i" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
 <section class="paper" id="paper" aria-label="Review" hidden><header><b>The Daily Plant</b><span>Late edition</span></header><button class="x" id="px" aria-label="Close review">×</button><h2 id="pH"></h2><div><canvas id="pC" width="320" height="240" role="img" aria-label="The best moment of the show"></canvas><div><p class="st" id="pS"></p><p id="pQ"></p><p id="pN"></p><button class="again" id="again">Play again</button></div></div></section></div></div>
 <div class="rig">
@@ -345,7 +345,8 @@ $('snd').setAttribute('aria-pressed',!muted);
 const SHOW=45,POP={bonk:'BONK!',mic:'TWANG!',toe:'OOF!',sneeze:'ACHOO!',chair:'SCREECH!',sit:'COMFY!',trip:'WHOOPS!',skid:'WHEEE!',splat:'SPLAT!',flat:'SQUASH!',dodge:'MISSED!'};
 const HEAD={bonk:'Lectern wins on points',mic:'Microphone hits back',toe:'“I didn’t move,” says box',sneeze:'Speaker allergic to own set',chair:'Chair leaves early',sit:'Speaker takes seat, not questions',trip:'Cable steals the show',skid:'Talk goes downhill, on the flat',splat:'Fruit lands better than jokes',flat:'Jokes fall flat, so does speaker',dodge:'Audience can’t hit a thing',none:'Nothing happens, at length'};
 const QUOTE=['“I only came in to use the loo.”','“The plant was good.”','“My date laughed. We’re over.”','“I inhaled a crisp.”','“I’ve told my dentist to watch it.”'];
-const STARS=[40,110,200,300];
+const STARS=[60,110,200,300];
+const NEXT={sneeze:'the plant',bonk:'the lectern',mic:'the mic stand',toe:'the box',trip:'the cable',chair:'the chair',sit:'crouching by the chair',dodge:'ducking the fruit'},found=new Set();let headline='';
 let show=null,shot=null,drop=null,best=0;try{best=+localStorage.getItem('dcut-best')||0}catch(e){}
 const splats=[],playing=()=>show?.phase==='play',bowing=()=>show?.phase==='bow';
 function laugh(kind){
@@ -354,7 +355,7 @@ function laugh(kind){
   stale=show.recent.includes(kind);show.recent=[kind,show.recent[0]];
   show.combo=stale?0:T-show.at<4.5?Math.min(5,show.combo+1):1;show.at=T;
   const pts=stale?1:5*show.combo;show.laughs+=pts;show.counts[kind]=(show.counts[kind]||0)+1;
-  if(!stale){show.quiet=T;if(pts>show.top){show.top=pts;fx?.film()}}
+  if(!stale){show.quiet=T;if(pts>show.top&&kind!=='flat'){show.top=pts;fx?.film()}}
   sfx[kind]?.();
   if(stale){sfx.cricket();cueQ='seen'}else{haha(show.combo/5);if(show.combo===3)sfx.drum()}
   hud(true);
@@ -378,11 +379,12 @@ function startShow(){
 }
 let yawReset=()=>{};
 function endShow(){
- const n=show.laughs,s=1+STARS.filter(v=>n>=v).length,kinds=Object.entries(show.counts).sort((a,b)=>b[1]-a[1]),top=kinds[0]?.[0]||'none',record=n>best;
+ const n=show.laughs,s=1+STARS.filter(v=>n>=v).length,kinds=Object.entries(show.counts).sort((a,b)=>b[1]-a[1]),top=(kinds.find(([k])=>k!==headline)||kinds[0])?.[0]||'none',record=n>best;
+ headline=top;for(const[k]of kinds)found.add(k);const next=Object.keys(NEXT).find(k=>!found.has(k));
  if(record){best=n;try{localStorage.setItem('dcut-best',n)}catch(e){}}
  show.phase='paper';$('hud').hidden=$('snd').hidden=true;
  $('pH').textContent=HEAD[top];$('pS').textContent='★'.repeat(s)+'☆'.repeat(5-s);$('pQ').textContent=QUOTE[s-1];
- $('pN').textContent=`${n} laughs${record?', your best yet':`. Best ${best}`}. ${kinds.length} of 11 gags.`;
+ $('pN').textContent=`${n} laughs${record?', your best yet':`. Best ${best}`}. ${kinds.length} of 11 gags.${next?` Next time, try ${NEXT[next]}.`:''}`;
  $('paper').hidden=false;$('live').textContent=`Show over. ${s} of 5 stars, ${n} laughs. ${HEAD[top]}.`;
  curtain=0;lastIn=performance.now();lastAnn=lastIn+6000;
 }
@@ -404,7 +406,7 @@ function stepShow(dt){
   if(Math.hypot(sp.vx,sp.vy)>20||sp.sit||sp.vh)show.still=T;
   if(T-show.quiet>6){show.quiet=T;cueQ='bored'}
   if(!shot&&T>show.throwAt&&t<SHOW-2){
-   const i=THROWERS[Math.floor(R(0,THROWERS.length))];shot={who:i,t:T,s:0,pie:slideNow()===2};cueQ='throw';
+   const seen=phone()&&!rm?THROWERS.filter(i=>Math.abs(seatX(i)-.6*wx())<2.4):THROWERS,i=seen[Math.floor(R(0,seen.length))];shot={who:i,t:T,s:0,pie:slideNow()===2};cueQ='throw';
   }
   if(!drop&&t<SHOW-2&&(T-show.still>2.6||!show.dropped&&t>24)){show.dropped=true;drop={x:wx(),z:wz(),t:T,s:0};sfx.whistle(1.15)}
   if(t>=SHOW){
@@ -1291,9 +1293,9 @@ async function upgrade3D(){
  const omen=mesh(new THREE.CircleGeometry(.62,24),new THREE.MeshBasicMaterial({color:'#000',transparent:true,opacity:.5,depthWrite:false}),0,.045,0,scene,false);omen.rotation.x=-PI/2;
  function stepProps(){
   const f=shot&&(shot.pie?pie:tomato);tomato.visible=f===tomato;pie.visible=f===pie;
-  if(f){f.position.set(shot.x,shot.y,shot.z);f.rotation.set(shot.s?T*9:0,shot.s?T*5:0,0)}
+  if(f){f.scale.setScalar(phone()?1.6:1);f.position.set(shot.x,shot.y,shot.z);f.rotation.set(shot.s?T*9:0,shot.s?T*5:0,0)}
   weight.visible=omen.visible=!!drop;
-  if(drop){weight.position.set(drop.x,.035+drop.y,drop.z);const k=drop.s?Math.max(0,1-(T-drop.t-.75)*2):Math.min(1,(T-drop.t)/1.1);omen.position.set(drop.x,.045,drop.z);omen.scale.setScalar(Math.min(1,k)*.9+.1);omen.material.opacity=.55*Math.min(1,k)}
+  if(drop){weight.scale.setScalar(phone()?1.25:1);weight.position.set(drop.x,.035+drop.y,drop.z);const k=drop.s?Math.max(0,1-(T-drop.t-.75)*2):Math.min(1,(T-drop.t)/1.1);omen.position.set(drop.x,.045,drop.z);omen.scale.setScalar(Math.min(1,k)*.9+.1);omen.material.opacity=.55*Math.min(1,k)}
  }
  // The best gag is filmed close up for the review's front page.
  const PW2=320,PH2=240,FRAMES=14,pressCam=new THREE.PerspectiveCamera(30,PW2/PH2,.1,40);
@@ -1303,7 +1305,7 @@ async function upgrade3D(){
   if(!film||T<film.next)return;film.next=T+.085;
   if(!pressSurface){pressSurface=hdrTarget(1,1);pressVol=volTarget(1,1)}
   const p=speaker.position;pressCam.position.set(p.x*.8+.5,1.75+(p.y-.035)*.8,p.z+3.7);pressCam.lookAt(p.x+.12,1.2+(p.y-.035)*.9,p.z);
-  const shown=word.visible;word.visible=has.m.visible=false;renderCamera(pressCam,PW2,PH2,pressSurface,pressVol);word.visible=shown;has.m.visible=has.m.count>0;film.c.getContext('2d').drawImage(stage,0,stage.height-PH2,PW2,PH2,film.i*PW2,0,PW2,PH2);
+  const shown=word.visible;word.visible=has.m.visible=curtains.visible=arch.visible=false;renderCamera(pressCam,PW2,PH2,pressSurface,pressVol);word.visible=shown;curtains.visible=arch.visible=true;has.m.visible=has.m.count>0;film.c.getContext('2d').drawImage(stage,0,stage.height-PH2,PW2,PH2,film.i*PW2,0,PW2,PH2);
   if(++film.i===FRAMES){spare=reel;reel=film.c;film=null}
  }
  const pg=$('pC').getContext('2d');
@@ -1350,12 +1352,12 @@ async function upgrade3D(){
   const rear=THREE.MathUtils.smoothstep(-c,0,1),mix=THREE.MathUtils.lerp;
   const near=zoom*(1-track),x=follow.x*Math.max(track,.6*near),z=follow.z*track,h=track*(follow.y-.36*sp.cr);
   const radius=mix(mix(mix(camZ,stageAr<1.6?10.4:9.3,near)-.7*kick*near,5,track),1.25,rear);
-  view.aspect=stageAr;view.fov=39+9*track+10*rear;view.updateProjectionMatrix();
+  view.aspect=stageAr;view.fov=39+9*track+10*rear;const tight=stageAr<1.6?near:0;view.zoom=1+.2*tight;view.updateProjectionMatrix();
   view.position.set(x+radius*side+.11*x*rear,mix(mix(3.7,3.3,near),1.96,rear)+Math.max(0,h)+pitch*(5-4*rear),z+radius*c);
   // Stay in front of the projection screen and below the curtain rail.
   view.position.z=Math.max(-2.7,view.position.z);
   view.position.y=Math.min(view.position.y,4+3*THREE.MathUtils.smoothstep(Math.abs(view.position.z+.9),.45,1.5));
-  view.lookAt(x,mix(mix(1.65,1.2,near),1.18,track)+.31*rear+h-Math.max(0,pitch)*1.7*(1-track),z);view.updateMatrixWorld();return view;
+  view.lookAt(x,mix(mix(1.65,1.2,near)-.15*tight,1.18,track)+.31*rear+h-Math.max(0,pitch)*1.7*(1-track),z);view.updateMatrixWorld();return view;
  }
 
  const fill=new THREE.HemisphereLight('#d9e4fa','#8d5436',.85);scene.add(fill,new THREE.AmbientLight('#f3cdb0',.6));
