@@ -14,8 +14,8 @@ a{color:inherit}
 [hidden]{display:none!important}
 
 nav.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,32px);border-bottom:1px solid var(--rule)}
-.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none}
-.mark img{width:32px;height:32px;border-radius:8px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:min(20px,8vw);letter-spacing:-.01em;text-decoration:none}
+.mark img{flex:none;width:32px;height:32px;border-radius:8px}
 nav.top .r{display:flex;align-items:center;gap:8px}
 nav.top .r a,.theme-toggle{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:none;color:inherit;font:500 12px var(--mono);letter-spacing:1.4px;text-transform:uppercase;text-decoration:none}
 nav.top .r a i{width:7px;height:7px;background:var(--key)}
@@ -51,4 +51,4 @@ footer .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
 footer .fl a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
 footer .fl a:hover{color:#fff}
 footer a:focus-visible{outline-color:var(--value)}
-footer small{display:block;margin-top:8px;font-size:11px;color:var(--key)}
+footer small{display:block;margin-top:8px;font-size:12px;color:var(--key)}
