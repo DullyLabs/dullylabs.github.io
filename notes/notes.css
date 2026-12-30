@@ -16,8 +16,6 @@
 .notes-main .lede { margin: 22px 0 0; color: var(--muted); }
 .summary { margin: 32px 0 0; padding: 20px 22px 4px; border: 1px solid var(--rule); border-radius: 3px; }
 .notes-main .summary h2 { margin: 0 0 10px; font: 500 10px/1 var(--sans); text-transform: uppercase; letter-spacing: 1.65px; }
-.summary.agents { border-style: dashed; }
-.summary.agents ul { font: 13px/1.7 var(--mono); padding-left: 18px; overflow-wrap: anywhere; }
 code { font: .88em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
 pre { margin: 0 0 18px; padding: 16px 18px; background: var(--code-bg); border-radius: 3px; overflow-x: auto; font: 13px/1.6 var(--mono); }
 pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
