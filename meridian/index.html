@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><link rel="canonical" href="https://dullylabs.com/meridian/" /><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#d5dbde">
-<title>Meridian · World clock for iPhone and iPad</title>
-<meta name="description" content="Meridian is a world clock for iPhone and iPad. Each city gets its own band, light by day and dark by night, and a slider shows everyone's time up to 12 hours ahead or back.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://dullylabs.com/meridian/"><meta property="og:site_name" content="Dully Labs"><meta property="og:title" content="Meridian · World clock for iPhone and iPad"><meta property="og:description" content="London is finishing lunch. Tokyo is turning in. A world clock that gives each of your cities its own band."><meta property="og:image" content="https://dullylabs.com/meridian/assets/app-icon.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta property="og:image:alt" content="The Meridian app icon."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Meridian · World clock for iPhone and iPad"><meta name="twitter:description" content="London is finishing lunch. Tokyo is turning in. A world clock that gives each of your cities its own band."><meta name="twitter:image" content="https://dullylabs.com/meridian/assets/app-icon.png"><meta name="twitter:image:alt" content="The Meridian app icon.">
+<title>Meridian · World clock for iPhone, iPad and Apple Watch</title>
+<meta name="description" content="A world clock for people with colleagues, friends or family in other time zones. See who is awake and find a time that works. iPhone, iPad and Apple Watch.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dullylabs.com/meridian/"><meta property="og:site_name" content="Dully Labs"><meta property="og:title" content="Meridian · World clock for iPhone, iPad and Apple Watch"><meta property="og:description" content="A world clock for people with colleagues, friends or family in other time zones."><meta property="og:image" content="https://dullylabs.com/meridian/assets/app-icon.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1024"><meta property="og:image:height" content="1024"><meta property="og:image:alt" content="The Meridian app icon."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Meridian · World clock for iPhone, iPad and Apple Watch"><meta name="twitter:description" content="A world clock for people with colleagues, friends or family in other time zones."><meta name="twitter:image" content="https://dullylabs.com/meridian/assets/app-icon.png"><meta name="twitter:image:alt" content="The Meridian app icon.">
 <link rel="icon" href="/meridian/assets/app-icon.png"><link rel="apple-touch-icon" href="/meridian/assets/app-icon.png">
 <script src="/assets/theme.js"></script>
 <script>document.documentElement.classList.add("js")</script>
@@ -47,20 +47,27 @@ button{cursor:pointer}
 .brand img{border-radius:8px}
 .theme-toggle{width:44px;height:44px;background:none;border:1px solid var(--muted);border-radius:50%;font-size:22px}
 
-.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 24px;padding:32px 0 8px}
-.hero>div{grid-column:1/-1}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:32px 0}
 h1{font:850 clamp(54px,8.6vw,124px)/.9 var(--cond);letter-spacing:-.03em}
 h1 em{color:var(--signal);font-style:normal}
 /* One line from tablet up: CSS guesses the size for the condensed face, then the script measures and fits whatever font loaded. */
-@media(min-width:761px){h1{font-size:min(170px,(min(100vw,1600px) - 2 * var(--gutter) - 20px) / 11.6);white-space:nowrap}h1 br{display:none}.intro{grid-column:2}}
-.intro{font:400 20px/1.4 var(--sans);max-width:24ch;text-align:right}
+@media(min-width:761px){h1{font-size:min(170px,(min(100vw,1600px) - 2 * var(--gutter) - 20px) / 12.8);white-space:nowrap}h1 br{display:none}}
+.intro{font:400 24px/1.4 var(--sans);max-width:46ch}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--outline);border-radius:18px}
+.card h2,.demo-head h2{font:800 30px/1.05 var(--cond);letter-spacing:-.02em}
+.card p,.demo-head p{color:var(--muted)}
+.card .answer{margin-top:auto;padding-top:16px;border-top:1px solid var(--rule);color:var(--ink)}
+.answer b{display:block;color:var(--signal-text)}
+.demo-head{display:grid;gap:8px;padding-top:72px}
 
 /* The stage: globe in the middle, glass instruments floating over it. */
 .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:24px;align-items:start;padding:16px 0 40px}
 .universe{position:relative;width:min(100%,calc(100svh - 190px),860px);justify-self:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;isolation:isolate}
 .universe.dragging{cursor:grabbing}
 .universe.flat{aspect-ratio:auto;cursor:auto;width:100%}
-.flat .sky,.flat .grab,.flat::before{display:none}
+.flat .sky,.flat::before{display:none}
 .flat .instrument{position:static;display:inline-flex;margin-bottom:12px}
 .flat .dock{position:relative;left:auto;right:auto}
 .universe::before{content:"";position:absolute;inset:4% -6% 4% 30%;z-index:-1;background:radial-gradient(closest-side at 70% 45%,var(--glow),transparent);filter:blur(10px)}
@@ -108,7 +115,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .giant text{font:900 230px var(--cond);letter-spacing:.03em;fill:none;stroke:var(--outline);stroke-width:1.5px;vector-effect:non-scaling-stroke}
 .product-copy{position:relative}
 .product h2{font:800 clamp(40px,5vw,64px)/1 var(--cond);letter-spacing:-.02em;margin-bottom:24px}
-.product-copy>p{max-width:52ch;color:var(--muted)}
+.product-copy>p,.features{max-width:52ch;color:var(--muted)}
+.features{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.features b{color:var(--ink)}
 .cta{display:inline-block;margin-top:24px;padding:8px 16px;border:1px solid var(--signal-text);border-radius:30px;color:var(--signal-text)}
 .facts{margin-top:16px}
 .facts span{white-space:nowrap}
@@ -127,13 +136,14 @@ footer{border-top:1px solid var(--rule);padding-block:24px;display:flex;flex-wra
 .js .rise.in{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 
 @media(max-width:980px){
-  .stage{grid-template-columns:1fr}
+  .stage,.cards{grid-template-columns:1fr}
   .universe{width:min(100%,640px)}
 }
 @media(max-width:760px){
   .masthead{height:64px}
-  .hero{grid-template-columns:1fr;padding-top:24px}
-  .intro{text-align:left;font-size:18px}
+  .hero{padding:24px 0}
+  .intro{font-size:18px}
+  .demo-head{padding-top:48px}
   .universe{width:100%}
   .sun-label{top:auto;bottom:2%}.night-label{top:4%}
   .instrument{display:none}
@@ -156,19 +166,27 @@ footer{border-top:1px solid var(--rule);padding-block:24px;display:flex;flex-wra
 <main>
 <section aria-labelledby="title">
 <div class="hero">
-<div><h1 id="title">It’s always 3am <br><em>somewhere.</em></h1></div>
-<p class="intro">Spin the Earth.<br>See who you’re about to wake.</p>
+<div><h1 id="title">See every time zone <br><em>at a glance.</em></h1></div>
+<p class="intro">Meridian is a world clock for people with colleagues, friends or family in other time zones. For iPhone, iPad and Apple&nbsp;Watch.</p>
 </div>
+</section>
+<section class="cards" aria-label="Who Meridian is for">
+<article class="card"><h2>You work across time zones</h2><p>Booking a call with four offices means counting on your fingers and still giving someone a midnight meeting.</p><p class="answer"><b>Hour grid</b>Turn your iPhone or iPad sideways to see every city’s day side by side. Drag across the hours you want and copy the times.</p></article>
+<article class="card"><h2>You game with friends abroad</h2><p>“8pm my time” leaves the group chat doing maths and getting different answers.</p><p class="answer"><b>Slider and share</b>Drag the slider to your start time, up to 12 hours ahead. Send every city’s time to the chat as text or a picture.</p></article>
+<article class="card"><h2>You have family overseas</h2><p>You want to call home without ringing at 3am and making everyone think it’s an emergency.</p><p class="answer"><b>Widgets</b>Your Home Screen shows each city black at night, orange at sunrise and sunset, and yellow at midday.</p></article>
+</section>
+<section aria-labelledby="demo-title">
+<div class="demo-head"><h2 id="demo-title">Try it now</h2><p>Drag the globe or the slider to change the time. See each city’s time and who is asleep.</p></div>
 <div class="stage" id="clock">
 <div class="universe" id="universe">
 <div class="sky">
 <canvas id="planet" aria-hidden="true"></canvas>
 <div id="pins" aria-hidden="true"></div>
-<span class="sun-label caps" aria-hidden="true">The sun<br>declined<br>your invite</span><span class="night-label caps" aria-hidden="true">Do not<br>disturb</span>
+<span class="sun-label caps" aria-hidden="true">Day</span><span class="night-label caps" aria-hidden="true">Night</span>
 </div>
 <div class="instrument glass caps"><span id="mode">● Live</span></div>
 <div class="dock glass">
-<div class="control-top"><label for="shift"><span class="grab">↔ Grab Earth. </span>Rotate responsibly.</label><output id="shift-label" for="shift" aria-live="off">Now</output></div>
+<div class="control-top"><label for="shift">Pick a time</label><output id="shift-label" for="shift" aria-live="off">Now</output></div>
 <input type="range" id="shift" min="-720" max="720" step="15" value="0" aria-describedby="you">
 <div class="control-bottom"><span class="caps">−12h</span><span class="caps" id="you"></span><button type="button" id="now">Back to now</button><span class="caps">+12h</span></div>
 </div>
@@ -181,15 +199,20 @@ footer{border-top:1px solid var(--rule);padding-block:24px;display:flex;flex-wra
 </section>
 <section class="product" aria-labelledby="product-title">
 <div class="product-grid">
-<div class="product-copy rise"><h2 id="product-title">Keep your friends.<br>Know their hours.</h2><p>A world clock for iPhone and iPad, with Home and Lock&nbsp;Screen widgets.</p><p><span class="cta caps">Coming soon to the App Store</span></p><p class="caps facts"><span>No account</span> · <span>No ads</span> · <span>No data collected</span></p></div>
-<figure class="tilt rise"><div class="tilt-card"><img src="/meridian/assets/screens/hours-widget.webp" width="1002" height="474" loading="lazy" alt="Meridian's Hours widget shows Hong Kong, Sri Lanka, London and New York, each with its next twelve hours shaded from night to daylight."></div><figcaption>Shows who’s in daylight.</figcaption></figure>
+<div class="product-copy rise"><h2 id="product-title">Your cities, coloured by the sun.</h2><ul class="features">
+<li><b>Tabs.</b> Keep work, friends and family in separate lists.</li>
+<li><b>Apple Watch.</b> See the same cities on your wrist, and turn the Digital Crown to change the time.</li>
+<li><b>Lock Screen widgets.</b> Check a city without unlocking your phone and losing twenty minutes.</li>
+<li><b>Half-hour zones.</b> Offsets like GMT+5:30 work. Nobody gets rounded off.</li>
+</ul><p><span class="cta caps">Coming soon to the App Store</span></p><p class="caps facts"><span>No account</span> · <span>No ads</span> · <span>No data collected</span></p></div>
+<figure class="tilt rise"><div class="tilt-card"><img src="/meridian/assets/screens/hours-widget.webp" width="1002" height="474" loading="lazy" alt="Meridian's Hours widget shows Hong Kong, Sri Lanka, London and New York, each with its next twelve hours shaded from night to daylight."></div><figcaption>The Hours widget. Dark hours are night, yellow hours are day.</figcaption></figure>
 </div>
 <svg class="giant" viewBox="0 0 1000 190" aria-hidden="true"><text x="500" y="178" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs">MERIDIAN</text></svg>
 </section>
 </main>
 <footer><span class="links"><a href="/">Dully Labs</a><a href="/meridian/privacy/">Privacy</a><a href="/meridian/support/">Support</a><a href="https://dulangaj.com">Developer</a></span><span class="credit"><span>©︎ <span data-year></span> Dulanga Jayawardena</span></span></footer>
 </div>
-<noscript><p class="no-script">Enable JavaScript to spin the planet and see live city times.</p></noscript>
+<noscript><p class="no-script">Turn on JavaScript to try the live clock.</p></noscript>
 
 <script type="module">
 import { CITIES, COPY } from './cities.js';
@@ -251,7 +274,7 @@ function render() {
   $('shift-label').textContent = offsetLabel(shown);
   if (!fromSlider) $('shift').value = shown;
   $('shift').setAttribute('aria-valuetext', offsetLabel(shown, true));
-  $('mode').textContent = shown ? '○ Time travel' : '● Live';
+  $('mode').textContent = shown ? '○ Shifted' : '● Live';
   $('now').hidden = !shown;
   renderedMinute = Math.floor(at / 6e4);
   globe.draw();
