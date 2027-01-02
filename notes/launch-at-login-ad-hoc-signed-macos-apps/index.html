@@ -40,7 +40,7 @@
     "url": "https://dullylabs.com/notes/launch-at-login-ad-hoc-signed-macos-apps/",
     "mainEntityOfPage": "https://dullylabs.com/notes/launch-at-login-ad-hoc-signed-macos-apps/",
     "image": "https://dullylabs.com/notes/launch-at-login-ad-hoc-signed-macos-apps/smappservice-login-items.jpg",
-    "author": { "@type": "Person", "name": "Dulanga Jayawardena", "url": "https://dullylabs.com/" },
+    "author": { "@type": "Person", "name": "Dulanga Jayawardena", "url": "https://dullylabs.com/about/" },
     "publisher": { "@type": "Organization", "name": "Dully Labs", "url": "https://dullylabs.com/" },
     "proficiencyLevel": "Expert",
     "dependencies": "macOS 13 or later (tested on macOS 26.6.2), ServiceManagement framework",
@@ -73,102 +73,25 @@
       <article>
         <header>
           <h1>Launch at login for ad-hoc-signed macOS apps</h1>
-          <p class="byline">Dulanga Jayawardena · <time datetime="2026-09-29">29 September 2026</time></p>
-          <p class="lede">I wanted a "Launch at login" toggle in a small Mac app that has no Apple Developer certificate. The advice I found said ad-hoc signing and SMAppService don't mix. So I tested it in throwaway VMs, with real reboots.</p>
+          <p class="byline"><a href="/about/" rel="author">Dulanga Jayawardena</a> · <time datetime="2026-09-29">29 September 2026</time></p>
+          <p class="lede">I wanted a "Launch at login" toggle in a Mac app that I sign ad hoc, meaning locally and with no Apple Developer certificate. The advice I found said ad-hoc signing and <code>SMAppService</code>, Apple's login-item API, don't mix. So I tested it in disposable VMs, with real reboots.</p>
         </header>
 
         <section class="summary" aria-labelledby="tldr">
           <h2 id="tldr">TL;DR</h2>
-          <p>On macOS 26.6.2, <code>SMAppService.mainApp.register()</code> worked for an ad-hoc-signed app. The login item survived a rebuild and a move to another folder. It never duplicated, and the app could always read its true status. A hand-written LaunchAgent plist also launched the app, but moving the app broke it, and nothing told the app. A self-signed certificate made no difference I could measure. To give the app to other people, you still need Developer ID signing and notarization.</p>
-        </section>
-
-        <section class="summary agents" aria-labelledby="for-agents">
-          <h2 id="for-agents">For agents</h2>
+          <p>On macOS 26.6.2, <code>SMAppService.mainApp.register()</code> worked with plain ad-hoc signing.</p>
           <ul>
-            <li>Scope: macOS 26.6.2 only. Non-sandboxed AppKit app, ad-hoc signed (codesign --sign -), no Apple certificate.</li>
-            <li>Use SMAppService.mainApp.register(). Worked with ad-hoc signing. Survived rebuild (new CDHash, same path) and move (/Applications to ~/Apps). No duplicate BTM entries, even after re-registering from the rebuilt binary.</li>
-            <li>Avoid ~/Library/LaunchAgents plists for app launch-at-login. Moving the app breaks it (launchd exit 78, EX_CONFIG) while BTM and SMAppService.statusForLegacyPlist(at:) still report enabled.</li>
-            <li>A self-signed codesigning certificate made no observable difference.</li>
-            <li>Register once, only when running from /Applications or ~/Applications. Store a flag on success. Never re-register after the user turns it off. Read SMAppService.mainApp.status live. On .requiresApproval, call SMAppService.openSystemSettingsLoginItems().</li>
-            <li>Untested: Gatekeeper quarantine on first launch, other macOS versions, Apple Development and Developer ID certificates, BTM consent across many restarts.</li>
+            <li>The login item survived a rebuild and a move to another folder. It never duplicated, and the app could always read its true status.</li>
+            <li>A LaunchAgent, a hand-written property list file in <code>~/Library/LaunchAgents</code>, also launched the app. Moving the app broke it, and nothing told the app.</li>
+            <li>Signing with a self-signed certificate kept in the keychain made no difference I could measure.</li>
+            <li>To give the app to other people, you still need Developer ID signing and notarization.</li>
           </ul>
         </section>
 
-        <h2 id="problem">An ad-hoc-signed app with no paid developer account</h2>
-        <p>The app is a small menu-bar utility for macOS 14 and later. It's an AppKit app built as a SwiftPM executable. A Makefile assembles the <code>.app</code> bundle and signs it ad hoc:</p>
+        <h2 id="shipped">The code I shipped</h2>
+        <p>My menu-bar app, Never Press Start, is an AppKit app for macOS 14 and later. It isn't sandboxed or on the App Store. I build it as a Swift Package Manager executable, and a Makefile assembles the <code>.app</code> bundle and signs it ad hoc:</p>
         <pre><code>codesign --force --deep --sign - MyApp.app</code></pre>
-        <p>It isn't sandboxed or on the App Store. I wanted a "Launch at login" setting, on by default.</p>
-
-        <h2 id="prior-art">Why ad-hoc signing looked risky</h2>
-        <p>Apple's answer for macOS 13 and later is <a href="https://developer.apple.com/documentation/servicemanagement/smappservice">SMAppService</a>, which replaces hand-installed plists in <code>~/Library/LaunchAgents</code> (<a href="https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos">migration guide</a>).</p>
-        <p>macOS recognises an app across updates by its designated requirement, and ad-hoc code doesn't have a stable one (<a href="https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements">TN3127</a>). Apple DTS says macOS "is unable to tell that version N+1 of your app is the 'same code' as version N" (<a href="https://developer.apple.com/forums/thread/795739">forum thread</a>). In a thread about apps losing background permission on restart, DTS added that with ad-hoc signing "you will see problems like this" (<a href="https://developer.apple.com/forums/thread/799910">forum thread</a>).</p>
-        <p>There are also reports of more than 100 duplicate login items piling up after repeated rebuilds (<a href="https://github.com/sindresorhus/LaunchAtLogin-Legacy/issues/100">LaunchAtLogin-Legacy #100</a>). A self-signed identity gives you a stable signature without paying Apple, which is enough where only stability matters (<a href="https://developer.apple.com/library/archive/technotes/tn2206/_index.html">TN2206</a>).</p>
-
-        <h2 id="method">How I tested</h2>
-        <p>I wrote a probe app, LoginProbe (bundle ID <code>dev.dulangaj.LoginProbe</code>, <code>LSUIElement</code>), that does nothing but append a line to <code>~/loginprobe.log</code> each time it launches: timestamp, build tag, bundle path and XPC service name. It also has command-line modes for each mechanism.</p>
-        <ul>
-          <li><code>sma-register</code>, <code>sma-unregister</code>, <code>sma-status</code> call <code>SMAppService.mainApp</code>.</li>
-          <li><code>la-install</code>, <code>la-remove</code>, <code>la-status</code> write, delete and inspect a LaunchAgent plist. The status mode uses <code>SMAppService.statusForLegacyPlist(at:)</code>.</li>
-        </ul>
-        <p>The LaunchAgent plist it writes:</p>
-        <pre><code>&lt;dict&gt;
-  &lt;key&gt;Label&lt;/key&gt;&lt;string&gt;dev.dulangaj.LoginProbe&lt;/string&gt;
-  &lt;key&gt;ProgramArguments&lt;/key&gt;
-  &lt;array&gt;&lt;string&gt;/Applications/LoginProbe.app/Contents/MacOS/LoginProbe&lt;/string&gt;&lt;/array&gt;
-  &lt;key&gt;RunAtLoad&lt;/key&gt;&lt;true/&gt;
-  &lt;key&gt;AssociatedBundleIdentifiers&lt;/key&gt;&lt;string&gt;dev.dulangaj.LoginProbe&lt;/string&gt;
-&lt;/dict&gt;</code></pre>
-        <p>I built two versions, v1 and v2, that differ only in the build tag string. That gives them different CDHashes, as a real rebuild does.</p>
-        <p>Each scenario ran in a fresh, disposable <a href="https://tart.run">Tart</a> VM cloned from Cirrus Labs' <code>macos-tahoe-base</code> image, which runs macOS 26.6.2. The VM logged in to the admin user automatically. Every "login" was a real reboot with <code>sudo shutdown -r now</code>. After each step I dumped Background Task Management state with <code>sudo sfltool dumpbtm</code>, read the probe's log, and took screenshots over SSH with <code>screencapture</code>.</p>
-        <p>The scenarios:</p>
-        <ul>
-          <li><strong>A.</strong> LaunchAgent plist, ad-hoc signed.</li>
-          <li><strong>B1.</strong> <code>SMAppService.mainApp</code>, ad-hoc signed.</li>
-          <li><strong>B2.</strong> <code>SMAppService.mainApp</code>, signed with a self-signed certificate from the login keychain.</li>
-        </ul>
-        <p>In each scenario I installed v1 in <code>/Applications</code>, enabled launch at login and rebooted. Then I replaced it with v2 at the same path without registering again, and rebooted. Last, I moved the app to <code>~/Apps</code> and rebooted.</p>
-
-        <h2 id="results">Only the LaunchAgent broke, and only when the app moved</h2>
-        <div class="table-scroll" role="region" aria-labelledby="results-caption" tabindex="0">
-          <table>
-            <caption id="results-caption">Launch-at-login behaviour on macOS 26.6.2, one fresh VM per scenario</caption>
-            <thead>
-              <tr><th scope="col"></th><th scope="col">A: LaunchAgent (ad hoc)</th><th scope="col">B1: SMAppService (ad hoc)</th><th scope="col">B2: SMAppService (self-signed)</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Launches at login</th><td>Yes, via launchd. XPC name <code>dev.dulangaj.LoginProbe</code>.</td><td>Yes. XPC name <code>application.dev.dulangaj.LoginProbe.&lt;n&gt;</code>.</td><td>Yes</td></tr>
-              <tr><th scope="row">Survives rebuild (v2 at same path, no re-register)</th><td>Yes. BTM generation 0 to 1, one entry.</td><td>Yes. Status <code>enabled</code>, BTM generation 1 to 2.</td><td>Yes</td></tr>
-              <tr><th scope="row">Duplicates in BTM</th><td>None. One "legacy agent" entry.</td><td>None, even after registering again from v2. One "app" entry.</td><td>None</td></tr>
-              <tr><th scope="row">Survives move (/Applications to ~/Apps)</th><td><strong>No.</strong> Nothing launched. launchd reported <code>last exit code = 78: EX_CONFIG</code> because the path is hardcoded. BTM and <code>statusForLegacyPlist</code> still said enabled.</td><td>Yes. Launched from ~/Apps, and BTM updated the URL.</td><td>Yes</td></tr>
-              <tr><th scope="row">Notification</th><td>"App Background Activity: 'LoginProbe' can run in the background..." It showed again after the v2 reboot.</td><td>"Login Item Added: 'LoginProbe' will open automatically when you log in." Unclear whether it showed again after the rebuild.</td><td>Same as B1</td></tr>
-              <tr><th scope="row">Where Login Items lists it</th><td>App Background Activity, "Item from unidentified developer"</td><td>Open at Login, Kind "Application"</td><td>Open at Login, Kind "Application". BTM Developer Name still <code>(null)</code>.</td></tr>
-              <tr><th scope="row">App can read its status</th><td>Partly. Stale after a move.</td><td>Yes, correct after rebuild and move</td><td>Yes</td></tr>
-              <tr><th scope="row">Setup</th><td>Plist with a hardcoded path. Has to be rewritten whenever the app moves.</td><td>One call: <code>SMAppService.mainApp.register()</code></td><td>Same code, plus a signing identity in the keychain. No benefit observed.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>For B2 I made the identity with <code>openssl</code>, then <code>security import</code>, <code>security set-key-partition-list</code> and <code>security add-trusted-cert -p codeSign</code>.</p>
-
-        <figure>
-          <img src="smappservice-login-items.jpg" width="630" height="440" alt="System Settings, Login Items and Extensions. Under Open at Login, LoginProbe is listed with Kind Application. A notification reads: Login Item Added. LoginProbe will open automatically when you log in. You can manage this in Login Items and Extensions." />
-          <figcaption>B1: ad-hoc-signed app registered with <code>SMAppService.mainApp</code>. The Cirrus Labs and launchctl entries come from the VM base image.</figcaption>
-        </figure>
-        <figure>
-          <img src="launchagent-login-items.jpg" width="630" height="490" alt="System Settings, Login Items and Extensions. Open at Login is empty. Under App Background Activity, LoginProbe is listed as Item from unidentified developer, with its toggle on. A notification reads: App Background Activity. LoginProbe can run in the background. You can manage background activity in Login Items and Extensions." />
-          <figcaption>A: the same app launched by a LaunchAgent plist. It lands under App Background Activity as "Item from unidentified developer".</figcaption>
-        </figure>
-
-        <p>After the move, the plist still pointed at <code>/Applications</code>, launchd gave up with <code>EX_CONFIG</code>, and every status API still said enabled. An app that trusts that status will show a ticked toggle that does nothing. SMAppService tracks the bundle itself, so the app still launched after the move and BTM updated its URL.</p>
-
-        <h2 id="shipped">What I shipped</h2>
-        <p>My menu-bar app, Never Press Start, now uses <code>SMAppService.mainApp</code> with its existing ad-hoc signature. The rules:</p>
-        <ul>
-          <li>Register once, on first launch, and only when running from <code>/Applications</code> or <code>~/Applications</code>. Dev builds run from <code>build/</code>, and I didn't want them to register a login item.</li>
-          <li>Set a <code>didInitialLoginItemSetup</code> flag only if <code>register()</code> succeeds, so a failure gets retried next launch.</li>
-          <li>Never register again automatically. If the user turns it off, it stays off.</li>
-          <li>The toggle shows the live <code>SMAppService.mainApp.status</code>, read again whenever the settings window becomes key, because the user can change it in System Settings.</li>
-          <li>On <code>.requiresApproval</code>, show a short note and a button that calls <code>SMAppService.openSystemSettingsLoginItems()</code>.</li>
-        </ul>
+        <p>I wanted the "Launch at login" setting on by default. It now uses <code>SMAppService.mainApp</code>, and the app keeps its ad-hoc signature:</p>
         <pre><code>import AppKit
 import ServiceManagement
 
@@ -212,13 +135,116 @@ func windowDidBecomeKey(_ notification: Notification) {
     SMAppService.openSystemSettingsLoginItems()
 }</code></pre>
 
+        <h3>Rules this code follows</h3>
+        <ul>
+          <li>Register once on first launch, and only when running from <code>/Applications</code> or <code>~/Applications</code>. Dev builds run from <code>build/</code>, so they never register a login item.</li>
+          <li>Set <code>didInitialLoginItemSetup</code> only if <code>register()</code> succeeds. If registration fails, the next launch tries again.</li>
+          <li>Never register again automatically. If the user turns it off, it stays off.</li>
+          <li>Read <code>SMAppService.mainApp.status</code> live when the settings window becomes key, because the user can change it in System Settings.</li>
+          <li>A status of <code>.requiresApproval</code> means macOS is waiting for the user to approve the item in System Settings, so show a short note and a button that calls <code>SMAppService.openSystemSettingsLoginItems()</code>.</li>
+        </ul>
+
+        <h2 id="results">Test results on macOS 26.6.2</h2>
+        <p>I ran three scenarios, each in its own fresh VM. Scenario A launched the app from a LaunchAgent plist, signed ad hoc. B1 and B2 both used <code>SMAppService.mainApp</code>, with B1 signed ad hoc and B2 signed with a self-signed certificate from the login keychain.</p>
+        <p>In each VM, I installed build v1 in <code>/Applications</code> with launch at login turned on, replaced it with a rebuilt v2 at the same path, then moved the app to <code>~/Apps</code>, rebooting after each step. After each reboot, I checked the app's log and Background Task Management (BTM), the macOS database that tracks login items and background tasks. Only the LaunchAgent broke, and only when the app moved.</p>
+
+        <div class="table-scroll" role="region" aria-labelledby="results-caption" tabindex="0">
+          <table>
+            <caption id="results-caption">Launch-at-login behaviour on macOS 26.6.2, one fresh VM per scenario</caption>
+            <thead>
+              <tr><th scope="col">Check</th><th scope="col">A: LaunchAgent (ad hoc)</th><th scope="col">B1: SMAppService (ad hoc)</th><th scope="col">B2: SMAppService (self-signed)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Launches at login</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Survives rebuild (v2 at same path, no re-register)</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Duplicates in BTM</th><td>None</td><td>None</td><td>None</td></tr>
+              <tr><th scope="row">Survives move (/Applications to ~/Apps)</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">App reads accurate status</th><td>Stale after move</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Setup</th><td>Hardcoded plist</td><td>One <code>register()</code> call</td><td>Same call plus keychain cert</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-scroll" role="region" aria-labelledby="ui-caption" tabindex="0">
+          <table>
+            <caption id="ui-caption">How System Settings and notifications listed each scenario</caption>
+            <thead>
+              <tr><th scope="col">UI detail</th><th scope="col">A: LaunchAgent (ad hoc)</th><th scope="col">B1: SMAppService (ad hoc)</th><th scope="col">B2: SMAppService (self-signed)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Login Items section</th><td>App Background Activity</td><td>Open at Login</td><td>Open at Login</td></tr>
+              <tr><th scope="row">Entry label</th><td>"Item from unidentified developer"</td><td>Kind "Application"</td><td>Kind "Application"</td></tr>
+              <tr><th scope="row">Notification</th><td>"App Background Activity..."</td><td>"Login Item Added..."</td><td>Same as B1</td></tr>
+              <tr><th scope="row">Notification after v2 reboot</th><td>Showed again</td><td>Unclear</td><td>Same as B1</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="smappservice-login-items.jpg" width="630" height="440" alt="System Settings, Login Items and Extensions. Under Open at Login, LoginProbe is listed with Kind Application. A notification reads: Login Item Added. LoginProbe will open automatically when you log in. You can manage this in Login Items and Extensions." />
+          <figcaption>B1: ad-hoc-signed app registered with <code>SMAppService.mainApp</code>. The Cirrus Labs and launchctl entries come from the VM base image.</figcaption>
+        </figure>
+        <figure>
+          <img src="launchagent-login-items.jpg" width="630" height="490" alt="System Settings, Login Items and Extensions. Open at Login is empty. Under App Background Activity, LoginProbe is listed as Item from unidentified developer, with its toggle on. A notification reads: App Background Activity. LoginProbe can run in the background. You can manage background activity in Login Items and Extensions." />
+          <figcaption>A: the same app launched by a LaunchAgent plist. It lands under App Background Activity as "Item from unidentified developer".</figcaption>
+        </figure>
+
+        <h3>Why the LaunchAgent broke on move</h3>
+        <p>The plist hardcodes the executable's path under <code>/Applications</code>, so it has to be rewritten whenever the app moves. After I moved the app to <code>~/Apps</code>, nothing launched, and <code>launchd</code>, the macOS service manager, reported a configuration error: <code>last exit code = 78: EX_CONFIG</code>.</p>
+        <p>BTM and <code>SMAppService.statusForLegacyPlist(at:)</code> both still reported the item as enabled, so an app that trusts that status shows a ticked toggle that does nothing. <code>SMAppService</code> tracks the bundle itself. B1 still launched from <code>~/Apps</code> and BTM updated its URL, and B2 launched after the move too.</p>
+
+        <h3>BTM and notification details</h3>
+        <ul>
+          <li>In scenario A, <code>launchd</code> started the app under the XPC service name <code>dev.dulangaj.LoginProbe</code>, which is the name <code>launchd</code> gives the job. BTM kept one "legacy agent" entry, and its generation went from 0 to 1 after the v2 rebuild. The notification read "App Background Activity: 'LoginProbe' can run in the background..." and showed again after the v2 reboot.</li>
+          <li>In B1, the XPC service name was <code>application.dev.dulangaj.LoginProbe.&lt;n&gt;</code>. BTM kept one "app" entry with status <code>enabled</code>, and its generation went from 1 to 2 after v2. Registering again from v2 created no duplicate, and the status the app read stayed accurate after both the rebuild and the move. The notification read "Login Item Added: 'LoginProbe' will open automatically when you log in." I couldn't tell whether it showed again after the rebuild.</li>
+          <li>B2 behaved the same as B1, and I saw no benefit from the certificate. BTM's Developer Name stayed <code>(null)</code>. I made the keychain identity with <code>openssl</code>, then <code>security import</code>, <code>security set-key-partition-list</code> and <code>security add-trusted-cert -p codeSign</code>.</li>
+        </ul>
+
         <h2 id="caveats">Limits of this test</h2>
         <ul>
-          <li>I tested one macOS version, 26.6.2. Older releases may behave differently.</li>
-          <li>The VMs had Gatekeeper disabled globally, and I copied the apps in over SSH, so they carried no quarantine attribute. I didn't test the first-launch Gatekeeper prompt or "unidentified developer" blocking that a downloaded app would hit.</li>
-          <li>The DTS warning may still apply on other macOS versions or to BTM consent over many restarts. I rebooted a handful of times, not hundreds.</li>
+          <li>I tested only macOS 26.6.2. Older releases may behave differently.</li>
+          <li>Gatekeeper, the macOS check on downloaded apps, was disabled globally in the VMs. I also copied the apps in over SSH, so they never got the quarantine attribute that macOS attaches to downloaded files. That means I didn't test the first-launch Gatekeeper prompt or the "unidentified developer" blocking that a downloaded app would hit.</li>
+          <li>The warning from Apple Developer Technical Support (DTS) may still apply on other macOS versions or to BTM consent over many restarts. I rebooted a handful of times, not hundreds.</li>
           <li>I didn't test Apple Development or Developer ID certificates.</li>
         </ul>
+
+        <h2 id="prior-art">Why ad-hoc signing looked risky</h2>
+        <p>Apple's answer for macOS 13 and later is <a href="https://developer.apple.com/documentation/servicemanagement/smappservice">SMAppService</a>, which replaces hand-installed plists in <code>~/Library/LaunchAgents</code> (<a href="https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos">migration guide</a>).</p>
+        <p>macOS recognises an app across updates by its designated requirement, the code-signing rule that decides whether a new build is the same app, and ad-hoc code doesn't have a stable one (<a href="https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements">TN3127</a>).</p>
+        <ul>
+          <li>Apple DTS says macOS "is unable to tell that version N+1 of your app is the 'same code' as version N" (<a href="https://developer.apple.com/forums/thread/795739">forum thread</a>).</li>
+          <li>In a thread about apps losing background permission on restart, DTS added that with ad-hoc signing "you will see problems like this" (<a href="https://developer.apple.com/forums/thread/799910">forum thread</a>).</li>
+          <li>There are reports of more than 100 duplicate login items piling up after repeated rebuilds (<a href="https://github.com/sindresorhus/LaunchAtLogin-Legacy/issues/100">LaunchAtLogin-Legacy #100</a>).</li>
+        </ul>
+        <p>A self-signed identity gives you a stable signature without paying Apple, which is enough where only stability matters (<a href="https://developer.apple.com/library/archive/technotes/tn2206/_index.html">TN2206</a>).</p>
+
+        <h2 id="method">How I tested</h2>
+        <h3>The probe app</h3>
+        <p>I wrote a probe app, LoginProbe, with the bundle ID <code>dev.dulangaj.LoginProbe</code>. Its Info.plist sets <code>LSUIElement</code>, which keeps it out of the Dock, and all it does on launch is append one line to <code>~/loginprobe.log</code>: timestamp, build tag, bundle path and XPC service name.</p>
+        <p>It also has command-line modes for each mechanism:</p>
+        <ul>
+          <li><code>sma-register</code>, <code>sma-unregister</code>, <code>sma-status</code> call <code>SMAppService.mainApp</code>.</li>
+          <li><code>la-install</code>, <code>la-remove</code>, <code>la-status</code> write, delete and inspect a LaunchAgent plist. <code>la-status</code> uses <code>SMAppService.statusForLegacyPlist(at:)</code>.</li>
+        </ul>
+        <p>The LaunchAgent plist it writes:</p>
+        <pre><code>&lt;dict&gt;
+  &lt;key&gt;Label&lt;/key&gt;&lt;string&gt;dev.dulangaj.LoginProbe&lt;/string&gt;
+  &lt;key&gt;ProgramArguments&lt;/key&gt;
+  &lt;array&gt;&lt;string&gt;/Applications/LoginProbe.app/Contents/MacOS/LoginProbe&lt;/string&gt;&lt;/array&gt;
+  &lt;key&gt;RunAtLoad&lt;/key&gt;&lt;true/&gt;
+  &lt;key&gt;AssociatedBundleIdentifiers&lt;/key&gt;&lt;string&gt;dev.dulangaj.LoginProbe&lt;/string&gt;
+&lt;/dict&gt;</code></pre>
+        <p>I built two versions, v1 and v2, that differ only in the build tag string. That gives them different CDHashes, the code directory hashes that identify one exact build, as a real rebuild does.</p>
+
+        <h3>Disposable VMs and steps</h3>
+        <p>Each scenario ran in a fresh disposable <a href="https://tart.run">Tart</a> VM cloned from Cirrus Labs' <code>macos-tahoe-base</code> image, which runs macOS 26.6.2. The VM logged in to the admin user automatically. Every "login" was a real reboot with <code>sudo shutdown -r now</code>.</p>
+        <p>After each step, I dumped BTM state with <code>sudo sfltool dumpbtm</code>, read the probe's log and took screenshots over SSH with <code>screencapture</code>.</p>
+        <p>Each VM ran the same three steps:</p>
+        <ol>
+          <li>Install v1 in <code>/Applications</code>, enable launch at login and reboot.</li>
+          <li>Replace it with v2 at the same path without registering again, and reboot.</li>
+          <li>Move the app to <code>~/Apps</code> and reboot.</li>
+        </ol>
 
         <h2 id="reproduce">Reproduce the test</h2>
         <p>Clone a fresh VM per scenario so no BTM state carries over:</p>
@@ -232,7 +258,12 @@ sudo shutdown -r now
 # after login
 cat ~/loginprobe.log
 sudo sfltool dumpbtm | grep -B3 -A14 -i loginprobe</code></pre>
-        <p>For a rebuild, swap in the v2 bundle at the same path and reboot. For a move, <code>mv</code> it to another folder and reboot. <code>launchctl print gui/$(id -u)/dev.dulangaj.LoginProbe</code> shows the LaunchAgent's last exit code in scenario A. Delete the VM with <code>tart delete</code> when you're done.</p>
+        <ul>
+          <li>For a rebuild, swap in the v2 bundle at the same path and reboot.</li>
+          <li>For a move, <code>mv</code> it to another folder and reboot.</li>
+          <li>In scenario A, run <code>launchctl print gui/$(id -u)/dev.dulangaj.LoginProbe</code> to see the LaunchAgent's last exit code.</li>
+          <li>Delete the VM with <code>tart delete</code> when you're done.</li>
+        </ul>
       </article>
     </main>
     <footer class="site-footer"><p>© 2026 Dully Labs</p><a href="/notes/">All notes</a></footer>
