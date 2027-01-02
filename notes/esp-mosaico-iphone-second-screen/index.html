@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ESP-Mosaico as a second screen for an iPhone · Dully Labs</title>
+  <meta name="description" content="I sent an iPhone's camera to an ESP-Mosaico over Wi-Fi, Personal Hotspot and USB. 30 pictures a second worked on all three, for about 20 minutes per charge." />
+  <link rel="canonical" href="https://dullylabs.com/notes/esp-mosaico-iphone-second-screen/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dullylabs.com/notes/esp-mosaico-iphone-second-screen/" />
+  <meta property="og:site_name" content="Dully Labs" />
+  <meta property="og:title" content="ESP-Mosaico as a second screen for an iPhone" />
+  <meta property="og:description" content="I sent an iPhone's camera to an ESP-Mosaico over Wi-Fi, Personal Hotspot and USB. 30 pictures a second worked on all three, for about 20 minutes per charge." />
+  <meta property="og:image" content="https://dullylabs.com/notes/esp-mosaico-iphone-second-screen/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ESP-Mosaico as a second screen for an iPhone: 30 pictures a second, about 20 minutes per charge." />
+  <meta property="article:published_time" content="2026-12-27" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f6f3ec" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <script src="/assets/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,20,1;9..144,600,20,1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/home.css" />
+  <link rel="stylesheet" href="/notes/notes.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "ESP-Mosaico as a second screen for an iPhone",
+    "description": "I sent an iPhone's camera to an ESP-Mosaico over Wi-Fi, Personal Hotspot and USB. 30 pictures a second worked on all three, for about 20 minutes per charge.",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "inLanguage": "en",
+    "url": "https://dullylabs.com/notes/esp-mosaico-iphone-second-screen/",
+    "mainEntityOfPage": "https://dullylabs.com/notes/esp-mosaico-iphone-second-screen/",
+    "image": "https://dullylabs.com/notes/esp-mosaico-iphone-second-screen/og.png",
+    "author": {
+      "@type": "Person",
+      "name": "Dulanga Jayawardena",
+      "url": "https://dullylabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Dully Labs",
+      "url": "https://dullylabs.com/"
+    },
+    "proficiencyLevel": "Expert",
+    "dependencies": "ESP-Mosaico V1.2, ESP-IDF 6.1.1, iOS 27",
+    "keywords": [
+      "ESP-Mosaico",
+      "ESP32-S31",
+      "iPhone",
+      "second screen",
+      "NEHotspotConfiguration",
+      "Personal Hotspot",
+      "TinyUSB NCM",
+      "JPEG streaming"
+    ],
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "ESP-Mosaico"
+      },
+      {
+        "@type": "Thing",
+        "name": "iPhone"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Dully Labs home">
+        <img class="studio-mark" src="/favicon.svg" alt="" width="29" height="29" />
+        dully labs<span class="wordmark-dot">.</span>
+      </a>
+      <div class="header-links">
+        <a class="current" href="/notes/">Notes</a>
+        <button class="theme-toggle" type="button" aria-label="Use dark appearance" hidden>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14A8.6 8.6 0 0 1 10 3.5 8.6 8.6 0 1 0 20.5 14Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="notes-main" id="main" tabindex="-1">
+      <article>
+        <header>
+          <h1>ESP-Mosaico as a second screen for an iPhone</h1>
+          <p class="byline">Dulanga Jayawardena · <time datetime="2026-12-27">27 December 2026</time></p>
+          <p class="lede">The ESP-Mosaico is Espressif's small gadget with a 480×480 touchscreen and a 65 mAh battery. I wanted to see an iPhone's rear camera on it while filming, so I measured which connection is fast enough and how long the battery lasts.</p>
+        </header>
+
+        <section class="summary" aria-labelledby="tldr">
+          <h2 id="tldr">TL;DR</h2>
+          <ul>
+            <li>It works. The Mosaico showed the live camera at 30 pictures a second, about 0.06 seconds behind.</li>
+            <li>Use the Mosaico's own Wi-Fi. The iPhone's hotspot was no faster and needs more setting up.</li>
+            <li>Expect about 20 minutes per charge. A USB cable can charge it as you go, but sometimes the Mosaico charges the iPhone instead.</li>
+          </ul>
+        </section>
+
+        <section class="summary agents" aria-labelledby="for-agents">
+          <h2 id="for-agents">For agents</h2>
+          <ul>
+            <li>Scope: one ESP-Mosaico V1.2 (ESP32-S31), ESP-IDF 6.1.1, one iPhone on iOS 27. Two runs, 12 s per setting, screen at 60% brightness.</li>
+            <li>Stream: 272x480 JPEG over TCP, two pictures under way, the board answers after drawing each. Decode in hardware (8 ms), draw with LVGL (16 ms), both on core 1.</li>
+            <li>Wi-Fi: SoftAP, WPA2, 2.4 GHz. Join with NEHotspotConfiguration. A successful call only means iOS saved the network, so check for an address on the board's subnet.</li>
+            <li>USB: TinyUSB NCM network adapter with a DHCP server on the board.</li>
+            <li>iOS app: NWConnection with prohibitedInterfaceTypes = [.cellular] and no requiredInterfaceType. Needs the Local Network permission.</li>
+            <li>USB-C role: HUSB320 is dual-role and not wired to the ESP32, so firmware can't choose sink or source.</li>
+            <li>Untested: decoding on core 0, the ceiling for square pictures, plugging in while the board is off.</li>
+          </ul>
+        </section>
+
+        <h2 id="method">What I tested</h2>
+        <p>A test app on the iPhone sent pictures to the Mosaico, and the Mosaico answered as soon as it had drawn each one. The delay runs from the moment the iPhone captured the picture to the moment that answer came back.</p>
+        <p>I did two runs about 30 minutes apart, with 12 seconds per setting. The first covered the Mosaico's own Wi-Fi, home Wi-Fi and a USB cable. The second compared the Mosaico's Wi-Fi with the iPhone's hotspot. Most settings used a moving test pattern, and the last ones used the real camera. Pictures were 272×480, a tall phone shape, unless marked square (480×480).</p>
+
+        <h2 id="speed">All three connections manage 30 pictures a second</h2>
+        <div class="table-scroll" role="region" aria-labelledby="speed-caption" tabindex="0">
+          <table>
+            <caption id="speed-caption">Pictures a second, then the typical delay and the delay of the slowest 5%</caption>
+            <thead>
+              <tr><th scope="col">I asked for</th><th scope="col">Mosaico's Wi-Fi</th><th scope="col">iPhone's hotspot</th><th scope="col">USB cable</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Test pattern, 30 a second</th><td>29.6 (36 / 57 ms)</td><td>29.8 (34 / 43 ms)</td><td>30.0 (32 / 35 ms)</td></tr>
+              <tr><th scope="row">Test pattern, 60 a second</th><td>37.4 (40 / 58 ms)</td><td>39.1 (40 / 52 ms)</td><td>40.1 (39 / 41 ms)</td></tr>
+              <tr><th scope="row">The same, three on the way</th><td>43.8 (60 / 71 ms)</td><td>44.1 (59 / 68 ms)</td><td>Not run</td></tr>
+              <tr><th scope="row">Square picture, 30 a second</th><td>20.9 (69 / 101 ms)</td><td>22.2 (66 / 82 ms)</td><td>22.5 (65 / 71 ms)</td></tr>
+              <tr><th scope="row">Camera, 30 a second</th><td>29.7 (55 / 76 ms)</td><td>29.8 (60 / 75 ms)</td><td>30.0 (58 / 61 ms)</td></tr>
+              <tr><th scope="row">Camera, 60 a second, three on the way</th><td>44.2 (79 / 91 ms)</td><td>45.0 (78 / 87 ms)</td><td>Not run</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The Wi-Fi columns come from the second run and the USB column from the first. The two kinds of Wi-Fi are too close to tell apart in a test this short.</p>
+        <p>"On the way" is how many pictures the iPhone sends before it waits for an answer. I used two. With three, the rate rose to about 44 a second, but each picture arrived about 20 ms later. That's a poor trade for a viewfinder.</p>
+        <p>About 44 to 45 a second is as fast as I saw the board go. Unpacking a picture takes it 8 ms and drawing takes 16 ms. In my firmware both ran on the same processor core. Moving one of them to the other core might help, but I haven't tried it.</p>
+        <p>Home Wi-Fi reached the same speeds at first, then stalled for about a minute. I don't know why.</p>
+
+        <h2 id="battery">About 20 minutes per charge</h2>
+        <div class="table-scroll" role="region" aria-labelledby="power-caption" tabindex="0">
+          <table>
+            <caption id="power-caption">Battery use on the Mosaico's own Wi-Fi. Minutes are calculated: 65 mAh divided by the current.</caption>
+            <thead>
+              <tr><th scope="col">Setting</th><th scope="col">Current</th><th scope="col">Minutes per charge</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Connected, no pictures</th><td>118 mA</td><td>33</td></tr>
+              <tr><th scope="row">Test pattern, 15 a second</th><td>155 mA</td><td>25</td></tr>
+              <tr><th scope="row">Test pattern, 30 a second</th><td>189 mA</td><td>21</td></tr>
+              <tr><th scope="row">Test pattern, 60 a second, three on the way</th><td>214 mA</td><td>18</td></tr>
+              <tr><th scope="row">Camera, 30 a second</th><td>178 mA</td><td>22</td></tr>
+              <tr><th scope="row">Camera, 60 a second, three on the way</th><td>204 mA</td><td>19</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>The hotspot used the same power, within 5 mA.</li>
+          <li>Heavier or lighter JPEG compression (7 to 26 KB a picture) made no clear difference to speed or power.</li>
+          <li>Wi-Fi power saving didn't help on the hotspot: 192 mA with it on and 189 mA with it off.</li>
+          <li>Current was about 20 mA lower in the first run, when the battery was fuller. The lower battery voltage in the second run may explain it, but that's a guess.</li>
+          <li>Don't trust the battery percentage. In the first run it fell from 63% to 0% within about a minute.</li>
+        </ul>
+
+        <h2 id="connecting">How I connected them</h2>
+        <h3>The Mosaico's own Wi-Fi</h3>
+        <p>The Mosaico makes a small Wi-Fi network, and the iPhone app asks iOS to join it with <a href="https://developer.apple.com/documentation/networkextension/nehotspotconfiguration"><code>NEHotspotConfiguration</code></a>. You tap Join and that's all. It works anywhere, with no router.</p>
+        <h3>The iPhone's hotspot</h3>
+        <p>Here the Mosaico joins the iPhone instead, then contacts the app. It worked, about 9 seconds after the Mosaico started. I still dropped it:</p>
+        <ul>
+          <li>You have to type the hotspot's password into the app once, and open Settings each time. <a href="https://developer.apple.com/forums/thread/79141">An app can't turn the hotspot on</a>.</li>
+          <li>In the same thread, an Apple engineer warns that reaching devices this way isn't guaranteed to keep working.</li>
+          <li>The Mosaico only has 2.4 GHz Wi-Fi, so the iPhone needs <a href="https://support.apple.com/guide/platform-support/sup025284ac0">Maximize Compatibility</a> turned on.</li>
+        </ul>
+        <h3>A USB cable</h3>
+        <p>The Mosaico pretends to be a USB network adapter. The iPhone gets an address from it about 8 seconds later, and the app connects the same way as over Wi-Fi.</p>
+        <h3>What made it work</h3>
+        <p>My first version failed on both the Mosaico's Wi-Fi and USB. The next one worked. These two changes are the likely reason, though I didn't try them separately:</p>
+        <ul>
+          <li>The Mosaico now tells the iPhone that it is the router, when it hands out an address.</li>
+          <li>The app no longer insists on "Wi-Fi" or "wired" for the connection. It only rules out mobile data.</li>
+        </ul>
+        <p>The app also needs the Local Network permission. And let the app choose the connection: when the Mosaico changed it by itself every 30 seconds, the two kept missing each other.</p>
+
+        <h2 id="cable">The cable may charge the wrong device</h2>
+        <p>In the first run, the iPhone charged the Mosaico at 63 mA, even while it showed pictures. In the second run, the iPhone started charging from the Mosaico's tiny battery, and the app never connected.</p>
+        <p>The Mosaico's USB-C chip can either give or take power, and it isn't wired to the processor (<a href="https://dl.espressif.com/AE/Mosaico/SCH_SCH_ESP-Mosaico_CoreBoard_V1_2_1_2026-09-24.pdf">schematic</a>, page 5). Your software can't choose. In a simple USB-C connection, the device that gives power also <a href="https://www.ti.com/lit/eb/slyy228/slyy228.pdf">runs the USB link</a>. A network adapter needs the iPhone to do that, so the wrong direction probably breaks the connection too. The battery also read 0% by then, so it may have simply been flat.</p>
+        <p>Espressif's <a href="https://mosaico.ai/en/faq">own advice</a> is to charge with a USB-A to USB-C cable.</p>
+
+        <h2 id="tips">Tips for your own tests</h2>
+        <ul>
+          <li>Start with the Mosaico's own Wi-Fi, 272×480 pictures and two on the way.</li>
+          <li>Start the Mosaico on the same connection every time.</li>
+          <li>Turn its Wi-Fi off when you don't need it. Staying connected without pictures still used 118 mA.</li>
+          <li>Save your measurements on the iPhone. During most tests it can't reach the computer on your home network.</li>
+          <li>If the cable doesn't connect, unplug it and plug it in again. I haven't tested this, but it may swap which device gives power.</li>
+        </ul>
+
+        <h2 id="limits">Limits of this test</h2>
+        <ul>
+          <li>One Mosaico, one iPhone and 12 seconds per setting.</li>
+          <li>The minutes per charge are calculated. I didn't time a full charge.</li>
+          <li>The Mosaico and the iPhone were close together. I didn't test range.</li>
+          <li>I didn't find out for certain why the cable failed in the second run.</li>
+        </ul>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 Dully Labs</p><a href="/notes/">All notes</a></footer>
+  </div>
+</body>
+</html>
